@@ -23,7 +23,7 @@
     "@types/pngjs": "^6.0.5",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
     "@typescript-eslint/parser": "^8.74.0",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "astro-eslint-parser": "^3.2.0",
     "eslint": "^10.16.0",
     "eslint-config-prettier": "^10.1.9",
