@@ -44,10 +44,15 @@ public/
 
 ## Adding Episodes
 
-1. Add WebP artwork using the episode ID as its filename:
+1. Add artwork using the episode ID as its filename:
 
    - `public/img/episode-cover/<id>.webp`
-   - `public/img/episode-bg/<id>.webp`
+   - `public/img/episode-bg/<id>.webp` for a still background, or
+     `public/img/episode-bg/<id>.webm` for a short looping video.
+
+   Set `image_bg` to the chosen file. A WebM plays muted behind the episode
+   tracklist. The cover remains a still image and is used as the background
+   if the video cannot play or the visitor prefers reduced motion.
 
 2. Add `src/content/episodes/<id>.json`. The `hearthis_url` is required to generate a waveform.
 

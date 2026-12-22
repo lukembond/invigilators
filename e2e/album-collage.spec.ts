@@ -414,19 +414,107 @@ test.describe("Render Mix collage", () => {
     expect(getPathname(page)).toBe(`/episodes/${firstEpisode.id}`);
   });
 
-  test("uses the selected album background behind the tracklist", async ({ page }) => {
-    await openBooklet(page);
+  test("uses a WebP background behind the shaded tracklist", async ({ page }) => {
+    await page.goto("/episodes/ah001");
 
-    const [firstEpisode] = await getEpisodes(page);
-    const expectedImage = firstEpisode.image_bg || firstEpisode.image_cover || "ahNotFound.png";
-    await page.locator(".album-tile").first().click();
+    const panel = page.locator("#overlay-track-panel");
+    await expect(panel).toBeVisible();
+    await expect(panel).toHaveCSS("background-image", /\/img\/episode-bg\/ah001\.webp/);
+    await expect(panel.locator("video")).toBeHidden();
+    expect(
+      await panel.evaluate((el) => getComputedStyle(el, "::before").backgroundImage)
+    ).toContain("linear-gradient");
+  });
 
-    await expect(page.locator("#mix-overlay")).toHaveAttribute("aria-hidden", "false");
-    const backgroundImage = await page.locator("#overlay-track-panel").evaluate((panel) => {
-      return getComputedStyle(panel).backgroundImage;
-    });
-    expect(backgroundImage).toContain(expectedImage);
-    expect(backgroundImage).toContain("linear-gradient");
+  test("plays a WebM behind the tracklist and unloads it on navigation or close", async ({
+    page,
+  }) => {
+    await page.goto("/episodes/myk006");
+
+    const panel = page.locator("#overlay-track-panel");
+    const video = panel.locator("video");
+    const expectPlaying = async () => {
+      await expect(video).toBeVisible();
+      await expect(video).toHaveAttribute("src", "/img/episode-bg/myk006.webm");
+      await expect(video).toHaveJSProperty("muted", true);
+      await expect(video).toHaveJSProperty("loop", true);
+      await expect(video).toHaveJSProperty("paused", false);
+      await expect
+        .poll(() => video.evaluate((el: HTMLVideoElement) => el.currentTime))
+        .toBeGreaterThan(0);
+    };
+
+    await expectPlaying();
+    await expect(page.locator("#overlay-image")).toHaveAttribute(
+      "src",
+      "/img/episode-cover/myk006.webp"
+    );
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+      "content",
+      /myk006\.webp$/
+    );
+
+    const tracks = page.locator("#overlay-tracks");
+    await expect(tracks).toBeVisible();
+    await page.keyboard.press("h");
+    await expect(tracks).toBeHidden();
+    await expect(video).toBeVisible();
+    expect(await panel.evaluate((el) => getComputedStyle(el, "::before").backgroundImage)).toBe(
+      "none"
+    );
+    await page.keyboard.press("h");
+    await expect(tracks).toBeVisible();
+
+    const episodes = await getEpisodes(page);
+    const index = episodes.findIndex((episode) => episode.id === "myk006");
+    const next = index < episodes.length - 1;
+    await page.getByRole("button", { name: next ? "Next album" : "Previous album" }).click();
+    await expect(video).toBeHidden();
+    await expect(video).not.toHaveAttribute("src");
+    await expect(panel).toHaveCSS("background-image", /\/img\/episode-bg\/.+\.webp/);
+
+    await page.getByRole("button", { name: next ? "Previous album" : "Next album" }).click();
+    await expectPlaying();
+    await page.getByRole("button", { name: "Close album detail" }).click();
+    await expect(video).not.toHaveAttribute("src");
+    await expect(video).toHaveJSProperty("paused", true);
+  });
+
+  test("uses still artwork without requesting the WebM when motion is reduced", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const requested: string[] = [];
+    page.on("request", (request) => requested.push(new URL(request.url()).pathname));
+    await page.goto("/episodes/myk006");
+
+    const panel = page.locator("#overlay-track-panel");
+    const video = panel.locator("video");
+    await expect(panel).toBeVisible();
+    await expect(panel).toHaveCSS("background-image", /\/img\/episode-cover\/myk006\.webp/);
+    await expect(video).toBeHidden();
+    expect(requested).not.toContain("/img/episode-bg/myk006.webm");
+
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await expect(video).toBeVisible();
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(video).toBeHidden();
+    await expect(video).not.toHaveAttribute("src");
+  });
+
+  test("keeps still artwork when the WebM cannot load", async ({ page }) => {
+    await page.route("**/img/episode-bg/myk006.webm", (route) => route.abort());
+    const failure = page.waitForEvent("console", (message) =>
+      message.text().includes("Episode background video could not play:")
+    );
+    await page.goto("/episodes/myk006");
+    await failure;
+
+    const panel = page.locator("#overlay-track-panel");
+    await expect(panel).toHaveCSS("background-image", /\/img\/episode-cover\/myk006\.webp/);
+    await expect(panel.locator("video")).toBeHidden();
+    await expect(panel.locator("video")).not.toHaveAttribute("src");
+    await expect(page.locator("#overlay-tracks .track-row").first()).toBeVisible();
   });
 
   test("keeps long desktop tracklists scrollable with the player visible", async ({ page }) => {

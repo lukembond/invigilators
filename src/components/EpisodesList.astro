@@ -184,8 +184,17 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
 
     <section
       id="overlay-track-panel"
-      class="mix-detail-right flex min-h-0 flex-col overflow-hidden bg-bg bg-cover bg-center bg-no-repeat max-[700px]:overflow-visible"
+      class="mix-detail-right relative isolate flex min-h-0 flex-col overflow-hidden bg-bg bg-cover bg-center bg-no-repeat max-[700px]:overflow-visible"
     >
+      <video
+        id="overlay-background-video"
+        class="pointer-events-none absolute inset-0 -z-2 size-full object-cover"
+        aria-hidden="true"
+        hidden
+        muted
+        loop
+        playsinline
+      ></video>
       <div
         class="detail-player-panel shrink-0 border-b border-(--border) px-8 py-4 [@media(min-width:701px)_and_(max-height:700px)]:py-3.5"
       >

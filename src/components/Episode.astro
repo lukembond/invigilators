@@ -1,4 +1,6 @@
 ---
+import { getEpisodeBackgroundImage, getEpisodeImage } from "../scripts/episode";
+
 interface Props {
   id: string;
   type: string;
@@ -11,8 +13,8 @@ interface Props {
 
 const { id, type, title, length, image_cover, image_bg, index } = Astro.props;
 
-const tileImage = image_cover || image_bg || "/img/episode-bg/ahNotFound.png";
-const fallbackImage = image_bg || "/img/episode-bg/ahNotFound.png";
+const tileImage = getEpisodeImage({ image_cover, image_bg });
+const fallbackImage = getEpisodeBackgroundImage({ image_bg });
 ---
 
 <a
