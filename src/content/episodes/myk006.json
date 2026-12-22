@@ -1,0 +1,169 @@
+{
+  "id": "myk006",
+  "type": "mykonos",
+  "title": "Mykonos Sessions - Part 6 - Wednesday Afternoon",
+  "date": "2026-09-30",
+  "location": "Mykonos, GR",
+  "length": "1:25:09",
+  "image_cover": "/img/episode-cover/myk006.webp",
+  "image_bg": "/img/episode-bg/myk006.webm",
+  "description": "We. Are. Back!!! Returning to the Greek island of Mykonos for another unforgettable birthday session. We start with a mix of easy-going house tunes to set the mood from the All Day I Dream label.",
+  "cuesheet": "../cuesheets/the_invigilators-mykonos_sessions_006.cue",
+  "hearthis_id": "14815938",
+  "hearthis_url": "https://hearthis.at/theinvigilators/myk006/",
+  "tracks": [
+    {
+      "n": 1,
+      "artist": "The Invigilators",
+      "title": "Mykonos Sessions Intro",
+      "label": "",
+      "index": "00:00:00",
+      "start": "0:00",
+      "startSeconds": 0
+    },
+    {
+      "n": 2,
+      "artist": "Dubshape",
+      "title": "The Cabinet",
+      "label": "All Day I Dream",
+      "index": "01:07:00",
+      "start": "1:07",
+      "startSeconds": 67
+    },
+    {
+      "n": 3,
+      "artist": "Sebastien Leger",
+      "title": "Lost Miracle",
+      "label": "All Day I Dream",
+      "index": "06:54:00",
+      "start": "6:54",
+      "startSeconds": 414
+    },
+    {
+      "n": 4,
+      "artist": "Sebastien Leger",
+      "title": "Secret",
+      "label": "All Day I Dream",
+      "index": "11:49:00",
+      "start": "11:49",
+      "startSeconds": 709
+    },
+    {
+      "n": 5,
+      "artist": "Lee Burridge & Lost Desert",
+      "title": "Float On",
+      "label": "All Day I Dream",
+      "index": "17:28:00",
+      "start": "17:28",
+      "startSeconds": 1048
+    },
+    {
+      "n": 6,
+      "artist": "Hoj & Powel",
+      "title": "Leap Day",
+      "label": "All Day I Dream",
+      "index": "22:23:00",
+      "start": "22:23",
+      "startSeconds": 1343
+    },
+    {
+      "n": 7,
+      "artist": "Faut Pas Deconner",
+      "title": "Afterhour Olympics",
+      "label": "All Day I Dream",
+      "index": "24:44:00",
+      "start": "24:44",
+      "startSeconds": 1484
+    },
+    {
+      "n": 8,
+      "artist": "Lee Burridge",
+      "title": "Glow",
+      "label": "All Day I Dream",
+      "index": "27:40:00",
+      "start": "27:40",
+      "startSeconds": 1660
+    },
+    {
+      "n": 9,
+      "artist": "Makebo",
+      "title": "Galaxy",
+      "label": "All Day I Dream",
+      "index": "32:53:00",
+      "start": "32:53",
+      "startSeconds": 1973
+    },
+    {
+      "n": 10,
+      "artist": "Roy Rosenfeld",
+      "title": "Helena",
+      "label": "Lost & Found",
+      "index": "38:36:00",
+      "start": "38:36",
+      "startSeconds": 2316
+    },
+    {
+      "n": 11,
+      "artist": "Nacho Varela",
+      "title": "Bright In The Club",
+      "label": "All Day I Dream",
+      "index": "44:12:00",
+      "start": "44:12",
+      "startSeconds": 2652
+    },
+    {
+      "n": 12,
+      "artist": "Death On The Balcony",
+      "title": "Celestial Stranger",
+      "label": "All Day I Dream",
+      "index": "49:40:00",
+      "start": "49:40",
+      "startSeconds": 2980
+    },
+    {
+      "n": 13,
+      "artist": "Alexi Delano",
+      "title": "Close To Three",
+      "label": "All Day I Dream",
+      "index": "55:56:00",
+      "start": "55:56",
+      "startSeconds": 3356
+    },
+    {
+      "n": 14,
+      "artist": "Lost Desert",
+      "title": "Koekie",
+      "label": "All Day I Dream",
+      "index": "62:11:00",
+      "start": "1:02:11",
+      "startSeconds": 3731
+    },
+    {
+      "n": 15,
+      "artist": "St. Germain",
+      "title": "So Flute (Simon Vuarambon Remix)",
+      "label": "All Day I Dream",
+      "index": "67:23:00",
+      "start": "1:07:23",
+      "startSeconds": 4043
+    },
+    {
+      "n": 16,
+      "artist": "Valdovinos",
+      "title": "Extremely In Green",
+      "label": "All Day I Dream",
+      "index": "73:22:00",
+      "start": "1:13:22",
+      "startSeconds": 4402
+    },
+    {
+      "n": 17,
+      "artist": "Nathan Katz",
+      "title": "Parallax",
+      "label": "All Day I Dream",
+      "index": "79:21:00",
+      "start": "1:19:21",
+      "startSeconds": 4761
+    }
+  ]
+}
