@@ -8,10 +8,31 @@ permissions:
   contents: read
 
 jobs:
+  playwright-version:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Read Playwright version
+        id: version
+        run: |
+          version="$(node -e '
+            const pkg = require("./package.json");
+            const spec = pkg.devDependencies?.["@playwright/test"] ?? pkg.dependencies?.["@playwright/test"];
+            const match = spec?.match(/^[~^]?(\d+\.\d+\.\d+)$/);
+            if (!match) throw new Error("Expected a specific @playwright/test version in package.json");
+            console.log(match[1]);
+          ')"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
   tests:
+    needs: playwright-version
     runs-on: ubuntu-latest
     container:
-      image: mcr.microsoft.com/playwright:v1.66.1-noble
+      image: mcr.microsoft.com/playwright:v${{ needs.playwright-version.outputs.version }}-noble
     steps:
       - name: Checkout
         uses: actions/checkout@v7
