@@ -94,6 +94,22 @@ body {
   text-decoration: underline;
 }
 
+.mix-detail-right:not(.is-tracklist-hidden)::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  content: "";
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(13, 2, 5, 0.94) 0%,
+      rgba(13, 2, 5, 0.82) 42%,
+      rgba(13, 2, 5, 0.68) 100%
+    ),
+    linear-gradient(0deg, rgba(13, 2, 5, 0.62), rgba(13, 2, 5, 0.62));
+}
+
 .mix-detail-right.is-tracklist-hidden .tracklist-heading,
 .mix-detail-right.is-tracklist-hidden .tracklist-columns,
 .mix-detail-right.is-tracklist-hidden .overlay-tracks {

@@ -2,6 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import Hero from "../../components/Hero.astro";
 import EpisodesList from "../../components/EpisodesList.astro";
+import { getEpisodeImage } from "../../scripts/episode";
 import { getEpisodes } from "../../services/episodes";
 
 export async function getStaticPaths() {
@@ -15,7 +16,7 @@ export async function getStaticPaths() {
 
 const { episode, episodes } = Astro.props;
 const initialEpisodeId = episode.id;
-const episodeImage = episode.image_cover || episode.image_bg;
+const episodeImage = getEpisodeImage(episode);
 ---
 
 <Layout

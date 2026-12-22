@@ -11,7 +11,8 @@ import {
 } from "./constants";
 import {
   formatTrackTime,
-  getEpisodeBackground,
+  getEpisodeBackgroundImage,
+  getEpisodeBackgroundVideo,
   getEpisodeDurationSeconds,
   getEpisodeIdFromPath,
   getEpisodeImage,
@@ -44,6 +45,7 @@ export const initAlbumOverlay = () => {
   const player = document.getElementById("overlay-player");
   const tracks = document.getElementById("overlay-tracks");
   const trackPanel = document.getElementById("overlay-track-panel");
+  const backgroundVideo = document.querySelector<HTMLVideoElement>("#overlay-background-video");
   const trackCount = document.getElementById("overlay-track-count");
   const detailBody = overlay?.querySelector<HTMLElement>(".mix-detail-body");
   let currentIndex = -1;
@@ -51,7 +53,7 @@ export const initAlbumOverlay = () => {
   let pageTransitionTimer: number | undefined;
   let isPageTransitioning = false;
   let isTracklistHidden = false;
-  let episodeBackground = "";
+  let backgroundPlayback: AbortController | undefined;
 
   if (
     !overlay ||
@@ -69,6 +71,7 @@ export const initAlbumOverlay = () => {
     !player ||
     !tracks ||
     !trackPanel ||
+    !backgroundVideo ||
     !trackCount ||
     !detailBody
   ) {
@@ -98,10 +101,49 @@ export const initAlbumOverlay = () => {
   const setTracklistVisibility = (hidden: boolean) => {
     isTracklistHidden = hidden;
     trackPanel.classList.toggle("is-tracklist-hidden", hidden);
-    trackPanel.style.backgroundImage = hidden
-      ? `url("${episodeBackground}")`
-      : `linear-gradient(90deg, rgba(13, 2, 5, 0.94) 0%, rgba(13, 2, 5, 0.82) 42%, rgba(13, 2, 5, 0.68) 100%), linear-gradient(0deg, rgba(13, 2, 5, 0.62), rgba(13, 2, 5, 0.62)), url("${episodeBackground}")`;
   };
+
+  const backgroundMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  const stopBackgroundVideo = () => {
+    if (!backgroundPlayback) return;
+    backgroundPlayback.abort();
+    backgroundPlayback = undefined;
+    backgroundVideo.hidden = true;
+    backgroundVideo.pause();
+    backgroundVideo.removeAttribute("src");
+    backgroundVideo.load();
+  };
+
+  const playBackgroundVideo = (episode: Episode) => {
+    stopBackgroundVideo();
+    const src = getEpisodeBackgroundVideo(episode);
+    if (!src || backgroundMotion.matches) return;
+
+    const playback = new AbortController();
+    backgroundPlayback = playback;
+    const onFailure = (error: unknown) => {
+      if (playback.signal.aborted) return;
+      console.warn(`Episode background video could not play: ${src}`, error);
+      stopBackgroundVideo();
+    };
+
+    backgroundVideo.addEventListener("error", () => onFailure(backgroundVideo.error), {
+      signal: playback.signal,
+      once: true,
+    });
+    backgroundVideo.muted = true;
+    backgroundVideo.src = src;
+    void backgroundVideo.play().then(() => {
+      if (!playback.signal.aborted) backgroundVideo.hidden = false;
+    }, onFailure);
+  };
+
+  backgroundMotion.addEventListener("change", () => {
+    if (overlay.getAttribute("aria-hidden") === "false") {
+      playBackgroundVideo(window.episodes[currentIndex]);
+    }
+  });
 
   const renderEpisode = (episode: Episode, index: number) => {
     currentIndex = index;
@@ -115,8 +157,8 @@ export const initAlbumOverlay = () => {
     length.textContent = episode.length;
     description.textContent = episode.description;
     trackCount.textContent = `Tracklist - ${episode.tracks.length} tracks`;
-    episodeBackground = getEpisodeBackground(episode);
-    setTracklistVisibility(isTracklistHidden);
+    trackPanel.style.backgroundImage = `url(${JSON.stringify(getEpisodeBackgroundImage(episode))})`;
+    playBackgroundVideo(episode);
     prevButton.disabled = index <= 0;
     nextButton.disabled = index >= window.episodes.length - 1;
     tracks.scrollTop = 0;
@@ -157,6 +199,7 @@ export const initAlbumOverlay = () => {
   const closeOverlay = (updateUrl = true) => {
     const tile = document.querySelector<HTMLElement>(`.album-tile[data-index="${currentIndex}"]`);
     overlay.setAttribute("aria-hidden", "true");
+    stopBackgroundVideo();
     document.body.classList.remove("overlay-open");
     clearEpisodePageTransition();
     isPageTransitioning = false;

@@ -2,12 +2,23 @@ import type { Episode } from "../services/episodes";
 import { EPISODE_ROUTE_PATTERN, SITE_TITLE } from "./constants";
 import { preloadImage } from "./utils";
 
-export const getEpisodeImage = (episode: Episode) => {
-  return episode.image_cover || episode.image_bg || "/img/episode-bg/ahNotFound.png";
+type EpisodeArtwork = Pick<Episode, "image_cover" | "image_bg">;
+
+const PLACEHOLDER_IMAGE = "/img/episode-bg/ahNotFound.png";
+
+export const getEpisodeBackgroundVideo = ({ image_bg }: EpisodeArtwork) => {
+  return image_bg && /\.webm$/i.test(image_bg.split(/[?#]/, 1)[0]) ? image_bg : undefined;
 };
 
-export const getEpisodeBackground = (episode: Episode) => {
-  return episode.image_bg || episode.image_cover || "/img/episode-bg/ahNotFound.png";
+const getStillBackground = (episode: EpisodeArtwork) =>
+  getEpisodeBackgroundVideo(episode) ? undefined : episode.image_bg;
+
+export const getEpisodeImage = (episode: EpisodeArtwork) => {
+  return episode.image_cover || getStillBackground(episode) || PLACEHOLDER_IMAGE;
+};
+
+export const getEpisodeBackgroundImage = (episode: EpisodeArtwork) => {
+  return getStillBackground(episode) || episode.image_cover || PLACEHOLDER_IMAGE;
 };
 
 export const getTrackStartSeconds = (track: Episode["tracks"][number]) => {
@@ -64,5 +75,6 @@ export const shouldHandleTileClick = (event: MouseEvent) => {
 };
 
 export const preloadEpisodeImages = (episode: Episode) => {
-  return Promise.all([getEpisodeImage(episode), getEpisodeBackground(episode)].map(preloadImage));
+  const images = new Set([getEpisodeImage(episode), getEpisodeBackgroundImage(episode)]);
+  return Promise.all(Array.from(images, preloadImage));
 };
