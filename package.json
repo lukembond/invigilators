@@ -22,7 +22,7 @@
     "@types/node": "^26.6.12",
     "@types/pngjs": "^6.0.5",
     "@typescript-eslint/eslint-plugin": "^8.76.0",
-    "@typescript-eslint/parser": "^8.75.0",
+    "@typescript-eslint/parser": "^8.76.0",
     "astro": "^7.5.2",
     "astro-eslint-parser": "^3.2.0",
     "eslint": "^10.17.0",
