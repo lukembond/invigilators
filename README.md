@@ -26,6 +26,18 @@ bun run build
 bun run preview
 ```
 
+### Git hooks
+
+`bun install` sets up [Husky](https://typicode.github.io/husky/) hooks:
+
+- **pre-commit** runs `bun run lint` and `bun run typecheck`
+- **pre-push** runs `bun run test:e2e`
+
+The e2e tests build the site and serve it on port 4329 (override with `E2E_PORT`), so
+they don't clash with `bun run dev`. If Playwright can't install its own Chromium (e.g.
+Ubuntu 20.04), a system Chrome/Chromium is used, or set
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`. Skip hooks in an emergency with `--no-verify`.
+
 ## Project Structure
 
 ```plaintext
@@ -55,6 +67,8 @@ public/
    if the video cannot play or the visitor prefers reduced motion.
 
 2. Add `src/content/episodes/<id>.json`. The `hearthis_url` is required to generate a waveform.
+   Set `format` to `digital`, `vinyl`, `cdj`, or `vinyl+cdj` to show the equipment
+   icons in the mix details. Omit it if the format is unknown.
 
 ```json
 {
@@ -64,6 +78,7 @@ public/
   "date": "2024-06-30",
   "location": "London, UK",
   "length": "1:33:00",
+  "format": "vinyl",
   "image_cover": "/img/episode-cover/ah035.webp",
   "image_bg": "/img/episode-bg/ah035.webp",
   "description": "Episode description...",

@@ -2,6 +2,7 @@ import type { Episode } from "../services/episodes";
 import {
   EPISODE_PAGE_TRANSITION_IN_MS,
   EPISODE_PAGE_TRANSITION_OUT_MS,
+  MIX_FORMAT_NAMES,
   OVERLAY_IRIS_CLOSE_MS,
   OVERLAY_IRIS_OPEN_MS,
   OVERLAY_TRANSITION_MS,
@@ -41,6 +42,8 @@ export const initAlbumOverlay = () => {
   const date = document.getElementById("overlay-date");
   const location = document.getElementById("overlay-location");
   const length = document.getElementById("overlay-length");
+  const mixFormat = document.getElementById("overlay-format");
+  const mixFormatLabel = document.getElementById("overlay-format-label");
   const description = document.getElementById("overlay-description");
   const player = document.getElementById("overlay-player");
   const tracks = document.getElementById("overlay-tracks");
@@ -67,6 +70,8 @@ export const initAlbumOverlay = () => {
     !date ||
     !location ||
     !length ||
+    !mixFormat ||
+    !mixFormatLabel ||
     !description ||
     !player ||
     !tracks ||
@@ -155,6 +160,13 @@ export const initAlbumOverlay = () => {
     date.textContent = episode.date;
     location.textContent = episode.location;
     length.textContent = episode.length;
+    mixFormat.dataset.format = episode.format ?? "";
+    mixFormat.hidden = episode.format === undefined;
+    if (episode.format) {
+      const name = MIX_FORMAT_NAMES[episode.format];
+      mixFormatLabel.textContent = name;
+      mixFormat.setAttribute("aria-label", `Mix format: ${name}`);
+    }
     description.textContent = episode.description;
     trackCount.textContent = `Tracklist - ${episode.tracks.length} tracks`;
     trackPanel.style.backgroundImage = `url(${JSON.stringify(getEpisodeBackgroundImage(episode))})`;

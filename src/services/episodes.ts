@@ -1,3 +1,6 @@
+export const mixFormats = ["digital", "vinyl", "cdj", "vinyl+cdj"] as const;
+export type MixFormat = (typeof mixFormats)[number];
+
 export interface Track {
   n: number;
   artist: string;
@@ -14,6 +17,7 @@ export interface Episode {
   date: string;
   location: string;
   length: string;
+  format?: MixFormat;
   mixcloud?: string;
   hearthis_id?: string;
   hearthis_url?: string;
@@ -29,9 +33,15 @@ export async function getEpisodes(): Promise<Episode[]> {
   const waveformsDir = "./src/content/waveforms";
   const fs = await import("node:fs");
   const files = fs.readdirSync(episodesDir);
-  const episodes = files
+  const episodes: Episode[] = files
     .filter((f) => f.endsWith(".json"))
-    .map((f) => JSON.parse(fs.readFileSync(`${episodesDir}/${f}`, "utf-8")));
+    .map((f) => {
+      const episode: Episode = JSON.parse(fs.readFileSync(`${episodesDir}/${f}`, "utf-8"));
+      if (episode.format !== undefined && !mixFormats.includes(episode.format)) {
+        throw new Error(`Invalid mix format in ${f}: expected ${mixFormats.join(", ")}`);
+      }
+      return episode;
+    });
 
   for (const episode of episodes) {
     const waveformPath = `${waveformsDir}/${episode.id}.json`;

@@ -227,6 +227,51 @@ test.describe("Render Mix collage", () => {
     );
   });
 
+  test("shows the mix format setup in the left panel and updates it on navigation", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/episodes/ah005");
+
+    const format = page.locator(".mix-detail-left #overlay-format");
+    const visibleIcons = format.locator("[data-format-icon]:visible");
+    const next = page.getByRole("button", { name: "Next album" });
+    const expectFormat = async (label: string, icons: string[]) => {
+      await expect(format).toBeVisible();
+      await expect(format).toHaveAccessibleName(`Mix format: ${label}`);
+      await expect(page.locator("#overlay-format-label")).toHaveText(label);
+      await expect(visibleIcons).toHaveCount(icons.length);
+      for (const [index, icon] of icons.entries()) {
+        await expect(visibleIcons.nth(index)).toHaveAttribute("data-format-icon", icon);
+      }
+    };
+
+    await expectFormat("Digital", ["digital"]);
+    await next.click();
+    await expectFormat("Vinyl + CDJ", ["vinyl", "mixer", "cdj"]);
+    await next.click();
+    await expectFormat("CDJ", ["cdj", "mixer", "cdj"]);
+    await next.click();
+    await expectFormat("Vinyl + CDJ", ["vinyl", "mixer", "cdj"]);
+    await next.click();
+    await expectFormat("Vinyl", ["vinyl", "mixer", "vinyl"]);
+  });
+
+  test("shows the mix format in the tile hover strip", async ({ page, isMobile }) => {
+    test.skip(isMobile, "hover behavior only applies to pointer devices");
+    await openBooklet(page);
+
+    const tile = page.locator('.album-tile[data-id="ah002"]');
+    const strip = tile.locator(".album-tile-overlay");
+    await expect(strip).toHaveCSS("opacity", "0");
+    await expect(strip).toContainText("Vinyl + CDJ");
+    await expect(strip.locator("[data-format-icon]")).toHaveCount(3);
+
+    await tile.scrollIntoViewIfNeeded();
+    await tile.hover();
+    await expect(strip).toHaveCSS("opacity", "1");
+  });
+
   test("uses timestamped tracks to seek the native hearthis player", async ({ page }) => {
     await page.route("https://api-v2.hearthis.at/theinvigilators/ah002/", async (route) => {
       await route.fulfill({

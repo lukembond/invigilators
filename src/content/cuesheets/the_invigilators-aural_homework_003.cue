@@ -36,7 +36,7 @@ FILE "01-The_Invigilators-Aural_Homework_003-(21-12-2009).mp3" WAVE
     TITLE "Steel Libido (Ashley Wallbridge Remix)"
     INDEX 01 34:58:20
   TRACK 09 AUDIO
-    PERFORMER "Delerium vs Gareth Emery"
+    PERFORMER "Delerium vs. Gareth Emery"
     TITLE "This Is That Silence (Myon Collision)"
     INDEX 01 40:33:14
   TRACK 10 AUDIO
@@ -49,7 +49,7 @@ FILE "01-The_Invigilators-Aural_Homework_003-(21-12-2009).mp3" WAVE
     INDEX 01 51:13:66
   TRACK 12 AUDIO
     PERFORMER "John O'Callaghan feat. Josie"
-    TITLE "Out of Nowhere (Stoneface & Terminal Remix)"
+    TITLE "Out Of Nowhere (Stoneface & Terminal Remix)"
     INDEX 01 57:02:35
   TRACK 13 AUDIO
     PERFORMER "Van Der Vleuten"
