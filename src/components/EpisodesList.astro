@@ -50,7 +50,7 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
   role="dialog"
   aria-modal="true"
 >
-  <div class="mix-detail-topbar flex h-14 shrink-0 items-center justify-between border-b border-(--border) bg-(--background) px-6 max-[900px]:px-4">
+  <div class="mix-detail-topbar flex h-14 shrink-0 items-center justify-between border-b border-(--border) bg-(--background) px-6 max-[900px]:px-4 max-[700px]:sticky max-[700px]:top-0 max-[700px]:z-20">
     <div class="detail-nav-group flex items-center gap-1.5">
       <button
         id="overlay-prev"
@@ -105,7 +105,7 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
     </button>
   </div>
 
-  <div class="mix-detail-body grid min-h-0 flex-1 grid-cols-[380px_minmax(0,1fr)] overflow-hidden max-[900px]:grid-cols-[minmax(260px,36vw)_minmax(0,1fr)] max-[700px]:block max-[700px]:overflow-visible">
+  <div class="mix-detail-body grid min-h-0 flex-1 grid-cols-[380px_minmax(0,1fr)] overflow-hidden max-[900px]:grid-cols-[minmax(260px,36vw)_minmax(0,1fr)] max-[700px]:block max-[700px]:flex-none max-[700px]:overflow-visible">
     <aside class="mix-detail-left flex min-h-0 flex-col overflow-hidden border-r border-(--border) bg-[#0a0104] max-[700px]:overflow-visible max-[700px]:border-r-0">
       <div class="detail-art-panel relative shrink-0 min-[701px]:flex min-[701px]:items-center min-[701px]:justify-center min-[701px]:bg-[#0a0104]">
         <img
@@ -202,7 +202,7 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
         loop
         playsinline
       ></video>
-      <div class="detail-player-panel shrink-0 border-b border-(--border) px-8 py-4 [@media(min-width:701px)_and_(max-height:700px)]:py-3.5">
+      <div class="detail-player-panel shrink-0 border-b border-(--border) px-8 py-4 max-[700px]:sticky max-[700px]:top-14 max-[700px]:z-10 max-[700px]:bg-(--background) [@media(min-width:701px)_and_(max-height:700px)]:py-3.5">
         <p class="mb-2.5 font-mono text-[9px] uppercase tracking-[0.16em] text-(--muted-foreground) [@media(min-width:701px)_and_(max-height:700px)]:mb-2">
           Listen
         </p>
@@ -232,7 +232,7 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
       </div>
       <div
         id="overlay-tracks"
-        class="overlay-tracks site-scrollbar min-h-0 flex-1 overflow-y-auto"
+        class="overlay-tracks site-scrollbar min-h-0 flex-1 overflow-y-auto max-[700px]:overflow-visible"
       ></div>
     </section>
   </div>
