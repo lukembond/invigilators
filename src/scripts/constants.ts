@@ -1,3 +1,5 @@
+import type { MixFormat } from "../services/episodes";
+
 export const OVERLAY_TRANSITION_MS = 280;
 export const LANDING_EXIT_MS = 260;
 export const BOOKLET_IRIS_TRANSITION_MS = 620;
@@ -9,3 +11,10 @@ export const SWIPE_NAV_THRESHOLD_PX = 60;
 export const SWIPE_NAV_MAX_WIDTH_PX = 700;
 export const EPISODE_ROUTE_PATTERN = /^\/episodes\/([^/]+?)(?:\.html)?\/?$/;
 export const SITE_TITLE = "The Invigilators";
+
+export const MIX_FORMAT_NAMES: Record<MixFormat, string> = {
+  digital: "Digital",
+  vinyl: "Vinyl",
+  cdj: "CDJ",
+  "vinyl+cdj": "Vinyl + CDJ",
+};

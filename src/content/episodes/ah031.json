@@ -5,6 +5,7 @@
   "date": "2021-07-02",
   "location": "London, UK",
   "length": "1:44:13",
+  "format": "vinyl",
   "mixcloud": "theInvigilators/the-invigilators-aural-homework-031-2021-07-02",
   "image_cover": "/img/episode-cover/ah031.webp",
   "image_bg": "/img/episode-bg/ah031.webp",
@@ -17,97 +18,145 @@
       "n": 1,
       "artist": "Way Out West",
       "title": "Killa (Orkidea Mix)",
-      "label": "Solaris"
+      "label": "Solaris",
+      "index": "00:54:00",
+      "start": "0:54",
+      "startSeconds": 54
     },
     {
       "n": 2,
       "artist": "Johan Gielen",
       "title": "Okinawa Sunset (Tom Cloud Remix)",
-      "label": "Maelstrom"
+      "label": "Maelstrom",
+      "index": "08:03:00",
+      "start": "8:03",
+      "startSeconds": 483
     },
     {
       "n": 3,
       "artist": "The Thrillseekers pres. Hydra",
       "title": "Amber",
-      "label": "Adjusted Music"
+      "label": "Adjusted",
+      "index": "15:15:00",
+      "start": "15:15",
+      "startSeconds": 915
     },
     {
       "n": 4,
       "artist": "Rapid Eye",
       "title": "Circa Forever (Pedro del Mar vs. DJ Shah Remix)",
-      "label": "ATCR"
+      "label": "ATCR",
+      "index": "22:42:00",
+      "start": "22:42",
+      "startSeconds": 1362
     },
     {
       "n": 5,
       "artist": "Kirsty Hawkshaw meets Tenishia",
       "title": "Outsiders (Cosmic Gate Remix)",
-      "label": "Armind"
+      "label": "Armind",
+      "index": "27:27:00",
+      "start": "27:27",
+      "startSeconds": 1647
     },
     {
       "n": 6,
       "artist": "Above & Beyond pres. Tranquility Base",
       "title": "Razorfish (Bart Claessen 2007 Rework)",
-      "label": "Anjunabeats"
+      "label": "Anjunabeats",
+      "index": "34:49:00",
+      "start": "34:49",
+      "startSeconds": 2089
     },
     {
       "n": 7,
       "artist": "Super8 & Tab",
       "title": "Needs To Feel",
-      "label": "Anjunabeats"
+      "label": "Anjunabeats",
+      "index": "40:56:00",
+      "start": "40:56",
+      "startSeconds": 2456
     },
     {
       "n": 8,
       "artist": "The Thrillseekers feat. Aruna",
       "title": "Waiting Here For You (Breakfast Club Mix)",
-      "label": "Adjusted Music"
+      "label": "Adjusted",
+      "index": "47:04:00",
+      "start": "47:04",
+      "startSeconds": 2824
     },
     {
       "n": 9,
       "artist": "Terry Ferminal",
       "title": "Deep Inside (Re-Work)",
-      "label": "High Contrast"
+      "label": "High Contrast",
+      "index": "53:25:00",
+      "start": "53:25",
+      "startSeconds": 3205
     },
     {
       "n": 10,
       "artist": "Above & Beyond",
       "title": "Can't Sleep",
-      "label": "Anjunabeats"
+      "label": "Anjunabeats",
+      "index": "58:49:00",
+      "start": "58:49",
+      "startSeconds": 3529
     },
     {
       "n": 11,
       "artist": "Sunlounger",
       "title": "In & Out (DJ Shah Rework)",
-      "label": "A State Of Trance"
+      "label": "A State Of Trance",
+      "index": "66:45:00",
+      "start": "1:06:45",
+      "startSeconds": 4005
     },
     {
       "n": 12,
       "artist": "P.O.S.",
       "title": "Gravity",
-      "label": "Anjunabeats"
+      "label": "Anjunabeats",
+      "index": "73:57:00",
+      "start": "1:13:57",
+      "startSeconds": 4437
     },
     {
       "n": 13,
       "artist": "Tenth Planet",
       "title": "Ghosts",
-      "label": "Nebula"
+      "label": "Nebula",
+      "index": "78:43:00",
+      "start": "1:18:43",
+      "startSeconds": 4723
     },
     {
       "n": 14,
       "artist": "Rusch & Murray",
       "title": "The Promise",
-      "label": "Anjunabeats"
+      "label": "Anjunabeats",
+      "index": "84:24:00",
+      "start": "1:24:24",
+      "startSeconds": 5064
     },
     {
       "n": 15,
       "artist": "Super8",
       "title": "Alba",
-      "label": "Anjunabeats"
+      "label": "Anjunabeats",
+      "index": "91:08:00",
+      "start": "1:31:08",
+      "startSeconds": 5468
     },
     {
       "n": 16,
       "artist": "Delerium",
       "title": "Underwater (Above & Beyond's 21st Century Mix)",
-      "label": "Nettwerk"
+      "label": "Nettwerk",
+      "index": "98:00:00",
+      "start": "1:38:00",
+      "startSeconds": 5880
     }
   ]
 }

@@ -5,6 +5,7 @@
   "date": "2015-02-08",
   "location": "London, UK",
   "length": "1:30:05",
+  "format": "digital",
   "mixcloud": "theInvigilators/the-invigilators-aural-homework-017-2015-02-08",
   "image_cover": "/img/episode-cover/ah017.webp",
   "image_bg": "/img/episode-bg/ah017.webp",
@@ -107,7 +108,7 @@
       "n": 11,
       "artist": "The Thrillseekers",
       "title": "This Is All We Have (Andy Moor Remix)",
-      "label": "Adjusted Music",
+      "label": "Adjusted",
       "index": "51:59:00",
       "start": "51:59",
       "startSeconds": 3119

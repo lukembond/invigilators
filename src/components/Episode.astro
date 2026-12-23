@@ -1,17 +1,21 @@
 ---
+import FormatIcons from "./FormatIcons.astro";
+import { MIX_FORMAT_NAMES } from "../scripts/constants";
 import { getEpisodeBackgroundImage, getEpisodeImage } from "../scripts/episode";
+import type { MixFormat } from "../services/episodes";
 
 interface Props {
   id: string;
   type: string;
   title: string;
   length: string;
+  format?: MixFormat;
   image_cover?: string;
   image_bg?: string;
   index: number;
 }
 
-const { id, type, title, length, image_cover, image_bg, index } = Astro.props;
+const { id, type, title, length, format, image_cover, image_bg, index } = Astro.props;
 
 const tileImage = getEpisodeImage({ image_cover, image_bg });
 const fallbackImage = getEpisodeBackgroundImage({ image_bg });
@@ -34,18 +38,31 @@ const fallbackImage = getEpisodeBackgroundImage({ image_bg });
     decoding="async"
   />
   <span
-    class="album-tile-overlay absolute inset-0 flex flex-col justify-end bg-linear-to-t from-[rgba(13,2,5,0.76)] via-[rgba(13,2,5,0.28)] to-transparent p-2.5 text-left opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+    class="album-tile-overlay absolute inset-x-0 bottom-0 grid translate-y-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-(--primary) bg-[rgba(13,2,5,0.88)] px-2.5 py-2 text-left opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
     aria-hidden="true"
   >
-    <strong
-      class="overflow-hidden text-[10px] font-semibold leading-[1.3] text-(--foreground) [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2]"
-      >{title}</strong
-    >
-    <em class="mt-1.25 font-mono text-[8px] not-italic tracking-[0.06em] text-(--muted-foreground)"
-      >{length}</em
-    >
+    <span class="flex min-w-0 flex-col gap-1">
+      <strong class="overflow-hidden text-[10px] font-semibold leading-[1.3] text-(--foreground) [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:2]">
+        {title}
+      </strong>
+      <em class="font-mono text-[8px] not-italic tracking-widest text-(--foreground)">{length}</em>
+    </span>
+    {format && (
+      <span class="flex flex-col items-center gap-1">
+        <FormatIcons
+          format={format}
+          iconClass="size-4"
+          controllerClass="h-4 w-7"
+          class="gap-0.5 text-(--accent)"
+        />
+        <span class="whitespace-nowrap font-mono text-[7px] uppercase tracking-[0.12em] text-(--foreground)">
+          {MIX_FORMAT_NAMES[format]}
+        </span>
+      </span>
+    )}
   </span>
   <span
     class="album-tile-border pointer-events-none absolute inset-0 border border-[rgba(240,228,228,0)] transition-colors duration-120 group-hover:border-[rgba(240,228,228,0.38)] group-focus-visible:border-[rgba(240,228,228,0.38)]"
-    aria-hidden="true"></span>
+    aria-hidden="true"
+  ></span>
 </a>

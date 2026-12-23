@@ -1,7 +1,8 @@
 ---
 import Episode from "./Episode.astro";
+import FormatIcons from "./FormatIcons.astro";
 import SectionNav from "./SectionNav.astro";
-import type { Episode as EpisodeType } from "../services/episodes";
+import { mixFormats, type Episode as EpisodeType } from "../services/episodes";
 
 interface Props {
   allEpisodes: EpisodeType[];
@@ -15,32 +16,29 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
   class="booklet-view hidden h-screen w-screen flex-col overflow-hidden bg-(--background)"
   aria-label="Album collage booklet"
 >
-  <div
-    class="booklet-topbar grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-(--border) bg-(--background) px-8 max-[700px]:grid-cols-[auto_1fr] max-[700px]:px-4"
-  >
+  <div class="booklet-topbar grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-(--border) bg-(--background) px-8 max-[700px]:grid-cols-[auto_1fr] max-[700px]:px-4">
     <SectionNav mixCount={allEpisodes.length} active="mixes" />
     <div
       class="booklet-wordmark col-start-3 flex flex-col items-end justify-self-end leading-none text-(--foreground) max-[700px]:col-start-2"
       aria-label="the Invigilators"
     >
-      <span
-        class="text-[9px] font-light uppercase tracking-[0.45em] text-[rgba(240,228,228,0.55)] indent-[0.45em]"
-        >the</span
-      >
-      <strong class="text-[17px] font-bold uppercase tracking-[0.18em] indent-[0.18em]"
-        >Invigilators</strong
-      >
+      <span class="text-[9px] font-light uppercase tracking-[0.45em] text-[rgba(240,228,228,0.55)] indent-[0.45em]">
+        the
+      </span>
+      <strong class="text-[17px] font-bold uppercase tracking-[0.18em] indent-[0.18em]">
+        Invigilators
+      </strong>
     </div>
   </div>
 
-  <div
-    class="booklet-grid-wrap site-scrollbar flex flex-1 items-start justify-center overflow-x-hidden overflow-y-auto p-[clamp(18px,4vw,48px)]"
-  >
+  <div class="booklet-grid-wrap site-scrollbar flex flex-1 items-start justify-center overflow-x-hidden overflow-y-auto p-[clamp(18px,4vw,48px)]">
     <div
       id="episodes-list"
       class="collage-grid grid w-[min(100%,1360px)] gap-[clamp(10px,1.4vw,18px)] overflow-visible [--tile-min:clamp(132px,18vw,220px)] grid-cols-[repeat(auto-fill,minmax(min(100%,var(--tile-min)),1fr))]"
     >
-      {allEpisodes.map((episode, index) => <Episode {...episode} index={index} />)}
+      {allEpisodes.map((episode, index) => (
+        <Episode {...episode} index={index} />
+      ))}
     </div>
   </div>
 </main>
@@ -52,9 +50,7 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
   role="dialog"
   aria-modal="true"
 >
-  <div
-    class="mix-detail-topbar flex h-14 shrink-0 items-center justify-between border-b border-(--border) bg-(--background) px-6 max-[900px]:px-4"
-  >
+  <div class="mix-detail-topbar flex h-14 shrink-0 items-center justify-between border-b border-(--border) bg-(--background) px-6 max-[900px]:px-4">
     <div class="detail-nav-group flex items-center gap-1.5">
       <button
         id="overlay-prev"
@@ -65,8 +61,10 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
         <svg
           class="size-4 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"
           viewBox="0 0 24 24"
-          aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg
+          aria-hidden="true"
         >
+          <path d="m15 18-6-6 6-6"></path>
+        </svg>
       </button>
       <button
         id="overlay-next"
@@ -77,8 +75,10 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
         <svg
           class="size-4 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"
           viewBox="0 0 24 24"
-          aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg
+          aria-hidden="true"
         >
+          <path d="m9 18 6-6-6-6"></path>
+        </svg>
       </button>
       <span
         id="overlay-counter"
@@ -88,8 +88,7 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
     <div
       id="overlay-nav-title"
       class="detail-nav-title max-w-[40%] overflow-hidden text-ellipsis whitespace-nowrap text-center text-xs font-semibold uppercase tracking-[0.22em] text-(--foreground) max-[700px]:hidden"
-    >
-    </div>
+    ></div>
     <button
       id="overlay-close"
       class="detail-close flex cursor-pointer items-center justify-center bg-transparent p-1.5 text-(--muted-foreground) transition-colors duration-150 hover:text-(--accent) hover:outline-none focus-visible:text-(--accent) focus-visible:outline-none"
@@ -99,20 +98,16 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
       <svg
         class="size-4 fill-none stroke-current stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"
         viewBox="0 0 24 24"
-        aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg
+        aria-hidden="true"
       >
+        <path d="M18 6 6 18M6 6l12 12"></path>
+      </svg>
     </button>
   </div>
 
-  <div
-    class="mix-detail-body grid min-h-0 flex-1 grid-cols-[380px_minmax(0,1fr)] overflow-hidden max-[900px]:grid-cols-[minmax(260px,36vw)_minmax(0,1fr)] max-[700px]:block max-[700px]:overflow-visible"
-  >
-    <aside
-      class="mix-detail-left flex min-h-0 flex-col overflow-hidden border-r border-(--border) bg-[#0a0104] max-[700px]:overflow-visible max-[700px]:border-r-0"
-    >
-      <div
-        class="detail-art-panel relative shrink-0 min-[701px]:flex min-[701px]:items-center min-[701px]:justify-center min-[701px]:bg-[#0a0104]"
-      >
+  <div class="mix-detail-body grid min-h-0 flex-1 grid-cols-[380px_minmax(0,1fr)] overflow-hidden max-[900px]:grid-cols-[minmax(260px,36vw)_minmax(0,1fr)] max-[700px]:block max-[700px]:overflow-visible">
+    <aside class="mix-detail-left flex min-h-0 flex-col overflow-hidden border-r border-(--border) bg-[#0a0104] max-[700px]:overflow-visible max-[700px]:border-r-0">
+      <div class="detail-art-panel relative shrink-0 min-[701px]:flex min-[701px]:items-center min-[701px]:justify-center min-[701px]:bg-[#0a0104]">
         <img
           id="overlay-image"
           class="block aspect-square w-full object-cover max-[700px]:object-contain min-[701px]:h-[min(380px,44vh)] min-[701px]:object-contain [@media(min-width:701px)_and_(max-height:700px)]:h-[min(300px,30vh)]"
@@ -121,65 +116,77 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
         />
       </div>
 
-      <div
-        class="detail-art-caption shrink-0 border-b border-(--border) bg-[rgba(13,2,5,0.72)] p-5 [@media(min-width:701px)_and_(max-height:700px)]:py-3.5"
-      >
+      <div class="detail-art-caption shrink-0 border-b border-l-[3px] border-b-(--border) border-l-(--accent) bg-[rgba(140,10,23,0.12)] px-5 py-4 [@media(min-width:701px)_and_(max-height:700px)]:py-3">
         <h2
           id="overlay-title"
           class="text-xl font-bold leading-[1.1] tracking-[0.04em] text-(--foreground)"
-        >
-        </h2>
+        ></h2>
       </div>
 
-      <div
-        class="detail-meta-panel flex flex-col gap-2.5 border-b border-(--border) px-5 py-4 [@media(min-width:701px)_and_(max-height:700px)]:gap-2 [@media(min-width:701px)_and_(max-height:700px)]:py-3"
-      >
-        <p
-          class="flex items-center gap-2 font-mono text-[10px] tracking-[0.04em] text-(--muted-foreground)"
+      <div class="detail-meta-panel flex shrink-0 items-stretch border-b border-(--border)">
+        <div class="flex min-w-0 flex-1 flex-col gap-2.5 px-5 py-4 [@media(min-width:701px)_and_(max-height:700px)]:gap-2 [@media(min-width:701px)_and_(max-height:700px)]:py-3">
+          <p class="flex items-center gap-2 font-mono text-[11px] tracking-[0.04em] text-(--foreground)">
+            <svg
+              class="size-4 shrink-0 fill-none stroke-(--primary) stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            <span id="overlay-location" class="uppercase"></span>
+          </p>
+          <p class="flex items-center gap-2 font-mono text-[11px] tracking-[0.04em] text-(--foreground)">
+            <svg
+              class="size-4 shrink-0 fill-none stroke-(--primary) stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M8 2v4M16 2v4M3 10h18"></path>
+              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+            </svg>
+            <span id="overlay-date"></span>
+          </p>
+          <p class="flex items-center gap-2 font-mono text-[11px] tracking-[0.04em] text-(--foreground)">
+            <svg
+              class="size-4 shrink-0 fill-none stroke-(--primary) stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path d="M12 6v6l4 2"></path>
+              <circle cx="12" cy="12" r="10"></circle>
+            </svg>
+            <span id="overlay-length"></span>
+          </p>
+        </div>
+        <div
+          id="overlay-format"
+          class="flex w-32 shrink-0 flex-col items-center justify-center gap-1.5 border-l border-(--border) text-(--primary)"
+          role="img"
+          hidden
         >
-          <svg
-            class="size-4 shrink-0 fill-none stroke-(--primary) stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            ><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"></path><circle
-              cx="12"
-              cy="10"
-              r="3"></circle></svg
-          ><span id="overlay-location"></span>
-        </p>
-        <p
-          class="flex items-center gap-2 font-mono text-[10px] tracking-[0.04em] text-(--muted-foreground)"
-        >
-          <svg
-            class="size-4 shrink-0 fill-none stroke-(--primary) stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            ><path d="M8 2v4M16 2v4M3 10h18"></path><rect x="3" y="4" width="18" height="18" rx="2"
-            ></rect></svg
-          ><span id="overlay-date"></span>
-        </p>
-        <p
-          class="flex items-center gap-2 font-mono text-[10px] tracking-[0.04em] text-(--muted-foreground)"
-        >
-          <svg
-            class="size-4 shrink-0 fill-none stroke-(--primary) stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            ><path d="M12 6v6l4 2"></path><circle cx="12" cy="12" r="10"></circle></svg
-          ><span id="overlay-length"></span>
-        </p>
+          {mixFormats.map((format) => (
+            <FormatIcons
+              format={format}
+              iconClass="size-7"
+              controllerClass="h-9 w-16"
+              setup
+              data-format-variant={format}
+            />
+          ))}
+          <span
+            id="overlay-format-label"
+            class="font-mono text-[9px] uppercase tracking-[0.16em] text-(--foreground)"
+          ></span>
+        </div>
       </div>
 
-      <div
-        class="detail-description-panel site-scrollbar min-h-0 flex-1 overflow-y-auto border-b border-(--border) px-5 py-4 max-[700px]:overflow-visible [@media(min-width:701px)_and_(max-height:700px)]:py-3.5"
-      >
+      <div class="detail-description-panel site-scrollbar min-h-0 flex-1 overflow-y-auto border-b border-(--border) px-5 py-4 max-[700px]:overflow-visible [@media(min-width:701px)_and_(max-height:700px)]:py-3.5">
         <p
           id="overlay-description"
           class="text-[11px] font-light leading-[1.75] text-(--muted-foreground)"
-        >
-        </p>
+        ></p>
       </div>
-
     </aside>
 
     <section
@@ -195,28 +202,22 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
         loop
         playsinline
       ></video>
-      <div
-        class="detail-player-panel shrink-0 border-b border-(--border) px-8 py-4 [@media(min-width:701px)_and_(max-height:700px)]:py-3.5"
-      >
-        <p
-          class="mb-2.5 font-mono text-[9px] uppercase tracking-[0.16em] text-(--muted-foreground) [@media(min-width:701px)_and_(max-height:700px)]:mb-2"
-        >
+      <div class="detail-player-panel shrink-0 border-b border-(--border) px-8 py-4 [@media(min-width:701px)_and_(max-height:700px)]:py-3.5">
+        <p class="mb-2.5 font-mono text-[9px] uppercase tracking-[0.16em] text-(--muted-foreground) [@media(min-width:701px)_and_(max-height:700px)]:mb-2">
           Listen
         </p>
         <div id="overlay-player" class="overlay-player overflow-hidden"></div>
       </div>
-      <div
-        class="tracklist-heading flex shrink-0 items-center gap-2.5 border-b border-(--border) px-8 pb-3.5 pt-4.5 font-mono text-[9px] uppercase tracking-[0.16em] text-(--muted-foreground)"
-      >
+      <div class="tracklist-heading flex shrink-0 items-center gap-2.5 border-b border-(--border) px-8 pb-3.5 pt-4.5 font-mono text-[9px] uppercase tracking-[0.16em] text-(--muted-foreground)">
         <svg
           class="size-4 shrink-0 fill-none stroke-(--primary) stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"
           viewBox="0 0 24 24"
           aria-hidden="true"
-          ><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle
-            cx="18"
-            cy="16"
-            r="3"></circle></svg
         >
+          <path d="M9 18V5l12-2v13"></path>
+          <circle cx="6" cy="18" r="3"></circle>
+          <circle cx="18" cy="16" r="3"></circle>
+        </svg>
         <span id="overlay-track-count"></span>
       </div>
       <div
@@ -229,7 +230,23 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
         <span>Label</span>
         <span class="text-right">Length</span>
       </div>
-      <div id="overlay-tracks" class="overlay-tracks site-scrollbar min-h-0 flex-1 overflow-y-auto"></div>
+      <div
+        id="overlay-tracks"
+        class="overlay-tracks site-scrollbar min-h-0 flex-1 overflow-y-auto"
+      ></div>
     </section>
   </div>
 </section>
+
+<style>
+  #overlay-format [data-format-variant] {
+    display: none;
+  }
+
+  #overlay-format[data-format="digital"] [data-format-variant="digital"],
+  #overlay-format[data-format="vinyl"] [data-format-variant="vinyl"],
+  #overlay-format[data-format="cdj"] [data-format-variant="cdj"],
+  #overlay-format[data-format="vinyl+cdj"] [data-format-variant="vinyl+cdj"] {
+    display: inline-flex;
+  }
+</style>

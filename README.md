@@ -67,6 +67,8 @@ public/
    if the video cannot play or the visitor prefers reduced motion.
 
 2. Add `src/content/episodes/<id>.json`. The `hearthis_url` is required to generate a waveform.
+   Set `format` to `digital`, `vinyl`, `cdj`, or `vinyl+cdj` to show the equipment
+   icons in the mix details. Omit it if the format is unknown.
 
 ```json
 {
@@ -76,6 +78,7 @@ public/
   "date": "2024-06-30",
   "location": "London, UK",
   "length": "1:33:00",
+  "format": "vinyl",
   "image_cover": "/img/episode-cover/ah035.webp",
   "image_bg": "/img/episode-bg/ah035.webp",
   "description": "Episode description...",

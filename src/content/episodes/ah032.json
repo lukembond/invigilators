@@ -5,6 +5,7 @@
   "date": "2021-11-14",
   "location": "London, UK",
   "length": "1:14:09",
+  "format": "vinyl",
   "mixcloud": "theInvigilators/the-invigilators-aural-homework-032-2021-11-14",
   "image_cover": "/img/episode-cover/ah032.webp",
   "image_bg": "/img/episode-bg/ah032.webp",
@@ -17,73 +18,109 @@
       "n": 1,
       "artist": "Jan Johnston",
       "title": "Flesh (Tilt's Going Home Mix)",
-      "label": "Perfecto"
+      "label": "Perfecto",
+      "index": "00:54:00",
+      "start": "0:54",
+      "startSeconds": 54
     },
     {
       "n": 2,
       "artist": "Menno de Jong",
       "title": "Guanxi",
-      "label": "Anjunabeats"
+      "label": "Anjunabeats",
+      "index": "10:13:00",
+      "start": "10:13",
+      "startSeconds": 613
     },
     {
       "n": 3,
       "artist": "Mono",
       "title": "Rise",
-      "label": "Armada"
+      "label": "Armada",
+      "index": "15:14:00",
+      "start": "15:14",
+      "startSeconds": 914
     },
     {
       "n": 4,
-      "artist": "Moonstone",
+      "artist": "Moonman",
       "title": "Galaxia (Solarstone Remix)",
-      "label": "Heat"
+      "label": "Heat",
+      "index": "22:21:00",
+      "start": "22:21",
+      "startSeconds": 1341
     },
     {
       "n": 5,
       "artist": "Agnelli & Nelson",
       "title": "Everyday",
-      "label": "Xtravaganza"
+      "label": "Xtravaganza",
+      "index": "27:46:00",
+      "start": "27:46",
+      "startSeconds": 1666
     },
     {
       "n": 6,
       "artist": "Maor Levi",
       "title": "Shapes (Oliver Smith Remix)",
-      "label": "Anjunabeats"
+      "label": "Anjunabeats",
+      "index": "34:35:00",
+      "start": "34:35",
+      "startSeconds": 2075
     },
     {
       "n": 7,
       "artist": "Tiesto",
       "title": "Urban Train (Marc O'Tool Dub)",
-      "label": "VC Recordings"
+      "label": "VC Recordings",
+      "index": "39:18:00",
+      "start": "39:18",
+      "startSeconds": 2358
     },
     {
       "n": 8,
       "artist": "Nic Chagall",
       "title": "What You Need",
-      "label": "High Contrast"
+      "label": "High Contrast",
+      "index": "45:11:00",
+      "start": "45:11",
+      "startSeconds": 2711
     },
     {
       "n": 9,
       "artist": "Lost Tribe",
       "title": "Gamemaster (Lost Tribe's '99 Mix)",
-      "label": "Hooj Choons"
+      "label": "Hooj Choons",
+      "index": "50:22:00",
+      "start": "50:22",
+      "startSeconds": 3022
     },
     {
       "n": 10,
       "artist": "Daniel Kandi",
       "title": "Soraya",
-      "label": "Fundamental"
+      "label": "Fundamental",
+      "index": "56:48:00",
+      "start": "56:48",
+      "startSeconds": 3408
     },
     {
       "n": 11,
       "artist": "The Thrillseekers with York & Asheni",
       "title": "Daydream (Will Atkinson Dreamy Mix)",
-      "label": "Adjusted Music"
+      "label": "Adjusted",
+      "index": "63:10:00",
+      "start": "1:03:10",
+      "startSeconds": 3790
     },
     {
       "n": 12,
       "artist": "Above & Beyond",
       "title": "Tri State (Robert Nickson Remix)",
-      "label": "Anjunabeats"
+      "label": "Anjunabeats",
+      "index": "68:21:00",
+      "start": "1:08:21",
+      "startSeconds": 4101
     }
   ]
 }

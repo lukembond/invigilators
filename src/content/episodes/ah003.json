@@ -5,6 +5,7 @@
   "date": "2009-12-21",
   "location": "Canberra, AU",
   "length": "1:21:33",
+  "format": "cdj",
   "mixcloud": "",
   "image_cover": "/img/episode-cover/ah003.webp",
   "image_bg": "/img/episode-bg/ah003.webp",
@@ -78,7 +79,7 @@
     },
     {
       "n": 8,
-      "artist": "Delerium vs Gareth Emery",
+      "artist": "Delerium vs. Gareth Emery",
       "title": "This Is That Silence (Myon Collision)",
       "label": "CDR",
       "index": "40:33:14",
