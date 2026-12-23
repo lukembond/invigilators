@@ -26,6 +26,18 @@ bun run build
 bun run preview
 ```
 
+### Git hooks
+
+`bun install` sets up [Husky](https://typicode.github.io/husky/) hooks:
+
+- **pre-commit** runs `bun run lint` and `bun run typecheck`
+- **pre-push** runs `bun run test:e2e`
+
+The e2e tests build the site and serve it on port 4329 (override with `E2E_PORT`), so
+they don't clash with `bun run dev`. If Playwright can't install its own Chromium (e.g.
+Ubuntu 20.04), a system Chrome/Chromium is used, or set
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`. Skip hooks in an emergency with `--no-verify`.
+
 ## Project Structure
 
 ```plaintext
