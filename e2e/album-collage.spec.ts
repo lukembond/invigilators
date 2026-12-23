@@ -272,7 +272,9 @@ test.describe("Render Mix collage", () => {
     await expect(strip).toHaveCSS("opacity", "1");
   });
 
-  test("uses timestamped tracks to seek the native hearthis player", async ({ page }) => {
+  test("uses timestamped tracks to seek the native hearthis player", async ({ page, isMobile }) => {
+    await page.route("https://www.googletagmanager.com/**", (route) => route.abort());
+    await page.route("https://example.com/ah002.mp3", (route) => route.abort());
     await page.route("https://api-v2.hearthis.at/theinvigilators/ah002/", async (route) => {
       await route.fulfill({
         contentType: "application/json",
@@ -284,7 +286,7 @@ test.describe("Render Mix collage", () => {
       });
     });
 
-    await page.goto("/episodes/ah002");
+    await page.goto("/episodes/ah002", { waitUntil: "domcontentloaded" });
     await expect(page.locator("#mix-overlay")).toHaveAttribute("aria-hidden", "false");
     await expect(page.locator("#overlay-player [data-native-player]")).toBeVisible();
     await expect(page.locator("#overlay-player iframe")).toHaveCount(0);
@@ -329,32 +331,42 @@ test.describe("Render Mix collage", () => {
       };
     });
 
-    await page.locator('#overlay-tracks [data-start-seconds="481"]').click();
-    await expect(page.locator('#overlay-tracks [data-start-seconds="481"]')).toHaveAttribute(
-      "aria-current",
-      "true"
-    );
-    await expect(page.locator('#overlay-tracks [data-start-seconds="481"]')).toHaveAttribute(
-      "data-playing",
-      "true"
-    );
-    await page.mouse.move(0, 0);
-    await expect(
-      page.locator('#overlay-tracks [data-start-seconds="481"] .track-play-icon')
-    ).toHaveCSS("display", "block");
-    await page.locator('#overlay-tracks [data-start-seconds="481"]').hover();
-    await expect(
-      page.locator('#overlay-tracks [data-start-seconds="481"] .track-pause-icon')
-    ).toHaveCSS("display", "block");
+    const track = page.locator('#overlay-tracks [data-start-seconds="481"]');
+    const playIcon = track.locator(".track-play-icon");
+    const pauseIcon = track.locator(".track-pause-icon");
+    const activateTrack = () => (isMobile ? track.tap() : track.click());
+    if (isMobile) {
+      await expect(playIcon).toHaveCSS("opacity", "1");
+      const row = (await track.boundingBox())!;
+      const title = (await track.locator("strong").boundingBox())!;
+      const artist = (await track.locator("em").boundingBox())!;
+      const icon = (await playIcon.boundingBox())!;
+      expect(artist.y - (title.y + title.height)).toBeLessThanOrEqual(3);
+      expect(
+        Math.abs((title.y + artist.y + artist.height) / 2 - (row.y + row.height / 2))
+      ).toBeLessThanOrEqual(1);
+      expect(Math.abs(icon.y + icon.height / 2 - (row.y + row.height / 2))).toBeLessThanOrEqual(1);
+      expect(icon.x + icon.width).toBeLessThan(title.x);
+    }
 
-    await page.locator('#overlay-tracks [data-start-seconds="481"]').click();
-    await expect(page.locator('#overlay-tracks [data-start-seconds="481"]')).not.toHaveAttribute(
-      "data-playing"
-    );
+    await activateTrack();
+    await expect(track).toHaveAttribute("aria-current", "true");
+    await expect(track).toHaveAttribute("data-playing", "true");
+    if (isMobile) {
+      await expect(playIcon).toBeHidden();
+    } else {
+      await page.mouse.move(0, 0);
+      await expect(playIcon).toBeVisible();
+      await track.hover();
+    }
+    await expect(pauseIcon).toBeVisible();
+    await expect(pauseIcon).toHaveCSS("opacity", "1");
+
+    await activateTrack();
+    await expect(track).not.toHaveAttribute("data-playing");
     await page.mouse.move(0, 0);
-    await expect(
-      page.locator('#overlay-tracks [data-start-seconds="481"] .track-play-icon')
-    ).toHaveCSS("display", "block");
+    await expect(playIcon).toBeVisible();
+    await expect(pauseIcon).toBeHidden();
 
     await page.locator("#overlay-player audio").evaluate((element) => {
       const audio = element as HTMLAudioElement;
@@ -371,6 +383,50 @@ test.describe("Render Mix collage", () => {
       return audio.currentTime;
     });
     expect(currentTime).toBe(810);
+  });
+
+  test("pins the mobile mix navigation and waveform above the scrolling tracklist", async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, "the desktop overlay scrolls its tracklist separately");
+    await page.setViewportSize({ width: 390, height: 680 });
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.route("https://www.googletagmanager.com/**", (route) => route.abort());
+    await page.route("https://example.com/ah002.mp3", (route) => route.abort());
+    await page.route("https://api-v2.hearthis.at/theinvigilators/ah002/", (route) =>
+      route.fulfill({ json: { stream_url: "https://example.com/ah002.mp3" } })
+    );
+    await page.goto("/episodes/ah002", { waitUntil: "domcontentloaded" });
+
+    const overlay = page.locator("#mix-overlay");
+    const navigation = overlay.locator(".mix-detail-topbar");
+    const player = overlay.locator(".detail-player-panel");
+    const waveform = overlay.getByRole("button", { name: "Seek Aural Homework 002" });
+    const firstTrack = overlay.locator(".track-row").first();
+    const counter = overlay.locator("#overlay-counter");
+    await expect(waveform).toBeVisible();
+    expect((await player.boundingBox())!.y).toBeGreaterThan((await navigation.boundingBox())!.height);
+    await overlay.evaluate((element) => {
+      element.scrollTop = element.scrollHeight - element.clientHeight - 100;
+    });
+
+    await expect.poll(async () => (await navigation.boundingBox())?.y).toBeCloseTo(0, 0);
+    const navBox = (await navigation.boundingBox())!;
+    const playerBox = (await player.boundingBox())!;
+    expect(playerBox.y).toBeCloseTo(navBox.y + navBox.height, 0);
+    expect((await firstTrack.boundingBox())!.y).toBeLessThan(playerBox.y + playerBox.height);
+    expect(
+      await waveform.evaluate((element) => {
+        const { x, y, width, height } = element.getBoundingClientRect();
+        return element.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+      })
+    ).toBe(true);
+
+    const previousCount = await counter.textContent();
+    await overlay.getByRole("button", { name: "Previous album" }).tap();
+    await expect(counter).not.toHaveText(previousCount!);
+    await expect.poll(() => overlay.evaluate((element) => element.scrollTop)).toBe(0);
   });
 
   test("updates the URL when opening and closing an episode", async ({ page }) => {
