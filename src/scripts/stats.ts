@@ -289,7 +289,7 @@ const initMixView = (dialog: HTMLDialogElement, mixes: MixIndex, dock: HTMLEleme
 
     opener = from;
     if (cover) {
-      cover.src = mix.image;
+      cover.src = sitePath(mix.image);
       cover.alt = mix.title;
     }
     if (eyebrow) eyebrow.textContent = `${mix.code} · ${mix.series}`;
@@ -312,7 +312,7 @@ const initMixView = (dialog: HTMLDialogElement, mixes: MixIndex, dock: HTMLEleme
         ? `${playable} of ${mix.tracks.length} tracks playable`
         : "No set timings available";
     }
-    if (full) full.href = mix.path;
+    if (full) full.href = sitePath(mix.path);
     if (tracks) {
       tracks.innerHTML = mix.tracks
         .map((track, index) => {
@@ -449,3 +449,8 @@ export const initStats = () => {
 
   applySeries(new URLSearchParams(window.location.search).get("series") ?? "", false);
 };
+
+/** Only allow same-site paths from the embedded data into URL attributes. */
+function sitePath(value: string) {
+  return value.startsWith("/") && !value.startsWith("//") ? value : "#";
+}
