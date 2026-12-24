@@ -3,10 +3,11 @@
  * Picks a theme colour from each episode cover and stores it as `cover_colour`
  * in the episode JSON.
  *
- * Pixels are grouped into hue families in OKLCH and the family with the most
- * vivid coverage wins, so a small splash of colour beats a large grey area.
- * The result is then clamped to a lightness and chroma range that reads well
- * on the site's near-black background.
+ * The dominant colour is chosen by prevalence: coloured pixels are grouped into
+ * hue families in OKLCH, and the family covering the most pixels wins. Its
+ * average colour is only then clamped to a lightness and chroma range that
+ * reads well on the site's near-black background. Near-black and near-white
+ * pixels are ignored, and mostly greyscale covers get a soft neutral instead.
  *
  * Usage: bun run colours [--check]
  *   --check  exit non-zero if any episode is missing or has a stale colour
@@ -23,6 +24,11 @@ const check = process.argv.includes("--check");
 const SAMPLE_SIZE = 64;
 const HUE_BINS = 24;
 const MIN_CHROMA = 0.035;
+// Dark tones carry little absolute chroma, so also count pixels that are colourful for their lightness.
+const MIN_RELATIVE_CHROMA = 0.12;
+const NOISE_CHROMA = 0.015;
+// Share of usable pixels that must be coloured before a cover counts as colourful.
+const MIN_COLOURED_SHARE = 0.05;
 const TARGET_L = [0.6, 0.72];
 const TARGET_C = [0.12, 0.2];
 const NEUTRAL = { l: 0.78, c: 0.015 };
@@ -82,29 +88,29 @@ export async function coverColour(file) {
   const bins = Array.from({ length: HUE_BINS }, () => ({ weight: 0, L: 0, a: 0, b: 0 }));
   let neutralL = 0;
   let neutralCount = 0;
-  let chromaticWeight = 0;
+  let colouredCount = 0;
 
   for (let i = 0; i < data.length; i += info.channels) {
     const lab = rgbToOklab(data[i], data[i + 1], data[i + 2]);
     if (lab.L < 0.12 || lab.L > 0.98) continue;
     const chroma = Math.hypot(lab.a, lab.b);
-    if (chroma < MIN_CHROMA) {
+    const coloured =
+      chroma >= MIN_CHROMA || (chroma >= NOISE_CHROMA && chroma / lab.L >= MIN_RELATIVE_CHROMA);
+    if (!coloured) {
       neutralL += lab.L;
       neutralCount++;
       continue;
     }
     const hue = (Math.atan2(lab.b, lab.a) + 2 * Math.PI) % (2 * Math.PI);
     const bin = bins[Math.floor((hue / (2 * Math.PI)) * HUE_BINS) % HUE_BINS];
-    // Favour vivid, mid-lightness pixels: they are what reads as "the colour" of a cover.
-    const weight = chroma ** 1.5 * (1 - Math.abs(lab.L - 0.6));
-    bin.weight += weight;
-    bin.L += lab.L * weight;
-    bin.a += lab.a * weight;
-    bin.b += lab.b * weight;
-    chromaticWeight += weight;
+    bin.weight++;
+    bin.L += lab.L;
+    bin.a += lab.a;
+    bin.b += lab.b;
+    colouredCount++;
   }
 
-  if (chromaticWeight < 0.05) {
+  if (!colouredCount || colouredCount < (colouredCount + neutralCount) * MIN_COLOURED_SHARE) {
     return oklchToHex(
       neutralCount ? Math.max(NEUTRAL.l, neutralL / neutralCount) : NEUTRAL.l,
       NEUTRAL.c,
@@ -112,7 +118,7 @@ export async function coverColour(file) {
     );
   }
 
-  // Merge each bin with its neighbours so a hue split across a boundary is not penalised.
+  // Count each bin with its neighbours so a hue split across a boundary is not penalised.
   let best = 0;
   let bestScore = -1;
   for (let i = 0; i < HUE_BINS; i++) {
