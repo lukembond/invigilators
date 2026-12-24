@@ -113,6 +113,18 @@ export const isSeriesIntro = ({
 }: Pick<Episode["tracks"][number], "artist" | "title">) =>
   introPattern.test(title.trim()) || introPattern.test(`${artist.trim()} ${title.trim()}`);
 
+// "with", "feat.", "vs." and "pres." credit everyone either side.
+const collaborationPattern = /\s+(?:with|feat\.|vs\.|pres\.)\s+/i;
+const getArtists = (credit: string) => {
+  const artists = new Map<string, string>();
+  for (const part of credit.split(collaborationPattern)) {
+    const artist = part.trim();
+    if (artist && !artists.has(creditKey(artist))) artists.set(creditKey(artist), artist);
+  }
+  return [...artists.values()];
+};
+const getLeadArtist = (credit: string) => getArtists(credit)[0] ?? "";
+
 // Record shops file "The X" under X, so the crate dividers do too.
 const getFilingLetter = (artist: string) => {
   const letter = artist
@@ -208,7 +220,12 @@ const buildArchiveStats = (episodes: Episode[]) => {
     .sort((a, b) => b.mixes.length - a.mixes.length || a.artist.localeCompare(b.artist));
 
   const labels = tally(records, ({ track }) => track.label);
-  const artists = tally(records, ({ track }) => track.artist);
+  const artists = tally(
+    records.flatMap((record) =>
+      getArtists(record.track.artist).map((artist) => ({ ...record, artist }))
+    ),
+    ({ artist }) => artist
+  );
   const remixes = records.filter(({ track }) => isRemix(track.title)).length;
 
   return {
@@ -270,8 +287,8 @@ const buildArchiveStats = (episodes: Episode[]) => {
       .map(({ name, count }) => ({ name, count })),
     crates: filingLetters.map((letter) => {
       const filed = tally(
-        records.filter(({ track }) => getFilingLetter(track.artist) === letter),
-        ({ track }) => track.artist
+        records.filter(({ track }) => getFilingLetter(getLeadArtist(track.artist)) === letter),
+        ({ track }) => getLeadArtist(track.artist)
       );
       return {
         letter,
