@@ -35,6 +35,19 @@ test("fades to the episode cover colour and keeps it on other pages", async ({ p
   }
 });
 
+test("fades to a mix's cover colour when it opens in the stats quick view", async ({ page }) => {
+  await page.goto("/stats/");
+  const cover = page.getByRole("list", { name: "Mixes by year" }).getByRole("link").first();
+  const id = (await cover.getAttribute("href"))!.split("/").filter(Boolean).pop()!;
+  const colour = coverColour(id);
+  await cover.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect.poll(() => theme(page), { timeout: 8_000 }).toBe(toRgb(colour));
+
+  await page.reload();
+  expect(await theme(page)).toBe(toRgb(colour));
+});
+
 test("switches colour instantly when motion is reduced", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/episodes/ah036");

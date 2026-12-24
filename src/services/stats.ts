@@ -46,6 +46,7 @@ export const buildMixIndex = (episodes: Episode[]) =>
       title: episode.title,
       path: getEpisodePath(episode),
       image: getEpisodeImage(episode),
+      colour: episode.cover_colour ?? null,
       date: episode.date,
       location: episode.location,
       length: episode.length,
