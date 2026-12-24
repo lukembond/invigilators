@@ -38,7 +38,7 @@
     "prettier-plugin-astro": "^1.1.2",
     "sharp": "^0.35.4",
     "tailwindcss": "^4.3.5",
-    "typescript": "^6.0.3"
+    "typescript": "^7.1.2"
   },
   "overrides": {
     "yocto-queue": "0.1.0"
