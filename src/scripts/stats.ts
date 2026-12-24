@@ -452,5 +452,6 @@ export const initStats = () => {
 
 /** Only allow same-site paths from the embedded data into URL attributes. */
 function sitePath(value: string) {
-  return value.startsWith("/") && !value.startsWith("//") ? value : "#";
+  if (!value.startsWith("/") || value.startsWith("//")) return "#";
+  return value.split("/").map(encodeURIComponent).join("/");
 }
