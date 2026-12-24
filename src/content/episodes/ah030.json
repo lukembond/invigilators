@@ -19,55 +19,82 @@
       "n": 1,
       "artist": "Svenson & Gielen",
       "title": "Beachbreeze (Remember The Summer) (Beachbreeze Mix)",
-      "label": "Dance Jive"
+      "label": "Dance Jive",
+      "index": "02:17:00",
+      "start": "2:17",
+      "startSeconds": 137
     },
     {
       "n": 2,
       "artist": "Andain",
       "title": "Summer Calling (DJ Dazzle's R.A.F. Remix)",
-      "label": "Black Hole UK"
+      "label": "Black Hole UK",
+      "index": "08:06:00",
+      "start": "8:06",
+      "startSeconds": 486
     },
     {
       "n": 3,
       "artist": "Kyau vs. Albert",
       "title": "Made Of Sun (KvA Hard Dub)",
-      "label": "euphonic"
+      "label": "euphonic",
+      "index": "12:24:00",
+      "start": "12:24",
+      "startSeconds": 744
     },
     {
       "n": 4,
       "artist": "DT8 Project",
       "title": "The Sun Is Shining (Down On Me) (Darren Tate Dub)",
-      "label": "Spinnin'"
+      "label": "Spinnin'",
+      "index": "17:31:00",
+      "start": "17:31",
+      "startSeconds": 1051
     },
     {
       "n": 5,
       "artist": "Breakfast",
       "title": "The Sunlight",
-      "label": "Flashover"
+      "label": "Flashover",
+      "index": "24:00:00",
+      "start": "24:00",
+      "startSeconds": 1440
     },
     {
       "n": 6,
       "artist": "Mike Foyle vs. Signalrunners",
       "title": "Love Theme Dusk (Signalrunners Sunrise Mix)",
-      "label": "Armind"
+      "label": "Armind",
+      "index": "29:35:00",
+      "start": "29:35",
+      "startSeconds": 1775
     },
     {
       "n": 7,
       "artist": "Dogzilla",
       "title": "Without You",
-      "label": "High Contrast"
+      "label": "High Contrast",
+      "index": "35:09:00",
+      "start": "35:09",
+      "startSeconds": 2109
     },
     {
       "n": 8,
       "artist": "Insigma",
       "title": "Open Your Eyes (Goldenscan Remix)",
-      "label": "ATCR"
+      "label": "ATCR",
+      "index": "42:54:00",
+      "start": "42:54",
+      "startSeconds": 2574
     },
     {
       "n": 9,
       "artist": "Nitrous Oxide",
       "title": "Amnesia",
-      "label": "Anjunabeats"
+      "label": "Anjunabeats",
+      "index": "49:08:00",
+      "start": "49:08",
+      "startSeconds": 2948
     }
   ]
 }
