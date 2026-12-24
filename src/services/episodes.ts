@@ -22,6 +22,8 @@ export interface Episode {
   hearthis_id?: string;
   hearthis_url?: string;
   image_cover?: string;
+  /** Theme colour picked from the cover by `bun run colours`. */
+  cover_colour?: string;
   image_bg?: string;
   description: string;
   tracks: Track[];

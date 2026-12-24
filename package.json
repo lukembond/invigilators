@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/extract-cover-colours.mjs && astro build",
     "preview": "astro preview",
     "lint": "eslint src",
     "test:e2e": "playwright test",
@@ -13,6 +13,7 @@
     "typecheck": "tsc --noEmit",
     "waveforms": "node scripts/fetch-waveforms.mjs",
     "times": "node scripts/apply-cuesheet-timings.mjs",
+    "colours": "node scripts/extract-cover-colours.mjs",
     "format": "prettier --write src/**/*.{astro,js,ts,json,css}",
     "prepare": "husky"
   },
@@ -35,6 +36,7 @@
     "pngjs": "^7.0.0",
     "prettier": "^3.10.3",
     "prettier-plugin-astro": "^1.1.2",
+    "sharp": "^0.35.4",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3"
   },
