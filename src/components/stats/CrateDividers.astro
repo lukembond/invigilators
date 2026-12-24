@@ -1,0 +1,56 @@
+---
+import type { SeriesStats } from "../../services/stats";
+import { plural } from "./shared";
+
+interface Props {
+  crates: SeriesStats[number]["stats"]["crates"];
+}
+
+const { crates } = Astro.props;
+const busiest = crates.reduce((best, crate) => (crate.count > best.count ? crate : best));
+const empty = crates.filter(({ count }) => !count).map(({ letter }) => letter);
+---
+
+<figure>
+  <figcaption class="font-mono text-[9px] uppercase tracking-[0.18em] text-(--muted-foreground)">
+    Crate dividers · every record filed A–Z by artist
+  </figcaption>
+  <ol
+    class="mt-4 flex h-40 items-end gap-px border-b-2 border-(--foreground)"
+    aria-label="Records by artist initial"
+  >
+    {crates.map((crate) => (
+      <li
+        class:list={[
+          "flex min-w-0 flex-1 flex-col items-center justify-start rounded-t-[3px] pt-1 font-mono text-[9px] leading-none",
+          crate === busiest
+            ? "bg-(--accent) text-(--foreground)"
+            : crate.count
+              ? "bg-(--primary) text-[rgba(240,228,228,0.75)]"
+              : "bg-[rgba(240,228,228,0.06)] text-(--muted-foreground)",
+        ]}
+        style={`height:${Math.max(14, (crate.count / Math.max(1, busiest.count)) * 100)}%`}
+        title={
+          crate.top
+            ? `${crate.letter}: ${crate.count} records by ${crate.artists} artists, led by ${crate.top}`
+            : `${crate.letter}: empty`
+        }
+      >
+        <span aria-hidden="true">{crate.letter}</span>
+        <span class="sr-only">
+          {crate.letter}: {crate.count} records
+        </span>
+      </li>
+    ))}
+  </ol>
+  {busiest.top && (
+    <p class="mt-4 font-mono text-[11px] text-(--muted-foreground)">
+      Fullest crate:{" "}
+      <strong class="font-(family-name:--font-display) text-2xl text-(--foreground)">
+        {busiest.letter}
+      </strong>{" "}
+      · {plural(busiest.count, "record")} from {plural(busiest.artists, "artist")}, front of the
+      crate: {busiest.top}.{empty.length > 0 && ` Empty: ${empty.join(" ")}.`}
+    </p>
+  )}
+</figure>

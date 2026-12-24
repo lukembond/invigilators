@@ -1,0 +1,62 @@
+---
+import type { SeriesStats } from "../../services/stats";
+import CrateDividers from "./CrateDividers.astro";
+import StatsSection from "./StatsSection.astro";
+import { percent, seriesBlock } from "./shared";
+
+interface Props {
+  seriesStats: SeriesStats;
+}
+
+const { seriesStats } = Astro.props;
+const remixerTone = ["", "text-(--accent)", "text-(--muted-foreground)"];
+---
+
+<StatsSection id="stats-remix" eyebrow="07 · Versions" title="Remix culture">
+  {seriesStats.map(({ key, stats }) => (
+    <div class="mt-8 grid gap-10 lg:grid-cols-[1.4fr_1fr]" {...seriesBlock(key)}>
+      <div>
+        <div
+          class="flex h-14 overflow-hidden rounded-md font-mono text-[11px] uppercase tracking-[0.1em]"
+          role="img"
+          aria-label={`${percent(stats.remixShare)} remixes, ${percent(1 - stats.remixShare)} originals and other versions`}
+        >
+          <span
+            class="flex items-center bg-(--accent) px-3"
+            style={`width:${stats.remixShare * 100}%`}
+          >
+            {percent(stats.remixShare)} remixes
+          </span>
+          <span class="flex flex-1 items-center justify-end bg-[rgba(240,228,228,0.08)] px-3 text-(--muted-foreground)">
+            {percent(1 - stats.remixShare)} originals
+          </span>
+        </div>
+        {stats.remixers.length > 0 && (
+          <>
+            <p class="mt-8 mb-3 font-mono text-[9px] uppercase tracking-[0.18em] text-(--muted-foreground)">
+              Most-trusted remixers
+            </p>
+            <ul
+              class="flex flex-wrap items-baseline gap-x-5 gap-y-2"
+              aria-label="Most-trusted remixers"
+            >
+              {stats.remixers.map((remixer, index) => (
+                <li
+                  class:list={[
+                    "font-(family-name:--font-display) font-bold leading-none",
+                    remixerTone[index % 3],
+                  ]}
+                  style={`font-size:${12 + (remixer.count / stats.remixers[0].count) * 26}px`}
+                >
+                  {remixer.name}{" "}
+                  <sup class="font-mono text-[10px] font-normal">{remixer.count}</sup>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </div>
+      <CrateDividers crates={stats.crates} />
+    </div>
+  ))}
+</StatsSection>

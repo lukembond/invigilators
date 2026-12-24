@@ -1,0 +1,27 @@
+---
+import type { SeriesStats } from "../../services/stats";
+
+interface Props {
+  seriesStats: SeriesStats;
+}
+
+const { seriesStats } = Astro.props;
+---
+
+<form
+  class="justify-self-center max-[1100px]:col-span-full max-[1100px]:row-start-2 max-[1100px]:pb-3"
+  data-series-filter
+  onsubmit="return false"
+>
+  <fieldset class="flex flex-wrap items-center justify-center gap-1.5">
+    <legend class="sr-only">Mix series</legend>
+    {seriesStats.map(({ key, name, stats }) => (
+      <label class="cursor-pointer">
+        <input class="peer sr-only" type="radio" name="series" value={key} checked={key === ""} />
+        <span class="block whitespace-nowrap rounded-full border border-(--border) px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-(--muted-foreground) transition-colors peer-checked:border-(--accent) peer-checked:bg-(--accent) peer-checked:text-(--foreground) peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--foreground) hover:text-(--foreground)">
+          {name} <span class="opacity-70">{stats.mixes}</span>
+        </span>
+      </label>
+    ))}
+  </fieldset>
+</form>

@@ -1,0 +1,29 @@
+---
+import StatsSection from "./StatsSection.astro";
+---
+
+<StatsSection
+  id="stats-finder"
+  eyebrow="08 · Crate dig"
+  title="Did we play it?"
+  lede="Search every tracklist. If the cue sheet knows where a record starts, play just that track."
+>
+  <label class="mt-6 block">
+    <span class="sr-only">Search tracks</span>
+    <input
+      class="w-full border-0 border-b-2 border-(--accent) bg-transparent py-3 font-(family-name:--font-display) text-[clamp(22px,3vw,34px)] text-(--foreground) placeholder:text-[rgba(154,96,104,0.6)] focus:outline-none"
+      type="search"
+      placeholder="Artist, title or label…"
+      autocomplete="off"
+      data-track-search
+    />
+  </label>
+  <p
+    class="mt-3 font-mono text-[10px] text-(--muted-foreground)"
+    data-track-summary
+    aria-live="polite"
+  >
+    Type an artist, title or label to dig through every cue sheet.
+  </p>
+  <ol class="mt-2" aria-label="Track appearances" data-track-results></ol>
+</StatsSection>

@@ -1,0 +1,79 @@
+---
+import Layout from "../layouts/Layout.astro";
+import BookletWordmark from "../components/BookletWordmark.astro";
+import SectionNav from "../components/SectionNav.astro";
+import ArtistChart from "../components/stats/ArtistChart.astro";
+import ClipDock from "../components/stats/ClipDock.astro";
+import CuesheetBarcode from "../components/stats/CuesheetBarcode.astro";
+import LabelEras from "../components/stats/LabelEras.astro";
+import MixQuickView from "../components/stats/MixQuickView.astro";
+import RemixCulture from "../components/stats/RemixCulture.astro";
+import RepeatPlays from "../components/stats/RepeatPlays.astro";
+import RigCheck from "../components/stats/RigCheck.astro";
+import SeriesFilter from "../components/stats/SeriesFilter.astro";
+import StatsHero from "../components/stats/StatsHero.astro";
+import TrackFinder from "../components/stats/TrackFinder.astro";
+import YearsTimeline from "../components/stats/YearsTimeline.astro";
+import { getEpisodes } from "../services/episodes";
+import { buildBarcode, buildMixIndex, buildSeriesStats, buildTimeline } from "../services/stats";
+
+const episodes = await getEpisodes();
+const mixes = buildMixIndex(episodes);
+const seriesStats = buildSeriesStats(episodes);
+const timeline = buildTimeline(episodes);
+const barcode = buildBarcode(episodes, mixes);
+const years = timeline.map(({ year }) => year);
+const oldestMixes = [...episodes].reverse();
+---
+
+<Layout
+  title="Stats | The Invigilators"
+  description="Fun numbers from The Invigilators mix archive, plus a track finder that plays just that cut."
+  canonicalPath="/stats/"
+>
+  <main
+    id="stats-app"
+    class="booklet-view is-visible flex h-screen w-screen flex-col overflow-hidden bg-(--background) text-(--foreground)"
+    aria-label="Stats"
+  >
+    <div class="booklet-topbar grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-(--border) bg-(--background) px-8 max-[1100px]:h-auto max-[1100px]:grid-rows-[56px_auto] max-[700px]:grid-cols-[auto_1fr] max-[700px]:px-4">
+      <SectionNav mixCount={episodes.length} active="stats" />
+      <SeriesFilter seriesStats={seriesStats} />
+      <BookletWordmark />
+    </div>
+
+    <div class="site-scrollbar flex-1 overflow-x-hidden overflow-y-auto" data-stats-scroll>
+      <StatsHero seriesStats={seriesStats} />
+      <YearsTimeline timeline={timeline} />
+      <ArtistChart seriesStats={seriesStats} />
+      <LabelEras seriesStats={seriesStats} years={years} />
+      <CuesheetBarcode barcode={barcode} seriesStats={seriesStats} />
+      <RigCheck seriesStats={seriesStats} oldestMixes={oldestMixes} />
+      <RepeatPlays seriesStats={seriesStats} />
+      <RemixCulture seriesStats={seriesStats} />
+      <TrackFinder />
+      <div class="h-24"></div>
+    </div>
+
+    <MixQuickView />
+    <ClipDock />
+  </main>
+
+  <script
+    id="stats-mixes"
+    type="application/json"
+    set:html={JSON.stringify(mixes).replace(/</g, "\\u003c")}
+  />
+</Layout>
+
+<style is:global>
+  #stats-app [hidden] {
+    display: none !important;
+  }
+</style>
+
+<script>
+  import { initStats } from "../scripts/stats";
+
+  initStats();
+</script>

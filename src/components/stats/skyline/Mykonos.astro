@@ -1,0 +1,114 @@
+---
+// Kato Mili windmills on the hill, the whitewashed old town and Paraportiani church.
+const hill = { start: [0, 160], control: [130, 118], end: [280, 176] } as const;
+const hillY = (x: number) => {
+  let best = { dx: Infinity, y: hill.end[1] as number };
+  for (let t = 0; t <= 1; t += 0.01) {
+    const u = 1 - t;
+    const px = u * u * hill.start[0] + 2 * u * t * hill.control[0] + t * t * hill.end[0];
+    const py = u * u * hill.start[1] + 2 * u * t * hill.control[1] + t * t * hill.end[1];
+    if (Math.abs(px - x) < best.dx) best = { dx: Math.abs(px - x), y: py };
+  }
+  return best.y;
+};
+const point = (cx: number, cy: number, radius: number, degrees: number) => {
+  const angle = (degrees * Math.PI) / 180;
+  return `${(cx + Math.cos(angle) * radius).toFixed(1)},${(cy + Math.sin(angle) * radius).toFixed(1)}`;
+};
+const windmills = [44, 122, 200].map((cx, index) => {
+  const base = hillY(cx) + 4;
+  const hub = { x: cx, y: base - 52 };
+  const tilt = index * 14;
+  return {
+    cx,
+    base,
+    hub,
+    spokes: Array.from({ length: 8 }, (_, spoke) => point(hub.x, hub.y, 34, tilt + spoke * 45)),
+    sails: Array.from({ length: 4 }, (_, sail) => {
+      const angle = tilt + sail * 90;
+      return [
+        point(hub.x, hub.y, 8, angle),
+        point(hub.x, hub.y, 34, angle),
+        point(hub.x, hub.y, 30, angle + 16),
+        point(hub.x, hub.y, 8, angle + 30),
+      ].join(" ");
+    }),
+  };
+});
+const houses = [
+  [300, 168, 34, 44],
+  [326, 150, 30, 62],
+  [350, 176, 40, 36],
+  [384, 158, 26, 54],
+  [404, 140, 36, 72],
+  [434, 170, 30, 42],
+  [458, 154, 40, 58],
+  [492, 176, 34, 36],
+  [520, 162, 22, 50],
+];
+---
+
+<g class="sk-back">
+  <path
+    d={`M0 220 L0 ${hill.start[1]} Q${hill.control.join(" ")} ${hill.end.join(" ")} L300 220 Z`}
+  ></path>
+</g>
+{windmills.map(({ cx, base, hub, spokes, sails }) => (
+  <>
+    <g class="sk-line">
+      {spokes.map((tip) => (
+        <path d={`M${hub.x} ${hub.y}L${tip.replace(",", " ")}`} stroke-width="1.5" />
+      ))}
+    </g>
+    <g class="sk-white">
+      <rect x={cx - 13} y={base - 48} width="26" height="48" rx="2" />
+    </g>
+    <g class="sk-front">
+      {sails.map((points) => (
+        <polygon points={points} />
+      ))}
+      <circle cx={hub.x} cy={hub.y} r="3" />
+      <polygon points={`${cx - 15},${base - 46} ${cx},${base - 66} ${cx + 15},${base - 46}`} />
+    </g>
+    <g class="sk-cut">
+      <path
+        d={`M${cx - 4} ${base} V${base - 12} Q${cx} ${base - 18} ${cx + 4} ${base - 12} V${base} Z`}
+      />
+    </g>
+  </>
+))}
+<g class="sk-white">
+  {houses.map(([x, y, width, height]) => (
+    <rect x={x} y={y} width={width} height={height} />
+  ))}
+  <!-- Paraportiani -->
+  <path d="M556 212 V160 H580 V150 A14 14 0 0 1 608 150 V164 H622 V212 Z"></path>
+  <rect x="562" y="138" width="14" height="22"></rect>
+  <path d="M562 138 A7 7 0 0 1 576 138 Z"></path>
+</g>
+<g class="sk-front">
+  <rect x="568" y="120" width="2" height="12"></rect>
+  <rect x="564" y="124" width="10" height="2"></rect>
+  <rect x="593" y="126" width="2" height="10"></rect>
+  <rect x="589" y="129" width="10" height="2"></rect>
+  <rect x="0" y="212" width="640" height="8"></rect>
+</g>
+<g class="sk-cut">
+  <rect x="310" y="182" width="6" height="8"></rect>
+  <rect x="334" y="164" width="6" height="8"></rect>
+  <path d="M362 212 V196 Q366 190 370 196 V212 Z"></path>
+  <rect x="414" y="154" width="6" height="8"></rect>
+  <rect x="426" y="176" width="6" height="8"></rect>
+  <path d="M470 212 V196 Q474 190 478 196 V212 Z"></path>
+  <rect x="502" y="186" width="6" height="8"></rect>
+  <path d="M566 146 Q569 141 572 146 V152 H566 Z"></path>
+</g>
+<g class="sk-lit">
+  <rect x="392" y="172" width="5" height="7"></rect>
+  <rect x="466" y="166" width="5" height="7"></rect>
+  <rect x="528" y="176" width="5" height="7"></rect>
+  <path d="M586 212 V192 Q590 186 594 192 V212 Z"></path>
+</g>
+<g class="sk-sea">
+  <path d="M300 216 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0"></path>
+</g>
