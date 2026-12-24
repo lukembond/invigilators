@@ -17,87 +17,129 @@
   "tracks": [
     {
       "n": 1,
-      "artist": "Alex M.O.R.P.H. & Rank1",
+      "artist": "Alex M.O.R.P.H. & Rank 1",
       "title": "Life Less Ordinary (Rafael Frost Remix)",
-      "label": "High Contrast"
+      "label": "High Contrast",
+      "index": "00:53:00",
+      "start": "0:53",
+      "startSeconds": 53
     },
     {
       "n": 2,
       "artist": "Matt Darey feat. Marcella Wood",
       "title": "Beautiful (John Johnson Remix)",
-      "label": "Incentive"
+      "label": "Incentive",
+      "index": "07:20:00",
+      "start": "7:20",
+      "startSeconds": 440
     },
     {
       "n": 3,
       "artist": "Ralphie B",
       "title": "Disclosure",
-      "label": "In Trance We Trust"
+      "label": "In Trance We Trust",
+      "index": "12:14:00",
+      "start": "12:14",
+      "startSeconds": 734
     },
     {
       "n": 4,
       "artist": "Perpetuous Dreamer",
-      "title": "Dust.Wav (Armin van Buuren's Rising Star Mix)",
-      "label": "Armind"
+      "title": "Dust.wav (Armin van Buuren's Rising Star Mix)",
+      "label": "Armind",
+      "index": "18:53:00",
+      "start": "18:53",
+      "startSeconds": 1133
     },
     {
       "n": 5,
       "artist": "Daniel Kandi",
       "title": "Child",
-      "label": "Anjunabeats"
+      "label": "Anjunabeats",
+      "index": "25:43:00",
+      "start": "25:43",
+      "startSeconds": 1543
     },
     {
       "n": 6,
       "artist": "Lemon & Einar K",
       "title": "Hope",
-      "label": "Flashover"
+      "label": "Flashover",
+      "index": "31:46:00",
+      "start": "31:46",
+      "startSeconds": 1906
     },
     {
       "n": 7,
       "artist": "Mirco de Govia",
       "title": "Epic Monolith",
-      "label": "Xtravaganza"
+      "label": "Xtravaganza",
+      "index": "36:38:00",
+      "start": "36:38",
+      "startSeconds": 2198
     },
     {
       "n": 8,
-      "artist": "Super 8 & Tab",
+      "artist": "Super8 & Tab",
       "title": "Suru",
-      "label": "Anjunabeats"
+      "label": "Anjunabeats",
+      "index": "44:00:00",
+      "start": "44:00",
+      "startSeconds": 2640
     },
     {
       "n": 9,
       "artist": "Andy Moor & Adam White pres. Whiteroom",
       "title": "The White Room",
-      "label": "Liquid Asset"
+      "label": "Liquid Asset",
+      "index": "51:54:00",
+      "start": "51:54",
+      "startSeconds": 3114
     },
     {
       "n": 10,
       "artist": "Above & Beyond",
       "title": "Good For Me (Darren Tate Remix)",
-      "label": "Anjunabeats"
+      "label": "Anjunabeats",
+      "index": "58:23:00",
+      "start": "58:23",
+      "startSeconds": 3503
     },
     {
       "n": 11,
       "artist": "Gouryella",
       "title": "Ligaya (Original Instrumental Mix)",
-      "label": "Tsunami"
+      "label": "Tsunami",
+      "index": "64:51:00",
+      "start": "1:04:51",
+      "startSeconds": 3891
     },
     {
       "n": 12,
       "artist": "Stoneface & Terminal",
       "title": "Super Nature (Giuseppe Ottaviani Remix)",
-      "label": "euphonic"
+      "label": "euphonic",
+      "index": "70:39:00",
+      "start": "1:10:39",
+      "startSeconds": 4239
     },
     {
       "n": 13,
       "artist": "Vincent De Moor",
       "title": "Fly Away (Sean Tyas Remix)",
-      "label": "Combined Forces"
+      "label": "Combined Forces",
+      "index": "76:25:00",
+      "start": "1:16:25",
+      "startSeconds": 4585
     },
     {
       "n": 14,
       "artist": "O'Callaghan & Kearney",
       "title": "Exactly",
-      "label": "Discover"
+      "label": "Discover",
+      "index": "82:46:00",
+      "start": "1:22:46",
+      "startSeconds": 4966
     }
   ]
 }

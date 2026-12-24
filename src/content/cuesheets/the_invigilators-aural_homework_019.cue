@@ -4,7 +4,7 @@ FILE "01-The_Invigilators-Aural_Homework_020_Light_Mix-2016-07-31.mp3" MP3
   TRACK 01 AUDIO
     PERFORMER "Sean Tyas"
     TITLE "Reach Out (Giuseppe Ottaviani Remix Edit)"
-    INDEX 01 00:00:00
+    INDEX 01 00:54:00
   TRACK 02 AUDIO
     PERFORMER "Standerwick & Jennifer Rene"
     TITLE "All Of Us"

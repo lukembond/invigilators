@@ -4,7 +4,7 @@ FILE "02-The_Invigilators-Aural_Homework_020_Dark_Mix-2016-07-30.mp3" MP3
   TRACK 01 AUDIO
     PERFORMER "Darren Porter"
     TITLE "To Feel Again"
-    INDEX 01 00:00:00
+    INDEX 01 00:54:00
   TRACK 02 AUDIO
     PERFORMER "Factor B"
     TITLE "Sapera"

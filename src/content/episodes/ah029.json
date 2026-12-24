@@ -19,79 +19,118 @@
       "n": 1,
       "artist": "Lemon & Einar K",
       "title": "Hope (Alex Byrka Remix)",
-      "label": "Flashover"
+      "label": "Flashover",
+      "index": "00:52:00",
+      "start": "0:52",
+      "startSeconds": 52
     },
     {
       "n": 2,
       "artist": "Darren Tate vs. Jono Grant",
       "title": "Let The Light Shine In (Drival Remix)",
-      "label": "Armada Captivating"
+      "label": "Armada Captivating",
+      "index": "05:58:00",
+      "start": "5:58",
+      "startSeconds": 358
     },
     {
       "n": 3,
       "artist": "Orkidea",
       "title": "Forward Forever (Indecent Noise Remix)",
-      "label": "Pure Trance NEON"
+      "label": "Pure Trance NEON",
+      "index": "12:40:00",
+      "start": "12:40",
+      "startSeconds": 760
     },
     {
       "n": 4,
       "artist": "Dan Thompson",
       "title": "Spectrum",
-      "label": "Nocturnal Animals"
+      "label": "Nocturnal Animals",
+      "index": "17:31:00",
+      "start": "17:31",
+      "startSeconds": 1051
     },
     {
       "n": 5,
       "artist": "Rapid Eye",
       "title": "Circa Forever (Sean Tyas Remix)",
-      "label": "Armada Captivating"
+      "label": "Armada Captivating",
+      "index": "23:37:00",
+      "start": "23:37",
+      "startSeconds": 1417
     },
     {
       "n": 6,
       "artist": "Lost In Noise",
       "title": "Heeding The Call",
-      "label": "Who's Afraid Of 138?!"
+      "label": "Who's Afraid Of 138?!",
+      "index": "29:02:00",
+      "start": "29:02",
+      "startSeconds": 1742
     },
     {
       "n": 7,
       "artist": "Scot Project",
       "title": "H (Hypnotize)",
-      "label": "Outburst"
+      "label": "Outburst",
+      "index": "34:03:00",
+      "start": "34:03",
+      "startSeconds": 2043
     },
     {
       "n": 8,
       "artist": "Tastexperience",
       "title": "Time (Madwave Remix)",
-      "label": "Black Hole"
+      "label": "Black Hole",
+      "index": "40:31:00",
+      "start": "40:31",
+      "startSeconds": 2431
     },
     {
       "n": 9,
       "artist": "Solarstone & Robert Nickson",
       "title": "Voyager II (Club Mix)",
-      "label": "Black Hole"
+      "label": "Black Hole",
+      "index": "45:23:00",
+      "start": "45:23",
+      "startSeconds": 2723
     },
     {
       "n": 10,
       "artist": "Les Hemstock",
-      "title": "Ascension (2019 mix)",
-      "label": "Neural Music"
+      "title": "Ascension (2019 Mix)",
+      "label": "Neural Music",
+      "index": "50:36:00",
+      "start": "50:36",
+      "startSeconds": 3036
     },
     {
       "n": 11,
       "artist": "Sean Tyas & John Askew",
       "title": "Unkonscious",
-      "label": "VII"
+      "label": "VII",
+      "index": "55:28:00",
+      "start": "55:28",
+      "startSeconds": 3328
     },
     {
       "n": 12,
       "artist": "Giuseppe Ottaviani",
       "title": "Moscow River",
-      "label": "Black Hole"
+      "label": "Black Hole",
+      "index": "61:16:00",
+      "start": "1:01:16",
+      "startSeconds": 3676
     },
     {
       "n": 13,
       "artist": "Simon O'Shine & Ahmed Romel",
       "title": "The Love Potion (Aly & Fila Remix)",
-      "label": "Future Sound Of Egypt"
+      "label": "Future Sound Of Egypt",
+      "index": "65:26:00",
+      "start": "1:05:26",
+      "startSeconds": 3926
     }
   ]
 }
