@@ -24,7 +24,7 @@ const titleLetters = "Invigilators".split("");
   </video>
 
   <div
-    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(13,2,5,0.16)_0%,rgba(13,2,5,0.48)_70%,rgba(13,2,5,0.82)_100%)]"
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,color-mix(in_srgb,var(--background)_16%,transparent)_0%,color-mix(in_srgb,var(--background)_48%,transparent)_70%,color-mix(in_srgb,var(--background)_82%,transparent)_100%)]"
   >
   </div>
 
@@ -69,18 +69,18 @@ const titleLetters = "Invigilators".split("");
     <div class="landing-rule h-px w-30 origin-center bg-(--primary)" aria-hidden="true"></div>
     <button
       id="enter-btn"
-      class="enter-btn pointer-events-auto relative z-2 isolate cursor-pointer overflow-hidden border border-[rgba(240,228,228,0.35)] bg-transparent px-10 py-3.5 text-[11px] font-normal uppercase tracking-[0.3em] text-(--foreground) indent-[0.3em] transition-[border-color,background,box-shadow] duration-300 hover:border-[rgba(140,10,23,0.9)] hover:bg-[rgba(140,10,23,0.12)] hover:shadow-[0_0_26px_rgba(196,17,42,0.22),0_0_0_1px_rgba(196,17,42,0.22)_inset] hover:outline-none focus-visible:border-[rgba(140,10,23,0.9)] focus-visible:bg-[rgba(140,10,23,0.12)] focus-visible:shadow-[0_0_26px_rgba(196,17,42,0.22),0_0_0_1px_rgba(196,17,42,0.22)_inset] focus-visible:outline-none"
+      class="enter-btn pointer-events-auto relative z-2 isolate cursor-pointer overflow-hidden border border-(--foreground)/35 bg-transparent px-10 py-3.5 text-[11px] font-normal uppercase tracking-[0.3em] text-(--foreground) indent-[0.3em] transition-[border-color,background,box-shadow] duration-300 hover:border-(--primary)/90 hover:bg-(--primary)/12 hover:shadow-[0_0_26px_color-mix(in_srgb,var(--accent)_22%,transparent),0_0_0_1px_color-mix(in_srgb,var(--accent)_22%,transparent)_inset] hover:outline-none focus-visible:border-(--primary)/90 focus-visible:bg-(--primary)/12 focus-visible:shadow-[0_0_26px_color-mix(in_srgb,var(--accent)_22%,transparent),0_0_0_1px_color-mix(in_srgb,var(--accent)_22%,transparent)_inset] focus-visible:outline-none"
       type="button">Open Booklet</button
     >
   </div>
 
   <div
-    class="corner-accent corner-accent--top pointer-events-none absolute left-8 top-8 size-12 border-l border-t border-[rgba(140,10,23,0.5)]"
+    class="corner-accent corner-accent--top pointer-events-none absolute left-8 top-8 size-12 border-l border-t border-(--primary)/50"
     aria-hidden="true"
   >
   </div>
   <div
-    class="corner-accent corner-accent--bottom pointer-events-none absolute bottom-8 right-8 size-12 border-b border-r border-[rgba(140,10,23,0.5)]"
+    class="corner-accent corner-accent--bottom pointer-events-none absolute bottom-8 right-8 size-12 border-b border-r border-(--primary)/50"
     aria-hidden="true"
   >
   </div>

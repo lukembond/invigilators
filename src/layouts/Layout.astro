@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { THEME_STORAGE_KEY } from "../scripts/constants";
 
 interface Props {
   title: string;
@@ -52,6 +53,19 @@ const imageUrl = image ? new URL(image, siteUrl).toString() : undefined;
     <link rel="apple-touch-icon" sizes="180x180" href="/favicons/apple-touch-icon-180x180.png" />
     <link rel="shortcut icon" href="/favicons/favicon.ico" />
     <meta name="theme-color" content="#dc143c" />
+
+    <!-- Restore the last episode's palette before first paint so pages don't flash the default. -->
+    <script is:inline define:vars={{ themeStorageKey: THEME_STORAGE_KEY }}>
+      try {
+        const colour = localStorage.getItem(themeStorageKey);
+        if (colour && /^#[0-9a-f]{6}$/i.test(colour)) {
+          document.documentElement.style.setProperty("--theme", colour);
+          document.querySelector('meta[name="theme-color"]')?.setAttribute("content", colour);
+        }
+      } catch {
+        // Storage is unavailable; keep the default palette.
+      }
+    </script>
 
     <!-- Google Analytics -->
     <script defer src="https://www.googletagmanager.com/gtag/js?id=G-ZQ0PNZ57Y4"></script>

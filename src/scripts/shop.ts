@@ -188,7 +188,7 @@ export const initShop = () => {
 
     const imageButton = document.createElement("button");
     imageButton.className =
-      "shop-product-open block aspect-square w-full cursor-pointer overflow-hidden border-0 bg-[#0a0104] p-0 text-left";
+      "shop-product-open block aspect-square w-full cursor-pointer overflow-hidden border-0 bg-(--surface) p-0 text-left";
     imageButton.type = "button";
     imageButton.dataset.productSlug = offer.slug;
     imageButton.setAttribute("aria-label", `View ${offer.name}`);
@@ -321,7 +321,7 @@ export const initShop = () => {
       label.textContent = isBundle(offer) ? product.name : "Select option";
       const select = document.createElement("select");
       select.className =
-        "w-full border border-(--border) bg-[#150306] px-3 py-3 text-xs normal-case tracking-normal text-(--foreground) focus-visible:border-(--accent) focus-visible:outline-none";
+        "w-full border border-(--border) bg-(--card) px-3 py-3 text-xs normal-case tracking-normal text-(--foreground) focus-visible:border-(--accent) focus-visible:outline-none";
       select.dataset.bundleOffer = isBundle(offer) ? product.id : "";
       select.name = isBundle(offer) ? `bundle-${product.id}` : "variant";
 
