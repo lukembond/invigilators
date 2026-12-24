@@ -101,11 +101,21 @@ test("filters every chart by mix series and searches track appearances", async (
   await expect(page.locator(`[data-barcode-row]:visible:not([data-type="${type}"])`)).toHaveCount(
     0
   );
-  const seriesArtists = inSeries.map(({ track }) => normalise(track.artist));
+  const creditsFor = (track: Track) =>
+    track.artist.split(/\s+(?:with|feat\.|vs\.|pres\.)\s+/i).map(normalise);
+  const seriesArtists = inSeries.flatMap(({ track }) => creditsFor(track));
   const seriesLabels = inSeries.map(({ track }) => normalise(track.label));
-  expect(seriesArtists).toContain(
-    normalise(await firstRanked(page, "Most-played artists", "strong").innerText())
+  const topArtist = normalise(await firstRanked(page, "Most-played artists", "strong").innerText());
+  expect(seriesArtists).toContain(topArtist);
+  await expect(firstRanked(page, "Most-played artists", ".font-mono")).toHaveText(
+    String(inSeries.filter(({ track }) => creditsFor(track).includes(topArtist)).length)
   );
+  for (const name of await page
+    .getByRole("list", { name: "Most-played artists" })
+    .locator("strong:visible")
+    .allInnerTexts()) {
+    expect(name).not.toMatch(/\s(?:with|feat\.|vs\.|pres\.)\s/i);
+  }
   expect(seriesLabels).toContain(
     normalise(await firstRanked(page, "Most-played labels", ".truncate").innerText())
   );
