@@ -19,10 +19,20 @@ test("fades to the episode cover colour and keeps it on other pages", async ({ p
   const second = coverColour("ah035");
   expect(first).toMatch(/^#[0-9a-f]{6}$/i);
 
+  await page.addInitScript(() => {
+    const w = window as unknown as { themeFades: number };
+    w.themeFades = 0;
+    document.addEventListener("transitionrun", (event) => {
+      if (event.target === document.documentElement && event.propertyName === "--theme")
+        w.themeFades++;
+    });
+  });
   await page.goto("/episodes/ah036");
   await expect(page.locator("#mix-overlay")).toHaveAttribute("aria-hidden", "false");
-  // Mid-fade the colour is on its way, not snapped to the cover colour.
-  expect(await theme(page)).not.toBe(toRgb(first));
+  // The colour eases in through a CSS transition rather than snapping to the cover colour.
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { themeFades: number }).themeFades))
+    .toBeGreaterThan(0);
   await expect.poll(() => theme(page), { timeout: 8_000 }).toBe(toRgb(first));
 
   await page.locator("#overlay-next").click();
@@ -33,6 +43,19 @@ test("fades to the episode cover colour and keeps it on other pages", async ({ p
     await page.goto(path);
     expect(await theme(page)).toBe(toRgb(second));
   }
+});
+
+test("fades to a mix's cover colour when it opens in the stats quick view", async ({ page }) => {
+  await page.goto("/stats/");
+  const cover = page.getByRole("list", { name: "Mixes by year" }).getByRole("link").first();
+  const id = (await cover.getAttribute("href"))!.split("/").filter(Boolean).pop()!;
+  const colour = coverColour(id);
+  await cover.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect.poll(() => theme(page), { timeout: 8_000 }).toBe(toRgb(colour));
+
+  await page.reload();
+  expect(await theme(page)).toBe(toRgb(colour));
 });
 
 test("switches colour instantly when motion is reduced", async ({ page }) => {

@@ -2,6 +2,7 @@ import type { MixIndex } from "../services/stats";
 import { MIX_FORMAT_NAMES } from "./constants";
 import { formatTrackTime, shouldHandleTileClick } from "./episode";
 import { fetchHearthisStream } from "./player";
+import { setThemeColour } from "./theme";
 import { escapeHtml } from "./utils";
 
 type Mix = MixIndex[number];
@@ -288,6 +289,7 @@ const initMixView = (dialog: HTMLDialogElement, mixes: MixIndex, dock: HTMLEleme
     if (!mix) return false;
 
     opener = from;
+    setThemeColour(mix.colour ?? undefined);
     if (cover) {
       cover.src = sitePath(mix.image);
       cover.alt = mix.title;
