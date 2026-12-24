@@ -42,7 +42,7 @@ const yearRange = (first: number, last: number) =>
               <span class="stats-flap">{city(location.name)}</span>
               {flag(country(location.name)) && (
                 <span
-                  class="stats-flag block h-3 w-4.5 shrink-0 overflow-hidden rounded-[2px]"
+                  class="stats-flag block h-3 w-4.5 shrink-0 overflow-hidden rounded-xs"
                   aria-hidden="true"
                   set:html={flag(country(location.name))}
                 />
