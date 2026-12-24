@@ -26,8 +26,8 @@ const empty = crates.filter(({ count }) => !count).map(({ letter }) => letter);
           crate === busiest
             ? "bg-(--accent) text-(--foreground)"
             : crate.count
-              ? "bg-(--primary) text-[rgba(240,228,228,0.75)]"
-              : "bg-[rgba(240,228,228,0.06)] text-(--muted-foreground)",
+              ? "bg-(--primary) text-(--foreground)/75"
+              : "bg-(--foreground)/6 text-(--muted-foreground)",
         ]}
         style={`height:${Math.max(14, (crate.count / Math.max(1, busiest.count)) * 100)}%`}
         title={

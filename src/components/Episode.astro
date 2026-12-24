@@ -23,7 +23,7 @@ const fallbackImage = getEpisodeBackgroundImage({ image_bg });
 
 <a
   href={`/episodes/${id}`}
-  class="album-tile group relative block aspect-square w-full origin-center cursor-pointer overflow-hidden border-0 bg-black p-0 text-(--foreground) transition-[transform,box-shadow] duration-320 ease-[cubic-bezier(0.22,1,0.36,1)] transform-gpu will-change-transform backface-hidden hover:z-5 hover:scale-[1.08] hover:shadow-[0_16px_40px_rgba(0,0,0,0.5),0_0_0_1px_rgba(240,228,228,0.22)] focus-visible:z-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[rgba(255,255,255,0.86)] hover:focus-visible:z-5"
+  class="album-tile group relative block aspect-square w-full origin-center cursor-pointer overflow-hidden border-0 bg-black p-0 text-(--foreground) transition-[transform,box-shadow] duration-320 ease-[cubic-bezier(0.22,1,0.36,1)] transform-gpu will-change-transform backface-hidden hover:z-5 hover:scale-[1.08] hover:shadow-[0_16px_40px_rgba(0,0,0,0.5),0_0_0_1px_color-mix(in_srgb,var(--foreground)_22%,transparent)] focus-visible:z-4 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[rgba(255,255,255,0.86)] hover:focus-visible:z-5"
   data-id={id}
   data-index={index}
   data-type={type}
@@ -38,7 +38,7 @@ const fallbackImage = getEpisodeBackgroundImage({ image_bg });
     decoding="async"
   />
   <span
-    class="album-tile-overlay absolute inset-x-0 bottom-0 grid translate-y-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-(--primary) bg-[rgba(13,2,5,0.88)] px-2.5 py-2 text-left opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
+    class="album-tile-overlay absolute inset-x-0 bottom-0 grid translate-y-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-t border-(--primary) bg-(--background)/88 px-2.5 py-2 text-left opacity-0 transition-[opacity,translate] duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100"
     aria-hidden="true"
   >
     <span class="flex min-w-0 flex-col gap-1">
@@ -62,7 +62,7 @@ const fallbackImage = getEpisodeBackgroundImage({ image_bg });
     )}
   </span>
   <span
-    class="album-tile-border pointer-events-none absolute inset-0 border border-[rgba(240,228,228,0)] transition-colors duration-120 group-hover:border-[rgba(240,228,228,0.38)] group-focus-visible:border-[rgba(240,228,228,0.38)]"
+    class="album-tile-border pointer-events-none absolute inset-0 border border-(--foreground)/0 transition-colors duration-120 group-hover:border-(--foreground)/38 group-focus-visible:border-(--foreground)/38"
     aria-hidden="true"
   ></span>
 </a>

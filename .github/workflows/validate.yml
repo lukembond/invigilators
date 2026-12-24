@@ -53,6 +53,9 @@ jobs:
       - name: Run typecheck
         run: bun run typecheck
 
+      - name: Check cover colours
+        run: bun run colours --check
+
       - name: Run build
         run: bun run build
 

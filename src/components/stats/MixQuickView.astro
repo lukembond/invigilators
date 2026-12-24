@@ -12,10 +12,10 @@ const metaRows = ["location", "date", "length"] as const;
   data-mix-view
 >
   <article class="stats-mix-panel ml-auto flex h-full w-[min(100%,34rem)] flex-col overflow-hidden border-l border-(--accent) bg-(--background) shadow-[-24px_0_60px_rgba(0,0,0,0.6)]">
-    <header class="relative shrink-0 bg-[#0a0104]">
+    <header class="relative shrink-0 bg-(--surface)">
       <div class="flex border-b border-(--border)">
         <img class="size-32 shrink-0 object-cover max-[480px]:size-24" alt="" data-mix-cover />
-        <div class="flex min-w-0 flex-1 flex-col justify-center border-l-[3px] border-l-(--accent) bg-[rgba(140,10,23,0.12)] py-4 pr-14 pl-5">
+        <div class="flex min-w-0 flex-1 flex-col justify-center border-l-[3px] border-l-(--accent) bg-(--primary)/12 py-4 pr-14 pl-5">
           <p
             class="font-mono text-[9px] tracking-[0.16em] text-(--muted-foreground) uppercase"
             data-mix-eyebrow
@@ -99,7 +99,7 @@ const metaRows = ["location", "date", "length"] as const;
     display: inline-flex;
   }
   .stats-mix-view::backdrop {
-    background: rgba(8, 1, 2, 0.72);
+    background: color-mix(in srgb, var(--surface) 72%, transparent);
     backdrop-filter: blur(3px);
   }
   .stats-mix-view:has([data-clip-dock]:not([hidden])) .stats-mix-panel {
@@ -109,7 +109,7 @@ const metaRows = ["location", "date", "length"] as const;
     animation: stats-mix-in 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
   .stats-mix-view [data-highlight="true"] {
-    background: rgba(140, 10, 23, 0.22);
+    background: color-mix(in srgb, var(--primary) 22%, transparent);
     box-shadow: inset 3px 0 0 var(--accent);
   }
   @keyframes stats-mix-in {

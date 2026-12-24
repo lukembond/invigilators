@@ -1,5 +1,6 @@
 import type { Episode } from "../services/episodes";
 import { getTrackStartSeconds } from "./episode";
+import { onThemeFrame } from "./theme";
 
 export const renderTrackMarkers = (episode: Episode, duration: number | null) => {
   if (!duration || duration <= 0) return "";
@@ -10,8 +11,8 @@ export const renderTrackMarkers = (episode: Episode, duration: number | null) =>
       if (startSeconds === null) return "";
       const position = Math.min(100, Math.max(0, (startSeconds / duration) * 100));
       return `<span class="pointer-events-none absolute inset-y-0 z-20" style="left: ${position}%" data-track-marker data-start-seconds="${startSeconds}">
-        <span class="absolute inset-y-1.5 left-0 w-px -translate-x-1/2 bg-[rgba(240,228,228,0.18)]"></span>
-        <span class="absolute -top-px left-0 size-0 -translate-x-1/2 border-x-[3px] border-t-4 border-x-transparent border-t-[rgba(240,228,228,0.55)]"></span>
+        <span class="absolute inset-y-1.5 left-0 w-px -translate-x-1/2 bg-(--foreground)/18"></span>
+        <span class="absolute -top-px left-0 size-0 -translate-x-1/2 border-x-[3px] border-t-4 border-x-transparent border-t-(--foreground)/55"></span>
       </span>`;
     })
     .join("");
@@ -35,6 +36,8 @@ const paintWaveform = (canvas: HTMLCanvasElement) => {
   if (canvas.height !== height) canvas.height = height;
 
   context.clearRect(0, 0, width, height);
+  // The played colour comes from CSS so it follows the episode theme.
+  const playedColour = getComputedStyle(canvas).color;
 
   const barCount = peaks.length;
   const slot = width / barCount;
@@ -61,13 +64,14 @@ const paintWaveform = (canvas: HTMLCanvasElement) => {
     const barHeight = Math.max(dpr * 1.5, amplitude * maxBar);
     const x = index * slot + (slot - barWidth) / 2;
     const y = mid - barHeight / 2;
-    context.fillStyle =
-      index < playedBars ? "rgba(230, 66, 82, 0.95)" : "rgba(240, 228, 228, 0.34)";
+    context.globalAlpha = index < playedBars ? 0.95 : 1;
+    context.fillStyle = index < playedBars ? playedColour : "rgba(240, 228, 228, 0.34)";
     drawBar(x, y, barWidth, barHeight);
   }
 
   if (ratio > 0) {
     const playheadX = Math.min(width - dpr, ratio * width);
+    context.globalAlpha = 1;
     context.fillStyle = "rgba(240, 228, 228, 0.9)";
     context.fillRect(playheadX, 0, dpr, height);
   }
@@ -82,10 +86,25 @@ const waveformResizeObserver =
       })
     : null;
 
+const paintedCanvases = new Set<HTMLCanvasElement>();
+let repaintsOnThemeChange = false;
+const repaintOnThemeChange = () => {
+  if (repaintsOnThemeChange) return;
+  repaintsOnThemeChange = true;
+  onThemeFrame(() => {
+    for (const canvas of paintedCanvases) {
+      if (canvas.isConnected) paintWaveform(canvas);
+      else paintedCanvases.delete(canvas);
+    }
+  });
+};
+
 export const setWaveform = (canvas: HTMLCanvasElement, peaks: number[]) => {
   waveformPeaks.set(canvas, peaks);
   waveformProgress.set(canvas, 0);
   waveformResizeObserver?.observe(canvas);
+  paintedCanvases.add(canvas);
+  repaintOnThemeChange();
   window.requestAnimationFrame(() => paintWaveform(canvas));
 };
 

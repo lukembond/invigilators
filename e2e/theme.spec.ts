@@ -1,0 +1,43 @@
+import { readFileSync } from "node:fs";
+import { expect, test, type Page } from "@playwright/test";
+
+const coverColour = (id: string): string =>
+  JSON.parse(readFileSync(`src/content/episodes/${id}.json`, "utf-8")).cover_colour;
+
+const toRgb = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return `rgb(${r}, ${g}, ${b})`;
+};
+
+const theme = (page: Page) =>
+  page.evaluate(() =>
+    getComputedStyle(document.documentElement).getPropertyValue("--theme").trim()
+  );
+
+test("fades to the episode cover colour and keeps it on other pages", async ({ page }) => {
+  const first = coverColour("ah036");
+  const second = coverColour("ah035");
+  expect(first).toMatch(/^#[0-9a-f]{6}$/i);
+
+  await page.goto("/episodes/ah036");
+  await expect(page.locator("#mix-overlay")).toHaveAttribute("aria-hidden", "false");
+  // Mid-fade the colour is on its way, not snapped to the cover colour.
+  expect(await theme(page)).not.toBe(toRgb(first));
+  await expect.poll(() => theme(page), { timeout: 8_000 }).toBe(toRgb(first));
+
+  await page.locator("#overlay-next").click();
+  await expect(page).toHaveURL(/\/episodes\/ah035$/);
+  await expect.poll(() => theme(page), { timeout: 8_000 }).toBe(toRgb(second));
+
+  for (const path of ["/stats/", "/shop/", "/"]) {
+    await page.goto(path);
+    expect(await theme(page)).toBe(toRgb(second));
+  }
+});
+
+test("switches colour instantly when motion is reduced", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/episodes/ah036");
+  await expect(page.locator("#mix-overlay")).toHaveAttribute("aria-hidden", "false");
+  expect(await theme(page)).toBe(toRgb(coverColour("ah036")));
+});

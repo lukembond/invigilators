@@ -29,11 +29,11 @@ const position = (year: number) => ((year - first) / span) * 100;
         <div class="min-w-170">
           <ol aria-label="Most-played labels">
             {stats.labels.map((label) => (
-              <li class="grid grid-cols-[180px_1fr_92px] items-center gap-4 border-b border-[rgba(27,6,9,0.12)] py-2">
+              <li class="grid grid-cols-[180px_1fr_92px] items-center gap-4 border-b border-(--ink)/12 py-2">
                 <span class="truncate font-bold">{label.name}</span>
                 <span class="relative block h-9" aria-hidden="true">
                   <span
-                    class="absolute top-1/2 h-px bg-[rgba(27,6,9,0.45)]"
+                    class="absolute top-1/2 h-px bg-(--ink)/45"
                     style={`left:${position(label.first)}%;right:${((last - label.last) / span) * 100}%`}
                   />
                   {Object.entries(label.byYear).map(([year, count]) => (
@@ -45,8 +45,8 @@ const position = (year: number) => ((year - first) / span) * 100;
                   ))}
                 </span>
                 <span class="text-right font-mono text-[11px] leading-tight tabular-nums">
-                  {label.count} <span class="text-[#5b2a31]">plays</span>
-                  <span class="block text-[9px] text-[#5b2a31]">
+                  {label.count} <span class="text-(--ink-muted)">plays</span>
+                  <span class="block text-[9px] text-(--ink-muted)">
                     {plural(label.mixes, "mix", "mixes")}
                   </span>
                 </span>
@@ -54,7 +54,7 @@ const position = (year: number) => ((year - first) / span) * 100;
             ))}
           </ol>
           <div
-            class="grid grid-cols-[180px_1fr_92px] gap-4 pt-2 font-mono text-[9px] text-[#5b2a31]"
+            class="grid grid-cols-[180px_1fr_92px] gap-4 pt-2 font-mono text-[9px] text-(--ink-muted)"
             aria-hidden="true"
           >
             <span />

@@ -46,7 +46,7 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
     <div class="detail-nav-group flex items-center gap-1.5">
       <button
         id="overlay-prev"
-        class="detail-nav-button flex cursor-pointer items-center justify-center border border-(--border) bg-transparent px-2 py-1.25 text-(--foreground) transition-[color,border-color,background,opacity] duration-120 enabled:hover:border-(--primary) enabled:hover:bg-[rgba(140,10,23,0.15)] enabled:hover:outline-none enabled:focus-visible:border-(--primary) enabled:focus-visible:bg-[rgba(140,10,23,0.15)] enabled:focus-visible:outline-none disabled:cursor-default disabled:opacity-30"
+        class="detail-nav-button flex cursor-pointer items-center justify-center border border-(--border) bg-transparent px-2 py-1.25 text-(--foreground) transition-[color,border-color,background,opacity] duration-120 enabled:hover:border-(--primary) enabled:hover:bg-(--primary)/15 enabled:hover:outline-none enabled:focus-visible:border-(--primary) enabled:focus-visible:bg-(--primary)/15 enabled:focus-visible:outline-none disabled:cursor-default disabled:opacity-30"
         type="button"
         aria-label="Previous album"
       >
@@ -60,7 +60,7 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
       </button>
       <button
         id="overlay-next"
-        class="detail-nav-button flex cursor-pointer items-center justify-center border border-(--border) bg-transparent px-2 py-1.25 text-(--foreground) transition-[color,border-color,background,opacity] duration-120 enabled:hover:border-(--primary) enabled:hover:bg-[rgba(140,10,23,0.15)] enabled:hover:outline-none enabled:focus-visible:border-(--primary) enabled:focus-visible:bg-[rgba(140,10,23,0.15)] enabled:focus-visible:outline-none disabled:cursor-default disabled:opacity-30"
+        class="detail-nav-button flex cursor-pointer items-center justify-center border border-(--border) bg-transparent px-2 py-1.25 text-(--foreground) transition-[color,border-color,background,opacity] duration-120 enabled:hover:border-(--primary) enabled:hover:bg-(--primary)/15 enabled:hover:outline-none enabled:focus-visible:border-(--primary) enabled:focus-visible:bg-(--primary)/15 enabled:focus-visible:outline-none disabled:cursor-default disabled:opacity-30"
         type="button"
         aria-label="Next album"
       >
@@ -98,8 +98,8 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
   </div>
 
   <div class="mix-detail-body grid min-h-0 flex-1 grid-cols-[380px_minmax(0,1fr)] overflow-hidden max-[900px]:grid-cols-[minmax(260px,36vw)_minmax(0,1fr)] max-[700px]:block max-[700px]:flex-none max-[700px]:overflow-visible">
-    <aside class="mix-detail-left flex min-h-0 flex-col overflow-hidden border-r border-(--border) bg-[#0a0104] max-[700px]:overflow-visible max-[700px]:border-r-0">
-      <div class="detail-art-panel relative shrink-0 min-[701px]:flex min-[701px]:items-center min-[701px]:justify-center min-[701px]:bg-[#0a0104]">
+    <aside class="mix-detail-left flex min-h-0 flex-col overflow-hidden border-r border-(--border) bg-(--surface) max-[700px]:overflow-visible max-[700px]:border-r-0">
+      <div class="detail-art-panel relative shrink-0 min-[701px]:flex min-[701px]:items-center min-[701px]:justify-center min-[701px]:bg-(--surface)">
         <img
           id="overlay-image"
           class="block aspect-square w-full object-cover max-[700px]:object-contain min-[701px]:h-[min(380px,44vh)] min-[701px]:object-contain [@media(min-width:701px)_and_(max-height:700px)]:h-[min(300px,30vh)]"
@@ -108,7 +108,7 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
         />
       </div>
 
-      <div class="detail-art-caption shrink-0 border-b border-l-[3px] border-b-(--border) border-l-(--accent) bg-[rgba(140,10,23,0.12)] px-5 py-4 [@media(min-width:701px)_and_(max-height:700px)]:py-3">
+      <div class="detail-art-caption shrink-0 border-b border-l-[3px] border-b-(--border) border-l-(--accent) bg-(--primary)/12 px-5 py-4 [@media(min-width:701px)_and_(max-height:700px)]:py-3">
         <h2
           id="overlay-title"
           class="text-xl font-bold leading-[1.1] tracking-[0.04em] text-(--foreground)"
