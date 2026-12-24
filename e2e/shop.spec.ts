@@ -65,6 +65,10 @@ const makeCart = (quantity: number) => ({
   ],
 });
 
+// The scrollbar follows the theme palette; with no stored episode colour it is the default red accent.
+const siteScrollbarColour =
+  /^color\(srgb 0\.7686\d* 0\.0666\d* 0\.1647\d* \/ 0\.42\) color\(srgb [\d. ]+ \/ 0\.42\)$/;
+
 test.describe("Fourthwall shop", () => {
   test("renders products, opens details, manages cart, and redirects to checkout", async ({
     page,
@@ -126,7 +130,7 @@ test.describe("Fourthwall shop", () => {
     await expect(page.locator("#shop-product-image")).toHaveAttribute("src", product.images[0].url);
     await expect(page.locator("#shop-product-gallery")).toHaveCSS(
       "scrollbar-color",
-      "rgba(196, 17, 42, 0.42) rgba(13, 2, 5, 0.42)"
+      siteScrollbarColour
     );
     await page.getByRole("button", { name: "View image 2 of 2" }).click();
     await expect(page.locator("#shop-product-image")).toHaveAttribute("src", product.images[1].url);
@@ -154,7 +158,7 @@ test.describe("Fourthwall shop", () => {
     await expect(page.locator("#booklet")).toBeVisible();
     await expect(page.locator("#booklet .booklet-grid-wrap")).toHaveCSS(
       "scrollbar-color",
-      "rgba(196, 17, 42, 0.42) rgba(13, 2, 5, 0.42)"
+      siteScrollbarColour
     );
     await expect(page.locator("#mixes-nav-link")).toHaveAttribute("aria-current", "page");
     await page.locator("#shop-nav-link").click();
