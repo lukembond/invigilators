@@ -1,0 +1,94 @@
+---
+import * as flags from "country-flag-icons/string/3x2";
+import type { SeriesStats } from "../../services/stats";
+import { city } from "./shared";
+
+type Stats = SeriesStats[number]["stats"];
+
+interface Props {
+  locations: Stats["locations"];
+  lastYear: Stats["lastYear"];
+}
+
+const { locations, lastYear } = Astro.props;
+// Locations use "UK", but flags are keyed by ISO 3166 code.
+const flagCodes: Record<string, string> = { UK: "GB" };
+const country = (location: string) => location.split(",")[1]?.trim() ?? "";
+const flag = (code: string) => flags[(flagCodes[code] ?? code) as keyof typeof flags];
+const yearRange = (first: number, last: number) =>
+  first === last ? first : `${String(first).slice(2)}–${String(last).slice(2)}`;
+---
+
+<div class="self-start rounded-md border border-[#2a1c00] bg-[#0a0800] p-4 font-mono text-[#ffb000] shadow-[inset_0_0_40px_rgba(255,176,0,0.05)]">
+  <div class="mb-3 flex items-center justify-between border-b border-[#2a1c00] pb-2 text-[10px] uppercase tracking-[0.3em]">
+    <span>Departures</span>
+    <span class="stats-blink">● Live</span>
+  </div>
+  <table class="w-full text-left text-[12px] uppercase tracking-[0.08em]">
+    <caption class="sr-only">Recording locations</caption>
+    <thead class="text-[9px] text-[#a67300]">
+      <tr>
+        <th class="pb-2 font-normal">Destination</th>
+        <th class="pb-2 font-normal">Mixes</th>
+        <th class="pb-2 font-normal">Years</th>
+        <th class="pb-2 text-right font-normal">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {locations.map((location) => (
+        <tr class="border-t border-[#1d1400]">
+          <td class="py-2.5">
+            <span class="flex items-center gap-2 whitespace-nowrap">
+              <span class="stats-flap">{city(location.name)}</span>
+              {flag(country(location.name)) && (
+                <span
+                  class="stats-flag block h-3 w-4.5 shrink-0 overflow-hidden rounded-[2px]"
+                  aria-hidden="true"
+                  set:html={flag(country(location.name))}
+                />
+              )}
+              <span class="text-[9px] text-[#a67300]">{country(location.name)}</span>
+            </span>
+          </td>
+          <td class="py-2.5 tabular-nums">{String(location.count).padStart(2, "0")}</td>
+          <td class="py-2.5 tabular-nums">{yearRange(location.first, location.last)}</td>
+          <td class="py-2.5 text-right text-[10px]">
+            {location.last === lastYear ? (
+              <span class="text-[#7dff9a]">Boarding</span>
+            ) : (
+              `Departed ${location.last}`
+            )}
+          </td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+
+<style is:global>
+  .stats-blink {
+    animation: stats-blink 1.4s steps(2, start) infinite;
+  }
+  .stats-flag svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    filter: saturate(0.85) brightness(0.95);
+  }
+  .stats-flap {
+    display: inline-block;
+    background: #1d1400;
+    padding: 1px 4px;
+    letter-spacing: 0.18em;
+  }
+  @keyframes stats-blink {
+    to {
+      visibility: hidden;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stats-blink {
+      animation: none !important;
+    }
+  }
+</style>

@@ -1,6 +1,8 @@
 ---
 import Episode from "./Episode.astro";
+import BookletWordmark from "./BookletWordmark.astro";
 import FormatIcons from "./FormatIcons.astro";
+import MetaIcon from "./MetaIcon.astro";
 import SectionNav from "./SectionNav.astro";
 import { mixFormats, type Episode as EpisodeType } from "../services/episodes";
 
@@ -18,17 +20,7 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
 >
   <div class="booklet-topbar grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-(--border) bg-(--background) px-8 max-[700px]:grid-cols-[auto_1fr] max-[700px]:px-4">
     <SectionNav mixCount={allEpisodes.length} active="mixes" />
-    <div
-      class="booklet-wordmark col-start-3 flex flex-col items-end justify-self-end leading-none text-(--foreground) max-[700px]:col-start-2"
-      aria-label="the Invigilators"
-    >
-      <span class="text-[9px] font-light uppercase tracking-[0.45em] text-[rgba(240,228,228,0.55)] indent-[0.45em]">
-        the
-      </span>
-      <strong class="text-[17px] font-bold uppercase tracking-[0.18em] indent-[0.18em]">
-        Invigilators
-      </strong>
-    </div>
+    <BookletWordmark />
   </div>
 
   <div class="booklet-grid-wrap site-scrollbar flex flex-1 items-start justify-center overflow-x-hidden overflow-y-auto p-[clamp(18px,4vw,48px)]">
@@ -126,36 +118,15 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
       <div class="detail-meta-panel flex shrink-0 items-stretch border-b border-(--border)">
         <div class="flex min-w-0 flex-1 flex-col gap-2.5 px-5 py-4 [@media(min-width:701px)_and_(max-height:700px)]:gap-2 [@media(min-width:701px)_and_(max-height:700px)]:py-3">
           <p class="flex items-center gap-2 font-mono text-[11px] tracking-[0.04em] text-(--foreground)">
-            <svg
-              class="size-4 shrink-0 fill-none stroke-(--primary) stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 1 1 16 0Z"></path>
-              <circle cx="12" cy="10" r="3"></circle>
-            </svg>
+            <MetaIcon name="location" />
             <span id="overlay-location" class="uppercase"></span>
           </p>
           <p class="flex items-center gap-2 font-mono text-[11px] tracking-[0.04em] text-(--foreground)">
-            <svg
-              class="size-4 shrink-0 fill-none stroke-(--primary) stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path d="M8 2v4M16 2v4M3 10h18"></path>
-              <rect x="3" y="4" width="18" height="18" rx="2"></rect>
-            </svg>
+            <MetaIcon name="date" />
             <span id="overlay-date"></span>
           </p>
           <p class="flex items-center gap-2 font-mono text-[11px] tracking-[0.04em] text-(--foreground)">
-            <svg
-              class="size-4 shrink-0 fill-none stroke-(--primary) stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"
-              viewBox="0 0 24 24"
-              aria-hidden="true"
-            >
-              <path d="M12 6v6l4 2"></path>
-              <circle cx="12" cy="12" r="10"></circle>
-            </svg>
+            <MetaIcon name="length" />
             <span id="overlay-length"></span>
           </p>
         </div>

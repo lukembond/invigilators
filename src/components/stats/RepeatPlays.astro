@@ -1,0 +1,69 @@
+---
+import type { SeriesStats } from "../../services/stats";
+import StatsSection from "./StatsSection.astro";
+import { ledeClass, plural, seriesBlock, tallyGroups } from "./shared";
+
+interface Props {
+  seriesStats: SeriesStats;
+}
+
+const { seriesStats } = Astro.props;
+---
+
+<StatsSection id="stats-repeats" eyebrow="06 · Rewind" title="Back on the decks">
+  {seriesStats.map(({ key, stats }) => (
+    <div {...seriesBlock(key)}>
+      <p class={ledeClass}>
+        {stats.repeatCount
+          ? `${plural(stats.repeatCount, "song")} made it into more than one mix (any version counts). The biggest comebacks:`
+          : "Not a single repeat in this series. Fresh crate every time."}
+      </p>
+      <ol class="mt-6 border-t-2 border-(--foreground)" aria-label="Repeat plays">
+        {stats.repeats.map((repeat) => (
+          <li class="grid grid-cols-[minmax(110px,auto)_minmax(0,1fr)_auto] items-center gap-x-6 gap-y-2 border-b border-dashed border-(--border) py-4 max-[700px]:grid-cols-[auto_minmax(0,1fr)]">
+            <span
+              class="flex h-9 items-stretch"
+              role="img"
+              aria-label={`played ${repeat.mixes.length} times`}
+            >
+              {tallyGroups(repeat.mixes.length).map((marks) => (
+                <span class="relative mr-3 flex gap-1.5">
+                  {Array.from({ length: Math.min(4, marks) }, () => (
+                    <span class="w-1 rounded-full bg-(--accent)" />
+                  ))}
+                  {marks === 5 && (
+                    <span class="absolute top-1/2 -right-1.5 -left-1.5 h-1 rotate-[-24deg] rounded-full bg-(--foreground)" />
+                  )}
+                </span>
+              ))}
+            </span>
+            <span class="min-w-0">
+              <strong class="block truncate font-(family-name:--font-display) text-xl leading-tight">
+                {repeat.title}
+              </strong>
+              <span class="block truncate font-mono text-[10px] uppercase tracking-[0.12em] text-(--muted-foreground)">
+                {repeat.artist}
+              </span>
+            </span>
+            <span class="flex flex-wrap justify-end gap-x-1 font-mono text-[10px] text-(--muted-foreground) max-[700px]:col-span-2 max-[700px]:justify-start">
+              {repeat.mixes.map((mix, index) => (
+                <>
+                  {index > 0 && <span aria-hidden="true">→</span>}
+                  <a
+                    class="underline decoration-(--border) underline-offset-2 hover:text-(--foreground) hover:decoration-(--accent)"
+                    href={mix.path}
+                    title={mix.title}
+                    data-mix-id={mix.id}
+                    data-mix-track={mix.trackIndex}
+                  >
+                    {mix.code}
+                  </a>
+                </>
+              ))}
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  ))}
+</StatsSection>

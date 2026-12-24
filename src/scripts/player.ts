@@ -3,7 +3,7 @@ import { formatTrackTime, getEpisodeDurationSeconds, getTrackStartSeconds } from
 import { escapeHtml } from "./utils";
 import { renderTrackMarkers, setWaveform } from "./waveform";
 
-const getHearthisApiUrl = (episode: Episode) => {
+export const getHearthisApiUrl = (episode: Pick<Episode, "hearthis_url">) => {
   if (!episode.hearthis_url) return null;
   try {
     const url = new URL(episode.hearthis_url);
@@ -11,6 +11,16 @@ const getHearthisApiUrl = (episode: Episode) => {
   } catch {
     return null;
   }
+};
+
+export const fetchHearthisStream = async (apiUrl: string, signal?: AbortSignal) => {
+  const response = await fetch(apiUrl, { signal });
+  if (!response.ok) throw new Error(`hearthis API returned ${response.status}`);
+  const data = (await response.json()) as { duration?: string; stream_url?: string };
+  if (typeof data.stream_url !== "string" || !data.stream_url) {
+    throw new Error("hearthis stream URL missing");
+  }
+  return { url: data.stream_url, duration: Number(data.duration) };
 };
 
 const renderHearthisEmbed = (container: HTMLElement, episode: Episode) => {
@@ -62,22 +72,17 @@ const renderHearthisAudioPlayer = async (container: HTMLElement, episode: Episod
   if (initialCanvas && episode.waveform?.length) setWaveform(initialCanvas, episode.waveform);
 
   try {
-    const response = await fetch(apiUrl);
-    if (!response.ok) throw new Error(`hearthis API returned ${response.status}`);
-    const data = (await response.json()) as {
-      duration?: string;
-      stream_url?: string;
-    };
+    const stream = await fetchHearthisStream(apiUrl);
     if (container.dataset.playerEpisodeId !== episode.id) return;
 
     const audio = container.querySelector<HTMLAudioElement>("audio");
     const toggle = container.querySelector<HTMLButtonElement>("[data-player-toggle]");
     const duration = container.querySelector<HTMLElement>("[data-player-duration]");
-    if (!audio || !data.stream_url) throw new Error("hearthis stream URL missing");
+    if (!audio) throw new Error("hearthis audio element missing");
 
-    audio.src = data.stream_url;
+    audio.src = stream.url;
     if (toggle) toggle.disabled = false;
-    if (duration) duration.textContent = formatTrackTime(Number(data.duration) || fallbackDuration);
+    if (duration) duration.textContent = formatTrackTime(stream.duration || fallbackDuration);
   } catch {
     if (container.dataset.playerEpisodeId === episode.id) renderHearthisEmbed(container, episode);
   }

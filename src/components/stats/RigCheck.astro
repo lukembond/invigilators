@@ -1,0 +1,80 @@
+---
+import FormatIcons from "../FormatIcons.astro";
+import { getEpisodePath } from "../../scripts/episode";
+import type { Episode } from "../../services/episodes";
+import type { SeriesStats } from "../../services/stats";
+import DeparturesBoard from "./DeparturesBoard.astro";
+import StatsSection from "./StatsSection.astro";
+import { formatColours, formatNames, ledeClass, seriesBlock } from "./shared";
+
+interface Props {
+  seriesStats: SeriesStats;
+  oldestMixes: Episode[];
+}
+
+const { seriesStats, oldestMixes } = Astro.props;
+---
+
+<StatsSection id="stats-rig" eyebrow="05 · Gear & geography" title="Rig check & departures">
+  {seriesStats.map(({ key, stats }) => {
+    const seriesMixes = key ? oldestMixes.filter((episode) => episode.type === key) : oldestMixes;
+    return (
+      <div
+        class="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]"
+        {...seriesBlock(key)}
+      >
+        <div>
+          <p class={ledeClass}>
+            One square per mix, oldest first, coloured by what was on the table.
+          </p>
+          <ol class="mt-5 flex flex-wrap gap-1.5" aria-label="Mixes by format">
+            {seriesMixes.map((episode) => (
+              <li>
+                <a
+                  class:list={[
+                    "block size-9 rounded-[3px] transition-transform hover:scale-125 focus-visible:scale-125 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-(--accent)",
+                    episode.format
+                      ? formatColours[episode.format]
+                      : "border border-dashed border-(--muted-foreground)",
+                  ]}
+                  href={getEpisodePath(episode)}
+                  title={`${episode.title} · ${episode.format ? formatNames[episode.format] : "Unknown"}`}
+                  data-mix-id={episode.id}
+                >
+                  <span class="sr-only">{episode.title}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+          <ul class="mt-6 grid gap-3" aria-label="Formats">
+            {stats.formats.map((format) => (
+              <li class="grid grid-cols-[14px_auto_1fr_auto] items-center gap-3 font-mono text-[11px]">
+                <span class:list={["size-3.5 rounded-[3px]", formatColours[format.format]]} />
+                <FormatIcons
+                  format={format.format}
+                  iconClass="size-5"
+                  class="text-(--foreground)"
+                />
+                <span>
+                  {formatNames[format.format]}
+                  <span class="block text-[9px] text-(--muted-foreground)">
+                    ~{Math.round(format.avgTracks)} tracks · ~{Math.round(format.avgMinutes)} min
+                    per mix
+                  </span>
+                </span>
+                <strong class="text-lg tabular-nums">{format.count}</strong>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <DeparturesBoard locations={stats.locations} lastYear={stats.lastYear} />
+      </div>
+    );
+  })}
+</StatsSection>
+
+<style is:global>
+  .stats-striped {
+    background: repeating-linear-gradient(135deg, #f0e4e4 0 4px, #c4112a 4px 8px);
+  }
+</style>

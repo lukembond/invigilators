@@ -1,0 +1,62 @@
+---
+import type { Timeline } from "../../services/stats";
+import StatsSection from "./StatsSection.astro";
+
+interface Props {
+  timeline: Timeline;
+}
+
+const { timeline } = Astro.props;
+---
+
+<StatsSection
+  id="stats-years"
+  eyebrow="01 · Timeline"
+  title="Years in the booth"
+  lede="Every sleeve, stacked by the year it was recorded. Dashed columns are the years the decks stayed quiet."
+>
+  <div class="site-scrollbar mt-4 -mx-4 overflow-x-auto px-4 pt-6 pb-3">
+    <ol class="flex min-w-max items-end gap-2" aria-label="Mixes by year">
+      {timeline.map(({ year, mixes }) => (
+        <li
+          class="stats-year flex w-14 flex-col items-center gap-2"
+          data-year-column
+          data-empty={String(!mixes.length)}
+        >
+          <ol
+            class="flex min-h-12 w-full flex-col-reverse items-center gap-1 rounded-sm"
+            aria-label={`${year} mixes`}
+          >
+            {mixes.map((mix) => (
+              <li class="w-full" data-type={mix.type}>
+                <a
+                  class="group relative block aspect-square w-full overflow-hidden rounded-sm shadow-[0_6px_16px_rgba(0,0,0,0.45)] outline-offset-2 transition-transform hover:z-10 hover:scale-150 focus-visible:z-10 focus-visible:scale-150 focus-visible:outline-2 focus-visible:outline-(--accent)"
+                  href={mix.path}
+                  title={`${mix.title} (${mix.code})`}
+                  data-mix-id={mix.id}
+                >
+                  <img
+                    class="h-full w-full object-cover"
+                    src={mix.image}
+                    alt={mix.title}
+                    loading="lazy"
+                    width="56"
+                    height="56"
+                  />
+                </a>
+              </li>
+            ))}
+          </ol>
+          <span class="font-mono text-[10px] text-(--muted-foreground)">{year}</span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</StatsSection>
+
+<style is:global>
+  .stats-year[data-empty="true"] > ol {
+    border: 1px dashed rgba(154, 96, 104, 0.45);
+    height: 3rem;
+  }
+</style>

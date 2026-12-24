@@ -1,0 +1,75 @@
+---
+import type { SeriesStats } from "../../services/stats";
+import StatsSection from "./StatsSection.astro";
+import { plural, seriesBlock } from "./shared";
+
+interface Props {
+  seriesStats: SeriesStats;
+  years: number[];
+}
+
+const { seriesStats, years } = Astro.props;
+const first = years[0];
+const last = years[years.length - 1];
+const span = years.length - 1 || 1;
+const position = (year: number) => ((year - first) / span) * 100;
+---
+
+<StatsSection
+  id="stats-labels"
+  eyebrow="03 · Sleeve notes"
+  title="Label eras"
+  lede="When each favourite label was in the bag. Lines run from first to last play; dots grow with the number of records that year."
+  paper
+>
+  {seriesStats.map(({ key, stats }) => {
+    const peak = Math.max(1, ...stats.labels.flatMap((label) => Object.values(label.byYear)));
+    return (
+      <div class="site-scrollbar mt-8 overflow-x-auto pb-2" {...seriesBlock(key)}>
+        <div class="min-w-170">
+          <ol aria-label="Most-played labels">
+            {stats.labels.map((label) => (
+              <li class="grid grid-cols-[180px_1fr_92px] items-center gap-4 border-b border-[rgba(27,6,9,0.12)] py-2">
+                <span class="truncate font-bold">{label.name}</span>
+                <span class="relative block h-9" aria-hidden="true">
+                  <span
+                    class="absolute top-1/2 h-px bg-[rgba(27,6,9,0.45)]"
+                    style={`left:${position(label.first)}%;right:${((last - label.last) / span) * 100}%`}
+                  />
+                  {Object.entries(label.byYear).map(([year, count]) => (
+                    <span
+                      class="absolute top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-(--primary) mix-blend-multiply"
+                      style={`left:${position(Number(year))}%;width:${8 + (count / peak) * 26}px;height:${8 + (count / peak) * 26}px`}
+                      title={`${year}: ${count}`}
+                    />
+                  ))}
+                </span>
+                <span class="text-right font-mono text-[11px] leading-tight tabular-nums">
+                  {label.count} <span class="text-[#5b2a31]">plays</span>
+                  <span class="block text-[9px] text-[#5b2a31]">
+                    {plural(label.mixes, "mix", "mixes")}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ol>
+          <div
+            class="grid grid-cols-[180px_1fr_92px] gap-4 pt-2 font-mono text-[9px] text-[#5b2a31]"
+            aria-hidden="true"
+          >
+            <span />
+            <span class="relative h-3">
+              {years
+                .filter((_, index) => index % 3 === 0 || index === years.length - 1)
+                .map((year) => (
+                  <span class="absolute -translate-x-1/2" style={`left:${position(year)}%`}>
+                    {year}
+                  </span>
+                ))}
+            </span>
+          </div>
+        </div>
+      </div>
+    );
+  })}
+</StatsSection>

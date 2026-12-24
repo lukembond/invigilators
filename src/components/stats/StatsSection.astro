@@ -1,0 +1,44 @@
+---
+import { containerClass, eyebrowClass, headingClass, ledeClass } from "./shared";
+
+interface Props {
+  id: string;
+  eyebrow: string;
+  title: string;
+  lede?: string;
+  paper?: boolean;
+}
+
+const { id, eyebrow, title, lede, paper = false } = Astro.props;
+---
+
+{paper ? (
+  <section class="stats-paper py-[clamp(40px,7vw,88px)] text-[#1b0609]" aria-labelledby={id}>
+    <div class={containerClass}>
+      <p class="font-mono text-[10px] uppercase tracking-[0.24em] text-(--primary)">{eyebrow}</p>
+      <h2 id={id} class={headingClass}>
+        {title}
+      </h2>
+      {lede && <p class="mt-3 max-w-[60ch] text-sm leading-relaxed text-[#5b2a31]">{lede}</p>}
+      <slot />
+    </div>
+  </section>
+) : (
+  <div class={containerClass}>
+    <section class="border-t border-(--border) py-[clamp(40px,7vw,88px)]" aria-labelledby={id}>
+      <p class={eyebrowClass}>{eyebrow}</p>
+      <h2 id={id} class={headingClass}>
+        {title}
+      </h2>
+      {lede && <p class={ledeClass}>{lede}</p>}
+      <slot />
+    </section>
+  </div>
+)}
+
+<style is:global>
+  .stats-paper {
+    background:
+      radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.6), transparent 60%), #efe3d6;
+  }
+</style>

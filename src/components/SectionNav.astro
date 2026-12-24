@@ -1,40 +1,47 @@
 ---
 interface Props {
   mixCount: number;
-  active: "mixes" | "shop";
+  active: "mixes" | "shop" | "stats";
   showCart?: boolean;
   showCurrency?: boolean;
   currencies?: readonly { code: string; label: string }[];
 }
 
 const { mixCount, active, showCart = false, showCurrency = false, currencies = [] } = Astro.props;
+const linkClass =
+  "whitespace-nowrap border-b py-1 transition-colors hover:text-(--foreground) max-[360px]:text-[9px]";
+const activeClass = "border-(--accent) text-(--foreground)";
+const inactiveClass = "border-transparent text-(--muted-foreground)";
 ---
 
 <nav
-  class="flex items-center gap-5 justify-self-start font-mono text-[10px] tracking-[0.08em] max-[700px]:gap-2 max-[360px]:gap-1"
+  class="flex items-center gap-3 justify-self-start font-mono text-[10px] tracking-[0.08em] max-[700px]:gap-2 max-[360px]:gap-1"
   aria-label="Sections"
 >
   <a
     id="mixes-nav-link"
-    class:list={[
-      "border-b border-transparent py-1 text-(--muted-foreground) transition-colors hover:text-(--foreground) max-[360px]:text-[9px]",
-      { "border-(--accent) text-(--foreground)": active === "mixes" },
-    ]}
+    class:list={[linkClass, active === "mixes" ? activeClass : inactiveClass]}
     href="/?view=mixes"
     aria-current={active === "mixes" ? "page" : undefined}
   >
     <span id="selected-counter">{mixCount} Mixes</span>
   </a>
+  <span class="h-3 w-px bg-(--muted-foreground) opacity-60" aria-hidden="true"></span>
   <a
     id="shop-nav-link"
-    class:list={[
-      "border-b border-transparent py-1 text-(--muted-foreground) transition-colors hover:text-(--foreground) max-[360px]:text-[9px]",
-      { "border-(--accent) text-(--foreground)": active === "shop" },
-    ]}
+    class:list={[linkClass, active === "shop" ? activeClass : inactiveClass]}
     href="/shop/"
     aria-current={active === "shop" ? "page" : undefined}
   >
     Merch
+  </a>
+  <span class="h-3 w-px bg-(--muted-foreground) opacity-60" aria-hidden="true"></span>
+  <a
+    class:list={[linkClass, active === "stats" ? activeClass : inactiveClass]}
+    href="/stats/"
+    aria-current={active === "stats" ? "page" : undefined}
+  >
+    Stats
   </a>
   {showCurrency && (
     <div class="flex items-center">

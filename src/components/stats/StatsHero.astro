@@ -1,0 +1,75 @@
+---
+import type { SeriesStats } from "../../services/stats";
+import Skyline from "./Skyline.astro";
+import { containerClass, eyebrowClass, percent, plural, seriesBlock } from "./shared";
+
+interface Props {
+  seriesStats: SeriesStats;
+}
+
+const { seriesStats } = Astro.props;
+---
+
+<div class="relative isolate overflow-hidden">
+  {seriesStats.map(({ key, stats }) => (
+    <div {...seriesBlock(key)}>
+      <Skyline locations={stats.locations.map(({ name }) => name)} />
+    </div>
+  ))}
+  <div class:list={[containerClass, "relative"]}>
+    <section
+      class="pt-[clamp(40px,8vw,104px)] pb-[clamp(56px,7vw,96px)]"
+      aria-labelledby="stats-title"
+    >
+      <p class={eyebrowClass}>The archive in numbers</p>
+      <h1 id="stats-title" class="sr-only">
+        Stats
+      </h1>
+      {seriesStats.map(({ key, name, stats }) => (
+        <div {...seriesBlock(key)}>
+          <p class="mt-4 max-w-[24ch] font-(family-name:--font-display) text-[clamp(30px,5.4vw,70px)] font-bold uppercase leading-[0.92] tracking-[0.01em]">
+            <span class="text-(--accent)" data-total="mixes">
+              {stats.mixes}
+            </span>{" "}
+            mixes.{" "}
+            <span class="text-(--accent)" data-total="tracks">
+              {stats.tracks}
+            </span>{" "}
+            records. <span class="text-(--muted-foreground)">~</span>
+            <span class="text-(--accent)">{stats.hours}</span> hours of music
+            <span class="text-(--muted-foreground)">
+              {" "}
+              from {plural(stats.locations.length, "city", "cities")},{" "}
+              {stats.firstYear === stats.lastYear
+                ? `in ${stats.firstYear}`
+                : `${stats.firstYear}–${stats.lastYear}`}
+              .
+            </span>
+          </p>
+          <dl class="mt-8 flex flex-wrap gap-x-10 gap-y-4 font-mono text-[11px] uppercase tracking-[0.12em] text-(--muted-foreground)">
+            <div>
+              <dt class="inline">Artists </dt>
+              <dd class="inline text-(--foreground)">{stats.artistCount}</dd>
+            </div>
+            <div>
+              <dt class="inline">Labels </dt>
+              <dd class="inline text-(--foreground)">{stats.labelCount}</dd>
+            </div>
+            <div>
+              <dt class="inline">Remixes </dt>
+              <dd class="inline text-(--foreground)">{percent(stats.remixShare)}</dd>
+            </div>
+            <div>
+              <dt class="inline">Played twice or more </dt>
+              <dd class="inline text-(--foreground)">{stats.repeatCount}</dd>
+            </div>
+            <div>
+              <dt class="inline">Series </dt>
+              <dd class="inline text-(--foreground)">{name}</dd>
+            </div>
+          </dl>
+        </div>
+      ))}
+    </section>
+  </div>
+</div>

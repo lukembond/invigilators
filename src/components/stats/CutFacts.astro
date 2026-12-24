@@ -1,0 +1,90 @@
+---
+import { formatTrackTime, getEpisodePath } from "../../scripts/episode";
+import { getMixCode, type SeriesStats } from "../../services/stats";
+import { plural, seriesBlock } from "./shared";
+
+interface Props {
+  seriesStats: SeriesStats;
+}
+
+const { seriesStats } = Astro.props;
+const labelClass = "text-[9px] uppercase tracking-[0.18em] text-(--muted-foreground)";
+---
+
+{seriesStats.map(({ key, stats }) => {
+  const tallest = Math.max(1, ...stats.cuts.bins.map(({ count }) => count));
+  const sets = [
+    { label: "Quickest set", set: stats.shortestSet },
+    { label: "Marathon", set: stats.longestSet },
+  ];
+  return (
+    <aside
+      class="grid content-start gap-6 font-mono text-[11px]"
+      aria-label="Cut facts"
+      {...seriesBlock(key)}
+    >
+      {stats.cuts.median !== null ? (
+        <>
+          <div>
+            <p class={labelClass}>Typical record</p>
+            <p class="mt-1 font-(family-name:--font-display) text-5xl font-bold">
+              {formatTrackTime(stats.cuts.median)}
+            </p>
+            <p class="text-(--muted-foreground)">
+              median of {plural(stats.cuts.count, "timed cut")}
+            </p>
+          </div>
+          <div>
+            <p class:list={[labelClass, "mb-2"]}>Cut lengths, minutes</p>
+            <div class="flex h-20 items-end gap-0.5" aria-hidden="true">
+              {stats.cuts.bins.map(({ count }) => (
+                <span
+                  class="flex-1 bg-(--accent)"
+                  style={`height:${Math.max(2, (count / tallest) * 100)}%`}
+                />
+              ))}
+            </div>
+            <div
+              class="mt-1 flex justify-between text-[9px] text-(--muted-foreground)"
+              aria-hidden="true"
+            >
+              <span>0</span>
+              <span>6</span>
+              <span>12+</span>
+            </div>
+          </div>
+          {stats.cuts.longest && (
+            <div>
+              <p class={labelClass}>Longest blend-free stretch</p>
+              <p class="mt-1">
+                <strong class="text-lg">{formatTrackTime(stats.cuts.longest.seconds)}</strong> ·{" "}
+                {stats.cuts.longest.track.artist} – {stats.cuts.longest.track.title}
+              </p>
+              <p class="text-(--muted-foreground)">{getMixCode(stats.cuts.longest.episode)}</p>
+            </div>
+          )}
+        </>
+      ) : (
+        <p class="text-(--muted-foreground)">No cue times in this series yet.</p>
+      )}
+      {stats.shortestSet && stats.longestSet && (
+        <div class="grid grid-cols-2 gap-3 border-t border-(--border) pt-4">
+          {sets.map(
+            ({ label, set }) =>
+              set && (
+                <a
+                  class="hover:text-(--accent)"
+                  href={getEpisodePath(set.episode)}
+                  data-mix-id={set.episode.id}
+                >
+                  <span class:list={[labelClass, "block"]}>{label}</span>
+                  <strong class="text-lg">{formatTrackTime(set.seconds)}</strong>
+                  <span class="block text-(--muted-foreground)">{getMixCode(set.episode)}</span>
+                </a>
+              )
+          )}
+        </div>
+      )}
+    </aside>
+  );
+})}

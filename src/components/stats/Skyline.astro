@@ -1,0 +1,110 @@
+---
+import Canberra from "./skyline/Canberra.astro";
+import Coventry from "./skyline/Coventry.astro";
+import London from "./skyline/London.astro";
+import Mykonos from "./skyline/Mykonos.astro";
+
+interface Props {
+  locations: string[];
+}
+
+// Each scene is drawn on a 640×220 canvas; locations without a drawing are skipped.
+const scenes = { canberra: Canberra, coventry: Coventry, london: London, mykonos: Mykonos };
+const sceneWidth = 640;
+const minimumScenes = 4;
+
+const { locations } = Astro.props;
+const cities = locations
+  .map((location) => {
+    const [city, country] = location.split(",").map((part) => part.trim());
+    const Scene = scenes[city.toLowerCase() as keyof typeof scenes];
+    return Scene ? { label: [city, country].filter(Boolean).join(" · "), Scene } : null;
+  })
+  .filter((city) => city !== null);
+// Repeat short lists so one loop is wider than the screen, then render it twice for a seamless wrap.
+const loop = Array.from(
+  { length: Math.ceil(minimumScenes / Math.max(1, cities.length)) },
+  () => cities
+).flat();
+---
+
+{cities.length > 0 && (
+  <div class="stats-skyline" aria-hidden="true">
+    <div
+      class="stats-skyline-track"
+      style={`animation-duration:${(loop.length * sceneWidth) / 18}s`}
+    >
+      {[...loop, ...loop].map(({ label, Scene }) => (
+        <svg viewBox={`0 0 ${sceneWidth} 220`} width={sceneWidth} height="220">
+          <Scene />
+          <text class="sk-label" x="12" y="206">
+            {label.toUpperCase()}
+          </text>
+        </svg>
+      ))}
+    </div>
+  </div>
+)}
+
+<style is:global>
+  .stats-skyline {
+    position: absolute;
+    inset: auto 0 0;
+    height: clamp(260px, 32vw, 460px);
+    overflow: hidden;
+    pointer-events: none;
+    mask-image: linear-gradient(to bottom, transparent, #000 30%);
+  }
+  .stats-skyline-track {
+    display: flex;
+    width: max-content;
+    height: 100%;
+    animation: stats-skyline linear infinite;
+  }
+  .stats-skyline svg {
+    height: 100%;
+    width: auto;
+    aspect-ratio: 640 / 220;
+    flex-shrink: 0;
+  }
+  .stats-skyline .sk-back {
+    fill: #1d0409;
+  }
+  .stats-skyline .sk-front {
+    fill: #2e070e;
+  }
+  .stats-skyline .sk-white {
+    fill: #3b0b13;
+  }
+  .stats-skyline .sk-lit {
+    fill: #6e0c17;
+  }
+  .stats-skyline .sk-cut {
+    fill: var(--background);
+  }
+  .stats-skyline .sk-line {
+    fill: none;
+    stroke: #2e070e;
+  }
+  .stats-skyline .sk-sea {
+    fill: none;
+    stroke: #6e0c17;
+    stroke-width: 1.5;
+  }
+  .stats-skyline .sk-label {
+    fill: #6e0c17;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 6px;
+    letter-spacing: 0.3em;
+  }
+  @keyframes stats-skyline {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .stats-skyline-track {
+      animation: none;
+    }
+  }
+</style>

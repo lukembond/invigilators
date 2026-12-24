@@ -30,6 +30,18 @@ import type { EpisodeTransitionDirection, HistoryUpdate } from "./types";
 import { escapeHtml, prefersReducedMotion } from "./utils";
 import { setWaveformProgress } from "./waveform";
 
+const getStatsReferrer = () => {
+  if (!document.referrer || !getEpisodeIdFromPath()) return null;
+  try {
+    const referrer = new URL(document.referrer);
+    const fromStats =
+      referrer.origin === window.location.origin && /^\/stats\/?$/.test(referrer.pathname);
+    return fromStats ? referrer.href : null;
+  } catch {
+    return null;
+  }
+};
+
 export const initAlbumOverlay = () => {
   const overlay = document.getElementById("mix-overlay");
   const closeButton = document.getElementById("overlay-close");
@@ -57,6 +69,7 @@ export const initAlbumOverlay = () => {
   let isPageTransitioning = false;
   let isTracklistHidden = false;
   let backgroundPlayback: AbortController | undefined;
+  const returnTo = getStatsReferrer();
 
   if (
     !overlay ||
@@ -212,6 +225,12 @@ export const initAlbumOverlay = () => {
   };
 
   const closeOverlay = (updateUrl = true) => {
+    if (updateUrl && returnTo) {
+      // Landed here from Stats, so closing goes back there (restoring its scroll) not to the list.
+      if (window.history.length > 1) window.history.back();
+      else window.location.assign(returnTo);
+      return;
+    }
     const tile = document.querySelector<HTMLElement>(`.album-tile[data-index="${currentIndex}"]`);
     overlay.setAttribute("aria-hidden", "true");
     stopBackgroundVideo();
@@ -350,6 +369,7 @@ export const initAlbumOverlay = () => {
     });
   });
 
+  if (returnTo) closeButton.setAttribute("aria-label", "Back to stats");
   closeButton.addEventListener("click", () => closeOverlay());
   prevButton.addEventListener("click", () => openByIndex(currentIndex - 1, "replace", "prev"));
   nextButton.addEventListener("click", () => openByIndex(currentIndex + 1, "replace", "next"));
