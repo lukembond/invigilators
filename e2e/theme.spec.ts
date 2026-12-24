@@ -19,10 +19,20 @@ test("fades to the episode cover colour and keeps it on other pages", async ({ p
   const second = coverColour("ah035");
   expect(first).toMatch(/^#[0-9a-f]{6}$/i);
 
+  await page.addInitScript(() => {
+    const w = window as unknown as { themeFades: number };
+    w.themeFades = 0;
+    document.addEventListener("transitionrun", (event) => {
+      if (event.target === document.documentElement && event.propertyName === "--theme")
+        w.themeFades++;
+    });
+  });
   await page.goto("/episodes/ah036");
   await expect(page.locator("#mix-overlay")).toHaveAttribute("aria-hidden", "false");
-  // Mid-fade the colour is on its way, not snapped to the cover colour.
-  expect(await theme(page)).not.toBe(toRgb(first));
+  // The colour eases in through a CSS transition rather than snapping to the cover colour.
+  await expect
+    .poll(() => page.evaluate(() => (window as unknown as { themeFades: number }).themeFades))
+    .toBeGreaterThan(0);
   await expect.poll(() => theme(page), { timeout: 8_000 }).toBe(toRgb(first));
 
   await page.locator("#overlay-next").click();
