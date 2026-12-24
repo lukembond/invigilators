@@ -19,31 +19,46 @@
       "n": 1,
       "artist": "Factor B & Lostly",
       "title": "Strandloper",
-      "label": "Pure Trance"
+      "label": "Pure Trance",
+      "index": "00:52:00",
+      "start": "0:52",
+      "startSeconds": 52
     },
     {
       "n": 2,
       "artist": "Greg Downey & Alex Di Stefano",
       "title": "Among Us",
-      "label": "Skullduggery"
+      "label": "Skullduggery",
+      "index": "08:31:00",
+      "start": "8:31",
+      "startSeconds": 511
     },
     {
       "n": 3,
       "artist": "Nitrous Oxide & 2sher",
       "title": "Calopsia (SoundLift Remix)",
-      "label": "Phatbull"
+      "label": "Phatbull",
+      "index": "15:01:00",
+      "start": "15:01",
+      "startSeconds": 901
     },
     {
       "n": 4,
       "artist": "Sean Tyas",
       "title": "Chrome",
-      "label": "VII"
+      "label": "VII",
+      "index": "20:07:00",
+      "start": "20:07",
+      "startSeconds": 1207
     },
     {
       "n": 5,
       "artist": "Sneijder",
       "title": "Back Home",
-      "label": "Pure Trance NEON"
+      "label": "Pure Trance NEON",
+      "index": "25:54:00",
+      "start": "25:54",
+      "startSeconds": 1554
     }
   ]
 }

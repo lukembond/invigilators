@@ -43,7 +43,7 @@ FILE "01-the_invigilators-aural_homework_007.mp3" MP3
     INDEX 01 44:49:00
   TRACK 11 AUDIO
     PERFORMER "Daniel Kandi"
-    TITLE "Insert Generic Title (Daniel Kandi vs Dennis Pedersen Remix)"
+    TITLE "Insert Generic Title (Daniel Kandi vs. Dennis Pedersen Remix)"
     INDEX 01 49:11:57
   TRACK 12 AUDIO
     PERFORMER "Eximinds"
