@@ -222,7 +222,7 @@ export const initAlbumOverlay = () => {
       })
       .join("");
 
-    player.innerHTML = "";
+    player.querySelector("audio")?.pause();
     renderPlayer(player, episode);
   };
 
@@ -234,6 +234,7 @@ export const initAlbumOverlay = () => {
       return;
     }
     const tile = document.querySelector<HTMLElement>(`.album-tile[data-index="${currentIndex}"]`);
+    player.querySelector("audio")?.pause();
     overlay.setAttribute("aria-hidden", "true");
     stopBackgroundVideo();
     document.body.classList.remove("overlay-open");

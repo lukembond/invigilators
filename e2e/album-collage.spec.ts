@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import { readScrobbler, routeSilentAudio } from "./playback";
 
 type BrowserEpisode = {
   id: string;
@@ -274,12 +275,12 @@ test.describe("Render Mix collage", () => {
 
   test("uses timestamped tracks to seek the native hearthis player", async ({ page, isMobile }) => {
     await page.route("https://www.googletagmanager.com/**", (route) => route.abort());
-    await page.route("https://example.com/ah002.mp3", (route) => route.abort());
+    await routeSilentAudio(page, "https://example.com/ah002.wav", 1);
     await page.route("https://api-v2.hearthis.at/theinvigilators/ah002/", async (route) => {
       await route.fulfill({
         contentType: "application/json",
         body: JSON.stringify({
-          stream_url: "https://example.com/ah002.mp3",
+          stream_url: "https://example.com/ah002.wav",
           waveform_url:
             "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1000' height='200'%3E%3Cpath fill='%23e8e8e8' d='M0 90h100v-40h100v80h100V20h100v160h100V60h100v80h100V35h100v130h100V75h100v50H0z'/%3E%3C/svg%3E",
         }),
@@ -290,7 +291,9 @@ test.describe("Render Mix collage", () => {
     await expect(page.locator("#mix-overlay")).toHaveAttribute("aria-hidden", "false");
     await expect(page.locator("#overlay-player [data-native-player]")).toBeVisible();
     await expect(page.locator("#overlay-player iframe")).toHaveCount(0);
-    await expect(page.locator("#overlay-player audio")).toHaveAttribute("src", /ah002\.mp3/);
+    await expect(page.locator("#overlay-player audio")).toHaveAttribute("src", /ah002\.wav/);
+    const scrobbler = await readScrobbler(page);
+    await expect.poll(scrobbler).toEqual({ watching: true, playing: false, track: null });
     await expect(page.locator("#overlay-tracks .track-row").first()).toHaveAttribute(
       "data-start-seconds",
       "54"
@@ -323,6 +326,7 @@ test.describe("Render Mix collage", () => {
       audio.play = () => {
         paused = false;
         audio.dispatchEvent(new Event("play", { bubbles: true }));
+        audio.dispatchEvent(new Event("playing"));
         return Promise.resolve();
       };
       audio.pause = () => {
@@ -352,6 +356,11 @@ test.describe("Render Mix collage", () => {
     await activateTrack();
     await expect(track).toHaveAttribute("aria-current", "true");
     await expect(track).toHaveAttribute("data-playing", "true");
+    await expect.poll(scrobbler).toEqual({
+      watching: true,
+      playing: true,
+      track: { artist: "Ferry Corsten", track: "Radio Crash", duration: 320, currentTime: 0 },
+    });
     if (isMobile) {
       await expect(playIcon).toBeHidden();
     } else {
@@ -364,10 +373,12 @@ test.describe("Render Mix collage", () => {
 
     await activateTrack();
     await expect(track).not.toHaveAttribute("data-playing");
+    await expect.poll(scrobbler).toMatchObject({ playing: false, track: { track: "Radio Crash" } });
     await page.mouse.move(0, 0);
     await expect(playIcon).toBeVisible();
     await expect(pauseIcon).toBeHidden();
 
+    await activateTrack();
     await page.locator("#overlay-player audio").evaluate((element) => {
       const audio = element as HTMLAudioElement;
       audio.currentTime = 810;
@@ -383,6 +394,45 @@ test.describe("Render Mix collage", () => {
       return audio.currentTime;
     });
     expect(currentTime).toBe(810);
+    await expect.poll(scrobbler).toEqual({
+      watching: true,
+      playing: true,
+      track: { artist: "Adymus", track: "Kaleidoscope Eyes", duration: 395, currentTime: 9 },
+    });
+    await page.locator("#overlay-close").click();
+    await expect.poll(scrobbler).toEqual({ watching: true, playing: false, track: null });
+  });
+
+  test("reports an untimed set during native playback and clears it on close", async ({ page }) => {
+    await routeSilentAudio(page, "https://example.com/full-set.wav", 60);
+    await page.route("https://api-v2.hearthis.at/theinvigilators/ah021/", (route) =>
+      route.fulfill({ json: { stream_url: "https://example.com/full-set.wav", duration: "60" } })
+    );
+    await page.goto("/episodes/ah021", { waitUntil: "domcontentloaded" });
+    const scrobbler = await readScrobbler(page);
+    await expect.poll(scrobbler).toEqual({ watching: true, playing: false, track: null });
+    await page.locator("[data-player-toggle]").click();
+    await expect.poll(scrobbler).toMatchObject({
+      playing: true,
+      track: { artist: "The Invigilators", track: "Aural Homework 021", duration: 60 },
+    });
+    await page.locator("#overlay-close").click();
+    await expect.poll(scrobbler).toEqual({ watching: true, playing: false, track: null });
+  });
+
+  test("falls back to the embed when native audio fails", async ({ page }) => {
+    await page.route("https://api-v2.hearthis.at/theinvigilators/ah021/", (route) =>
+      route.fulfill({ json: { stream_url: "https://example.com/unavailable.wav" } })
+    );
+    await page.route("https://example.com/unavailable.wav", (route) => route.abort());
+    await page.route("https://app.hearthis.at/embed/**", (route) => route.fulfill({ body: "" }));
+    await page.goto("/episodes/ah021", { waitUntil: "domcontentloaded" });
+    await expect(page.locator("#overlay-player iframe")).toHaveAttribute(
+      "src",
+      /^https:\/\/app\.hearthis\.at\/embed\//
+    );
+    const scrobbler = await readScrobbler(page);
+    await expect.poll(scrobbler).toEqual({ watching: true, playing: false, track: null });
   });
 
   test("pins the mobile mix navigation and waveform above the scrolling tracklist", async ({
@@ -393,9 +443,9 @@ test.describe("Render Mix collage", () => {
     await page.setViewportSize({ width: 390, height: 680 });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.route("https://www.googletagmanager.com/**", (route) => route.abort());
-    await page.route("https://example.com/ah002.mp3", (route) => route.abort());
+    await routeSilentAudio(page, "https://example.com/ah002.wav", 1);
     await page.route("https://api-v2.hearthis.at/theinvigilators/ah002/", (route) =>
-      route.fulfill({ json: { stream_url: "https://example.com/ah002.mp3" } })
+      route.fulfill({ json: { stream_url: "https://example.com/ah002.wav" } })
     );
     await page.goto("/episodes/ah002", { waitUntil: "domcontentloaded" });
 
