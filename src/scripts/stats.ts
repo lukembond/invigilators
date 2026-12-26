@@ -2,6 +2,7 @@ import type { MixIndex } from "../services/stats";
 import { MIX_FORMAT_NAMES } from "./constants";
 import { formatTrackTime, shouldHandleTileClick } from "./episode";
 import { fetchHearthisStream } from "./player";
+import { bindScrobblePlayback } from "./scrobble";
 import { setThemeColour } from "./theme";
 import { escapeHtml } from "./utils";
 
@@ -43,8 +44,9 @@ const initClipPlayer = (dock: HTMLElement) => {
 
   const streams = new Map<string, string>();
   let controller: AbortController | null = null;
-  let active: { end: number; name: string } | null = null;
+  let active: (Cue & { artist: string; title: string; name: string }) | null = null;
   let timer = 0;
+  const updateScrobble = bindScrobblePlayback(audio, () => active);
 
   const setStatus = (message: string, playing = false) => {
     status.textContent = message;
@@ -57,6 +59,7 @@ const initClipPlayer = (dock: HTMLElement) => {
     audio.pause();
     if (active) setStatus(`${prefix}: ${active.name}`);
     active = null;
+    updateScrobble();
     document.dispatchEvent(new CustomEvent("stats:clip", { detail: null }));
   };
 
@@ -90,6 +93,7 @@ const initClipPlayer = (dock: HTMLElement) => {
     window.clearTimeout(timer);
     audio.pause();
     active = null;
+    updateScrobble();
     const request = new AbortController();
     controller = request;
     const name = `${track.artist} – ${track.title} (${mix.title}, ${formatTrackTime(cue.start)})`;
@@ -112,13 +116,16 @@ const initClipPlayer = (dock: HTMLElement) => {
         audio.currentTime = cue.start;
         await seeked;
       }
+      if (request.signal.aborted) return;
+      active = { ...cue, artist: track.artist, title: track.title, name };
       await audio.play();
       if (request.signal.aborted) return;
-      active = { end: cue.end, name };
       setStatus(`Playing: ${name}`, true);
       scheduleStop();
     } catch (error) {
       if (request.signal.aborted) return;
+      active = null;
+      updateScrobble();
       console.error(error);
       setStatus(`Couldn't play ${track.title}. Try the full mix instead.`);
       document.dispatchEvent(new CustomEvent("stats:clip", { detail: null }));

@@ -1,5 +1,7 @@
 import type { Episode } from "../services/episodes";
+import { SITE_TITLE } from "./constants";
 import { formatTrackTime, getEpisodeDurationSeconds, getTrackStartSeconds } from "./episode";
+import { bindScrobblePlayback } from "./scrobble";
 import { escapeHtml } from "./utils";
 import { renderTrackMarkers, setWaveform } from "./waveform";
 
@@ -41,16 +43,13 @@ const renderHearthisEmbed = (container: HTMLElement, episode: Episode) => {
   return true;
 };
 
-const renderHearthisAudioPlayer = async (container: HTMLElement, episode: Episode) => {
-  const apiUrl = getHearthisApiUrl(episode);
-  if (!apiUrl) {
-    renderHearthisEmbed(container, episode);
-    return;
-  }
-
+const renderHearthisAudioPlayer = async (
+  container: HTMLElement,
+  episode: Episode,
+  apiUrl: string
+) => {
   const fallbackDuration = getEpisodeDurationSeconds(episode);
 
-  container.dataset.playerEpisodeId = episode.id;
   container.innerHTML = `
     <div class="grid grid-cols-[40px_minmax(0,1fr)] items-center gap-3" data-native-player>
       <button class="flex h-10 w-10 items-center justify-center rounded-full bg-(--primary) font-mono text-[14px] text-(--foreground) shadow-[0_4px_14px_rgba(0,0,0,0.28)] transition-[background,transform] duration-120 hover:scale-105 hover:bg-[color-mix(in_srgb,var(--accent)_85%,black)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--foreground)/70 disabled:cursor-wait disabled:opacity-45" type="button" data-player-toggle disabled aria-label="Play ${escapeHtml(episode.title)}">▶</button>
@@ -71,31 +70,52 @@ const renderHearthisAudioPlayer = async (container: HTMLElement, episode: Episod
   const initialCanvas = container.querySelector<HTMLCanvasElement>("[data-player-waveform-canvas]");
   if (initialCanvas && episode.waveform?.length) setWaveform(initialCanvas, episode.waveform);
 
+  const audio = container.querySelector<HTMLAudioElement>("audio");
+  if (!audio) throw new Error("hearthis audio element missing");
+
+  const cues = episode.tracks
+    .flatMap((track) => {
+      const start = getTrackStartSeconds(track);
+      return start !== null && Number.isFinite(start) && start >= 0 ? [{ ...track, start }] : [];
+    })
+    .sort((a, b) => a.start - b.start);
+  let streamDuration = fallbackDuration;
+  bindScrobblePlayback(audio, () => {
+    const end = Number.isFinite(audio.duration) ? audio.duration : streamDuration;
+    for (let index = cues.length - 1; index >= 0; index--) {
+      const cue = cues[index];
+      if (audio.currentTime >= cue.start) {
+        return { ...cue, end: cues[index + 1]?.start ?? end };
+      }
+    }
+    return { artist: SITE_TITLE, title: episode.title, start: 0, end: cues[0]?.start ?? end };
+  });
+
+  const fallback = (error: unknown) => {
+    if (!container.contains(audio)) return;
+    console.warn(`HearThis audio failed for ${episode.id}`, error);
+    renderEmbeddedPlayer(container, episode);
+  };
+  audio.addEventListener("error", () => fallback(audio.error), { once: true });
+
   try {
     const stream = await fetchHearthisStream(apiUrl);
-    if (container.dataset.playerEpisodeId !== episode.id) return;
+    if (!container.contains(audio)) return;
 
-    const audio = container.querySelector<HTMLAudioElement>("audio");
+    streamDuration =
+      Number.isFinite(stream.duration) && stream.duration > 0 ? stream.duration : fallbackDuration;
+    audio.src = stream.url;
     const toggle = container.querySelector<HTMLButtonElement>("[data-player-toggle]");
     const duration = container.querySelector<HTMLElement>("[data-player-duration]");
-    if (!audio) throw new Error("hearthis audio element missing");
-
-    audio.src = stream.url;
     if (toggle) toggle.disabled = false;
-    if (duration) duration.textContent = formatTrackTime(stream.duration || fallbackDuration);
-  } catch {
-    if (container.dataset.playerEpisodeId === episode.id) renderHearthisEmbed(container, episode);
+    if (duration) duration.textContent = formatTrackTime(streamDuration);
+  } catch (error) {
+    fallback(error);
   }
 };
 
-export const renderPlayer = (container: HTMLElement, episode: Episode) => {
+const renderEmbeddedPlayer = (container: HTMLElement, episode: Episode) => {
   const { mixcloud, title } = episode;
-  const hasTrackStarts = episode.tracks.some((track) => getTrackStartSeconds(track) !== null);
-
-  if (hasTrackStarts) {
-    void renderHearthisAudioPlayer(container, episode);
-    return;
-  }
 
   if (renderHearthisEmbed(container, episode)) {
     return;
@@ -115,4 +135,10 @@ export const renderPlayer = (container: HTMLElement, episode: Episode) => {
   }
 
   container.innerHTML = "";
+};
+
+export const renderPlayer = (container: HTMLElement, episode: Episode) => {
+  const apiUrl = getHearthisApiUrl(episode);
+  if (apiUrl) void renderHearthisAudioPlayer(container, episode, apiUrl);
+  else renderEmbeddedPlayer(container, episode);
 };

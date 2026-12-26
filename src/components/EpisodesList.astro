@@ -177,7 +177,7 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
         <p class="mb-2.5 font-mono text-[9px] uppercase tracking-[0.16em] text-(--muted-foreground) [@media(min-width:701px)_and_(max-height:700px)]:mb-2">
           Listen
         </p>
-        <div id="overlay-player" class="overlay-player overflow-hidden"></div>
+        <div id="overlay-player" class="overlay-player overflow-hidden" data-scrobble-player></div>
       </div>
       <div class="tracklist-heading flex shrink-0 items-center gap-2.5 border-b border-(--border) px-8 pb-3.5 pt-4.5 font-mono text-[9px] uppercase tracking-[0.16em] text-(--muted-foreground)">
         <svg

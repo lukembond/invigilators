@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { expect, test, type Page } from "@playwright/test";
+import { readScrobbler, routeSilentAudio } from "./playback";
 
 // Expectations come from the episode files so new mixes or cue timings don't break the tests.
 interface Track {
@@ -170,51 +171,12 @@ test("plays a cut straight from the cuesheet barcode", async ({ page }) => {
 
 test("plays from the selected cue and stops at the next cue", async ({ page }) => {
   const cut = playable[0];
-  // Silent PCM long enough to contain both cue positions for the shortest-ending cut.
-  const rate = 8000;
-  const bytes = Math.ceil(cut.end + 3) * rate;
-  const wave = Buffer.alloc(44 + bytes, 128);
-  wave.write("RIFF", 0);
-  wave.writeUInt32LE(36 + bytes, 4);
-  wave.write("WAVEfmt ", 8);
-  wave.writeUInt32LE(16, 16);
-  wave.writeUInt16LE(1, 20);
-  wave.writeUInt16LE(1, 22);
-  wave.writeUInt32LE(rate, 24);
-  wave.writeUInt32LE(rate, 28);
-  wave.writeUInt16LE(1, 32);
-  wave.writeUInt16LE(8, 34);
-  wave.write("data", 36);
-  wave.writeUInt32LE(bytes, 40);
-
+  await routeSilentAudio(page, "https://example.com/cue-test.wav", cut.end + 3);
   await page.route(apiUrlFor(cut.episode), (route) =>
     route.fulfill({ json: { stream_url: "https://example.com/cue-test.wav" } })
   );
-  await page.route("https://example.com/cue-test.wav", (route) => {
-    const range = route
-      .request()
-      .headers()
-      .range?.match(/^bytes=(\d+)-(\d*)$/);
-    if (!range) {
-      return route.fulfill({
-        contentType: "audio/wav",
-        headers: { "accept-ranges": "bytes" },
-        body: wave,
-      });
-    }
-    const start = Number(range[1]);
-    const end = range[2] ? Math.min(Number(range[2]), wave.length - 1) : wave.length - 1;
-    return route.fulfill({
-      status: 206,
-      contentType: "audio/wav",
-      headers: {
-        "content-range": `bytes ${start}-${end}/${wave.length}`,
-        "accept-ranges": "bytes",
-      },
-      body: wave.subarray(start, end + 1),
-    });
-  });
   await page.goto("/stats/");
+  const scrobbler = await readScrobbler(page);
   await page.getByRole("searchbox").fill(queryFor(cut));
   await page
     .getByRole("list", { name: "Track appearances" })
@@ -223,6 +185,15 @@ test("plays from the selected cue and stops at the next cue", async ({ page }) =
     .click();
   const dock = page.getByRole("complementary", { name: "Track playback" });
   await expect(dock.getByRole("status")).toContainText("Playing:");
+  await expect.poll(scrobbler).toMatchObject({
+    watching: true,
+    playing: true,
+    track: {
+      artist: cut.track.artist.trim(),
+      track: cut.track.title.trim(),
+      duration: Math.floor(cut.end - cut.start),
+    },
+  });
   const audio = page.locator("audio");
   const startsAt = await audio.evaluate((element) => (element as HTMLAudioElement).currentTime);
   expect(startsAt).toBeGreaterThanOrEqual(cut.start);
@@ -232,6 +203,7 @@ test("plays from the selected cue and stops at the next cue", async ({ page }) =
   }, cut.end);
   await expect(dock.getByRole("status")).toContainText("Finished:");
   await expect(audio).toHaveJSProperty("paused", true);
+  await expect.poll(scrobbler).toEqual({ watching: true, playing: false, track: null });
 });
 
 test("keeps the full mix link when a stream cannot be loaded", async ({ page }) => {

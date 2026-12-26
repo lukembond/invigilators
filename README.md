@@ -40,6 +40,33 @@ they don't clash with `bun run dev`. If Playwright can't install its own Chromiu
 Ubuntu 20.04), a system Chrome/Chromium is used, or set
 `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH`.
 
+### Web Scrobbler
+
+The native HearThis player exposes the current song when cue timings are
+available and the set title and artist when they aren't. Stats previews expose
+the selected song. If native playback fails and the site falls back to an
+embedded player, detection is up to that provider's Web Scrobbler connector.
+
+The stock extension needs to ship the [Invigilators connector](./integrations/web-scrobbler/invigilators.ts)
+before it can detect the site. To try it locally, copy the connector into
+`src/connectors/` in a [Web Scrobbler checkout](https://github.com/web-scrobbler/web-scrobbler/wiki/Connectors-development)
+and register it in the extension's `src/core/connectors.ts`:
+
+```ts
+{
+  label: 'The Invigilators',
+  id: 'invigilators',
+  js: 'invigilators.js',
+  matches: ['https://theinvigilators.com/*', 'http://localhost:4321/*'],
+},
+```
+
+Build and load the unpacked extension, grant site access, and connect a
+scrobbling account. Start a timed song or an untimed set and check the
+extension popup for the artist and title. Let it play until the extension's
+listening threshold is reached, then check the connected service's history.
+Remove the localhost pattern before submitting the connector upstream.
+
 ## Project Structure
 
 ```plaintext
