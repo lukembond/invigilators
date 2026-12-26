@@ -1,0 +1,99 @@
+{
+  "id": "myk007",
+  "type": "mykonos",
+  "title": "Mykonos Sessions - Part 7 - Thursday Afternoon",
+  "date": "2026-10-01",
+  "location": "Mykonos, GR",
+  "length": "52:29",
+  "format": "digital",
+  "image_cover": "/img/episode-cover/myk007.webp",
+  "cover_colour": "#5890d5",
+  "image_bg": "/img/episode-bg/myk007.webm",
+  "description": "Back for the second session for 2026 in Mykonos, the boys stick with some warm up tunes for a casual sunny afternoon at the villa. What does that mean? Well, more from the All Day I Dream label of course! This time with a bit of a subtle spacey twist. Enjoy.",
+  "cuesheet": "../cuesheets/the_invigilators-mykonos_sessions_007.cue",
+  "hearthis_id": "14823598",
+  "hearthis_url": "https://hearthis.at/theinvigilators/myk007/",
+  "tracks": [
+    {
+      "n": 1,
+      "artist": "The Invigilators",
+      "title": "Mykonos Sessions Intro",
+      "label": "",
+      "index": "00:00:00",
+      "start": "0:00",
+      "startSeconds": 0
+    },
+    {
+      "n": 2,
+      "artist": "Caramelli",
+      "title": "1700 Miles",
+      "label": "All Day I Dream",
+      "index": "01:07:00",
+      "start": "1:07",
+      "startSeconds": 67
+    },
+    {
+      "n": 3,
+      "artist": "Sebastien Leger",
+      "title": "Satellite",
+      "label": "All Day I Dream",
+      "index": "08:59:00",
+      "start": "8:59",
+      "startSeconds": 539
+    },
+    {
+      "n": 4,
+      "artist": "Roy Rosenfeld",
+      "title": "16yo",
+      "label": "All Day I Dream",
+      "index": "14:38:00",
+      "start": "14:38",
+      "startSeconds": 878
+    },
+    {
+      "n": 5,
+      "artist": "Slow Hearts",
+      "title": "Sands Of Time",
+      "label": "All Day I Dream",
+      "index": "20:40:00",
+      "start": "20:40",
+      "startSeconds": 1240
+    },
+    {
+      "n": 6,
+      "artist": "Lee Burridge",
+      "title": "Satellite Girl",
+      "label": "All Day I Dream",
+      "index": "25:54:00",
+      "start": "25:54",
+      "startSeconds": 1554
+    },
+    {
+      "n": 7,
+      "artist": "Tim Green",
+      "title": "Body Stars",
+      "label": "All Day I Dream",
+      "index": "31:25:00",
+      "start": "31:25",
+      "startSeconds": 1885
+    },
+    {
+      "n": 8,
+      "artist": "Layla Benitez feat. Max Milner",
+      "title": "Fizzy Pop",
+      "label": "All Day I Dream",
+      "index": "37:58:00",
+      "start": "37:58",
+      "startSeconds": 2278
+    },
+    {
+      "n": 9,
+      "artist": "Draso & Bona Fide",
+      "title": "Nebo",
+      "label": "All Day I Dream",
+      "index": "43:21:00",
+      "start": "43:21",
+      "startSeconds": 2601
+    }
+  ]
+}
