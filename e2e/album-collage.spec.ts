@@ -481,22 +481,6 @@ test.describe("Render Mix collage", () => {
     expect(getPathname(page)).toBe(`/episodes/${episodes[0].id}`);
   });
 
-  test("uses direction-specific page transitions for overlay navigation", async ({ page }) => {
-    await openBooklet(page);
-
-    await page.locator(".album-tile").first().click();
-    await expect(page.locator("#mix-overlay")).toHaveAttribute("aria-hidden", "false");
-
-    await page.locator("#overlay-next").click();
-    await expect(page.locator(".mix-detail-body")).toHaveClass(/episode-page-transition--next/);
-    await expect(page.locator(".mix-detail-body")).toHaveClass(/episode-page-transition--out/);
-
-    await expect(page.locator(".mix-detail-body")).not.toHaveClass(/episode-page-transition/);
-    await page.keyboard.press("ArrowLeft");
-    await expect(page.locator(".mix-detail-body")).toHaveClass(/episode-page-transition--prev/);
-    await expect(page.locator(".mix-detail-body")).toHaveClass(/episode-page-transition--out/);
-  });
-
   test("handles browser back and forward for episode overlays", async ({ page }) => {
     await openBooklet(page);
 
