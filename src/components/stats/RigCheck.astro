@@ -53,11 +53,11 @@ const { seriesStats, oldestMixes } = Astro.props;
                 <FormatIcons
                   format={format.format}
                   iconClass="size-5"
-                  class="text-(--foreground)"
+                  class="text-text"
                 />
                 <span>
                   {formatNames[format.format]}
-                  <span class="block text-[9px] text-(--muted-foreground)">
+                  <span class="block text-[9px] text-text-muted">
                     ~{Math.round(format.avgTracks)} tracks · ~{Math.round(format.avgMinutes)} min
                     per mix
                   </span>

@@ -18,7 +18,7 @@ const { seriesStats } = Astro.props;
     {seriesStats.map(({ key, name, stats }) => (
       <label class="cursor-pointer">
         <input class="peer sr-only" type="radio" name="series" value={key} checked={key === ""} />
-        <span class="block whitespace-nowrap rounded-full border border-(--border) px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-(--muted-foreground) transition-colors peer-checked:border-(--accent) peer-checked:bg-(--accent) peer-checked:text-(--foreground) peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--foreground) hover:text-(--foreground)">
+        <span class="block whitespace-nowrap rounded-full border border-border px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.12em] text-text-muted transition-colors peer-checked:border-(--accent) peer-checked:bg-(--accent) peer-checked:text-text peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-(--foreground) hover:text-text">
           {name} <span class="opacity-70">{stats.mixes}</span>
         </span>
       </label>

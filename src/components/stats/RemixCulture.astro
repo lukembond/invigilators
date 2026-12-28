@@ -9,7 +9,7 @@ interface Props {
 }
 
 const { seriesStats } = Astro.props;
-const remixerTone = ["", "text-(--accent)", "text-(--muted-foreground)"];
+const remixerTone = ["", "text-(--accent)", "text-text-muted"];
 ---
 
 <StatsSection id="stats-remix" eyebrow="07 · Versions" title="Remix culture">
@@ -27,13 +27,13 @@ const remixerTone = ["", "text-(--accent)", "text-(--muted-foreground)"];
           >
             {percent(stats.remixShare)} remixes
           </span>
-          <span class="flex flex-1 items-center justify-end bg-(--foreground)/8 px-3 text-(--muted-foreground)">
+          <span class="flex flex-1 items-center justify-end bg-text/8 px-3 text-text-muted">
             {percent(1 - stats.remixShare)} originals
           </span>
         </div>
         {stats.remixers.length > 0 && (
           <>
-            <p class="mt-8 mb-3 font-mono text-[9px] uppercase tracking-[0.18em] text-(--muted-foreground)">
+            <p class="mt-8 mb-3 font-mono text-[9px] uppercase tracking-[0.18em] text-text-muted">
               Most-trusted remixers
             </p>
             <ul

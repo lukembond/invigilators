@@ -35,9 +35,9 @@ const { seriesStats } = Astro.props;
             <span class="text-(--accent)" data-total="tracks">
               {stats.tracks}
             </span>{" "}
-            records. <span class="text-(--muted-foreground)">~</span>
+            records. <span class="text-text-muted">~</span>
             <span class="text-(--accent)">{stats.hours}</span> hours of music
-            <span class="text-(--muted-foreground)">
+            <span class="text-text-muted">
               {" "}
               from {plural(stats.locations.length, "city", "cities")},{" "}
               {stats.firstYear === stats.lastYear
@@ -46,26 +46,26 @@ const { seriesStats } = Astro.props;
               .
             </span>
           </p>
-          <dl class="mt-8 flex flex-wrap gap-x-10 gap-y-4 font-mono text-[11px] uppercase tracking-[0.12em] text-(--muted-foreground)">
+          <dl class="mt-8 flex flex-wrap gap-x-10 gap-y-4 font-mono text-[11px] uppercase tracking-[0.12em] text-text-muted">
             <div>
               <dt class="inline">Artists </dt>
-              <dd class="inline text-(--foreground)">{stats.artistCount}</dd>
+              <dd class="inline text-text">{stats.artistCount}</dd>
             </div>
             <div>
               <dt class="inline">Labels </dt>
-              <dd class="inline text-(--foreground)">{stats.labelCount}</dd>
+              <dd class="inline text-text">{stats.labelCount}</dd>
             </div>
             <div>
               <dt class="inline">Remixes </dt>
-              <dd class="inline text-(--foreground)">{percent(stats.remixShare)}</dd>
+              <dd class="inline text-text">{percent(stats.remixShare)}</dd>
             </div>
             <div>
               <dt class="inline">Played twice or more </dt>
-              <dd class="inline text-(--foreground)">{stats.repeatCount}</dd>
+              <dd class="inline text-text">{stats.repeatCount}</dd>
             </div>
             <div>
               <dt class="inline">Series </dt>
-              <dd class="inline text-(--foreground)">{name}</dd>
+              <dd class="inline text-text">{name}</dd>
             </div>
           </dl>
         </div>

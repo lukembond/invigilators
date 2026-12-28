@@ -7,37 +7,37 @@ const metaRows = ["location", "date", "length"] as const;
 ---
 
 <dialog
-  class="stats-mix-view m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 text-(--foreground)"
+  class="stats-mix-view m-0 h-full max-h-none w-full max-w-none bg-transparent p-0 text-text"
   aria-labelledby="stats-mix-title"
   data-mix-view
 >
-  <article class="stats-mix-panel ml-auto flex h-full w-[min(100%,34rem)] flex-col overflow-hidden border-l border-(--accent) bg-(--background) shadow-[-24px_0_60px_rgba(0,0,0,0.6)]">
+  <article class="stats-mix-panel ml-auto flex h-full w-[min(100%,34rem)] flex-col overflow-hidden border-l border-(--accent) bg-bg shadow-[-24px_0_60px_rgba(0,0,0,0.6)]">
     <header class="relative shrink-0 bg-(--surface)">
-      <div class="flex border-b border-(--border)">
+      <div class="flex border-b border-border">
         <img class="size-32 shrink-0 object-cover max-[480px]:size-24" alt="" data-mix-cover />
         <div class="flex min-w-0 flex-1 flex-col justify-center border-l-[3px] border-l-(--accent) bg-(--primary)/12 py-4 pr-14 pl-5">
           <p
-            class="font-mono text-[9px] tracking-[0.16em] text-(--muted-foreground) uppercase"
+            class="font-mono text-[9px] tracking-[0.16em] text-text-muted uppercase"
             data-mix-eyebrow
           ></p>
           <h2
             id="stats-mix-title"
-            class="mt-1.5 text-xl leading-[1.1] font-bold tracking-[0.04em] text-(--foreground)"
+            class="mt-1.5 text-xl leading-[1.1] font-bold tracking-[0.04em] text-text"
             data-mix-title
           ></h2>
         </div>
       </div>
-      <div class="flex items-stretch border-b border-(--border)">
+      <div class="flex items-stretch border-b border-border">
         <div class="flex min-w-0 flex-1 flex-col gap-2.5 px-5 py-4">
           {metaRows.map((name) => (
-            <p class="flex items-center gap-2 font-mono text-[11px] tracking-[0.04em] text-(--foreground)">
+            <p class="flex items-center gap-2 font-mono text-[11px] tracking-[0.04em] text-text">
               <MetaIcon name={name} />
               <span class:list={{ uppercase: name === "location" }} data-mix-meta={name} />
             </p>
           ))}
         </div>
         <div
-          class="stats-mix-format flex w-32 shrink-0 flex-col items-center justify-center gap-1.5 border-l border-(--border) text-(--primary)"
+          class="stats-mix-format flex w-32 shrink-0 flex-col items-center justify-center gap-1.5 border-l border-border text-(--primary)"
           role="img"
           data-mix-format
           hidden
@@ -52,13 +52,13 @@ const metaRows = ["location", "date", "length"] as const;
             />
           ))}
           <span
-            class="font-mono text-[9px] tracking-[0.16em] text-(--foreground) uppercase"
+            class="font-mono text-[9px] tracking-[0.16em] text-text uppercase"
             data-mix-format-label
           ></span>
         </div>
       </div>
       <button
-        class="absolute top-3 right-3 cursor-pointer rounded-full border border-(--border) bg-(--background) px-2.5 py-1 text-(--muted-foreground) hover:border-(--accent) hover:text-(--foreground) focus-visible:outline-2 focus-visible:outline-(--accent)"
+        class="absolute top-3 right-3 cursor-pointer rounded-full border border-border bg-bg px-2.5 py-1 text-text-muted hover:border-(--accent) hover:text-text focus-visible:outline-2 focus-visible:outline-(--accent)"
         type="button"
         aria-label="Close mix details"
         data-mix-close
@@ -68,7 +68,7 @@ const metaRows = ["location", "date", "length"] as const;
     </header>
     <div class="min-h-0 flex-1 overflow-y-auto" data-mix-scroll>
       <p
-        class="line-clamp-6 px-5 pt-4 text-[11px] leading-[1.75] font-light text-(--muted-foreground)"
+        class="line-clamp-6 px-5 pt-4 text-[11px] leading-[1.75] font-light text-text-muted"
         data-mix-description
       ></p>
       <h3 class="px-5 pt-5 font-mono text-[10px] tracking-[0.24em] text-(--accent) uppercase">
@@ -76,10 +76,10 @@ const metaRows = ["location", "date", "length"] as const;
       </h3>
       <ol class="px-3 pt-2 pb-6" aria-label="Tracklist" data-mix-tracks></ol>
     </div>
-    <footer class="flex shrink-0 items-center justify-between gap-3 border-t border-(--border) px-5 py-3 font-mono text-[10px] tracking-[0.12em] uppercase">
-      <span class="text-(--muted-foreground)" data-mix-timing></span>
+    <footer class="flex shrink-0 items-center justify-between gap-3 border-t border-border px-5 py-3 font-mono text-[10px] tracking-[0.12em] uppercase">
+      <span class="text-text-muted" data-mix-timing></span>
       <a
-        class="shrink-0 text-(--foreground) underline decoration-(--accent) underline-offset-4 hover:text-(--accent)"
+        class="shrink-0 text-text underline decoration-(--accent) underline-offset-4 hover:text-(--accent)"
         data-mix-full
       >
         Open full episode →

@@ -9,9 +9,9 @@ interface Props {
 
 const { mixCount, active, showCart = false, showCurrency = false, currencies = [] } = Astro.props;
 const linkClass =
-  "whitespace-nowrap border-b py-1 transition-colors hover:text-(--foreground) max-[360px]:text-[9px]";
-const activeClass = "border-(--accent) text-(--foreground)";
-const inactiveClass = "border-transparent text-(--muted-foreground)";
+  "whitespace-nowrap border-b py-1 transition-colors hover:text-text max-[360px]:text-[9px]";
+const activeClass = "border-(--accent) text-text";
+const inactiveClass = "border-transparent text-text-muted";
 ---
 
 <nav
@@ -26,7 +26,7 @@ const inactiveClass = "border-transparent text-(--muted-foreground)";
   >
     <span id="selected-counter">{mixCount} Mixes</span>
   </a>
-  <span class="h-3 w-px bg-(--muted-foreground) opacity-60" aria-hidden="true"></span>
+  <span class="h-3 w-px bg-text-muted opacity-60" aria-hidden="true"></span>
   <a
     id="shop-nav-link"
     class:list={[linkClass, active === "shop" ? activeClass : inactiveClass]}
@@ -35,7 +35,7 @@ const inactiveClass = "border-transparent text-(--muted-foreground)";
   >
     Merch
   </a>
-  <span class="h-3 w-px bg-(--muted-foreground) opacity-60" aria-hidden="true"></span>
+  <span class="h-3 w-px bg-text-muted opacity-60" aria-hidden="true"></span>
   <a
     class:list={[linkClass, active === "stats" ? activeClass : inactiveClass]}
     href="/stats/"
@@ -50,7 +50,7 @@ const inactiveClass = "border-transparent text-(--muted-foreground)";
       </label>
       <select
         id="shop-currency"
-        class="w-18 cursor-pointer border border-(--border) bg-(--background) px-2 py-1.5 font-mono text-[9px] text-(--foreground) focus-visible:border-(--accent) focus-visible:outline-none max-[700px]:w-14 max-[700px]:px-1 max-[360px]:w-12"
+        class="w-18 cursor-pointer border border-border bg-bg px-2 py-1.5 font-mono text-[9px] text-text focus-visible:border-(--accent) focus-visible:outline-none max-[700px]:w-14 max-[700px]:px-1 max-[360px]:w-12"
         aria-label="Currency"
       >
         {currencies.map(({ code, label }) => (
@@ -64,7 +64,7 @@ const inactiveClass = "border-transparent text-(--muted-foreground)";
   {showCart && (
     <button
       id="shop-cart-open"
-      class="flex cursor-pointer items-center gap-1.5 border-0 bg-transparent p-1 text-(--muted-foreground) transition-colors hover:text-(--foreground) focus-visible:outline-1 focus-visible:outline-(--accent)"
+      class="flex cursor-pointer items-center gap-1.5 border-0 bg-transparent p-1 text-text-muted transition-colors hover:text-text focus-visible:outline-1 focus-visible:outline-(--accent)"
       type="button"
       aria-label="Open shopping cart"
     >

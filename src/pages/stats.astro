@@ -33,10 +33,10 @@ const oldestMixes = [...episodes].reverse();
 >
   <main
     id="stats-app"
-    class="booklet-view is-visible flex h-screen w-screen flex-col overflow-hidden bg-(--background) text-(--foreground)"
+    class="booklet-view is-visible flex h-screen w-screen flex-col overflow-hidden bg-bg text-text"
     aria-label="Stats"
   >
-    <div class="booklet-topbar grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-(--border) bg-(--background) px-8 max-[1100px]:h-auto max-[1100px]:grid-rows-[56px_auto] max-[700px]:grid-cols-[auto_1fr] max-[700px]:px-4">
+    <div class="booklet-topbar grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-border bg-bg px-8 max-[1100px]:h-auto max-[1100px]:grid-rows-[56px_auto] max-[700px]:grid-cols-[auto_1fr] max-[700px]:px-4">
       <SectionNav mixCount={episodes.length} active="stats" />
       <SeriesFilter seriesStats={seriesStats} />
       <BookletWordmark />

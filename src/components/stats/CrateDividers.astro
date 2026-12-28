@@ -12,11 +12,11 @@ const empty = crates.filter(({ count }) => !count).map(({ letter }) => letter);
 ---
 
 <figure>
-  <figcaption class="font-mono text-[9px] uppercase tracking-[0.18em] text-(--muted-foreground)">
+  <figcaption class="font-mono text-[9px] uppercase tracking-[0.18em] text-text-muted">
     Crate dividers · every record filed A–Z by artist
   </figcaption>
   <ol
-    class="mt-4 flex h-40 items-end gap-px border-b-2 border-(--foreground)"
+    class="mt-4 flex h-40 items-end gap-px border-b-2 border-text"
     aria-label="Records by artist initial"
   >
     {crates.map((crate) => (
@@ -24,10 +24,10 @@ const empty = crates.filter(({ count }) => !count).map(({ letter }) => letter);
         class:list={[
           "flex min-w-0 flex-1 flex-col items-center justify-start rounded-t-[3px] pt-1 font-mono text-[9px] leading-none",
           crate === busiest
-            ? "bg-(--accent) text-(--foreground)"
+            ? "bg-(--accent) text-text"
             : crate.count
-              ? "bg-(--primary) text-(--foreground)/75"
-              : "bg-(--foreground)/6 text-(--muted-foreground)",
+              ? "bg-(--primary) text-text/75"
+              : "bg-text/6 text-text-muted",
         ]}
         style={`height:${Math.max(14, (crate.count / Math.max(1, busiest.count)) * 100)}%`}
         title={
@@ -44,9 +44,9 @@ const empty = crates.filter(({ count }) => !count).map(({ letter }) => letter);
     ))}
   </ol>
   {busiest.top && (
-    <p class="mt-4 font-mono text-[11px] text-(--muted-foreground)">
+    <p class="mt-4 font-mono text-[11px] text-text-muted">
       Fullest crate:{" "}
-      <strong class="font-(family-name:--font-display) text-2xl text-(--foreground)">
+      <strong class="font-(family-name:--font-display) text-2xl text-text">
         {busiest.letter}
       </strong>{" "}
       · {plural(busiest.count, "record")} from {plural(busiest.artists, "artist")}, front of the
