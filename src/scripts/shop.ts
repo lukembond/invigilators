@@ -184,7 +184,7 @@ export const initShop = () => {
 
   const appendProductCard = (offer: FourthwallOffer, index: number) => {
     const card = document.createElement("article");
-    card.className = "group min-w-0 border border-(--border) bg-(--card)";
+    card.className = "group min-w-0 border border-border bg-(--card)";
 
     const imageButton = document.createElement("button");
     imageButton.className =
@@ -218,10 +218,10 @@ export const initShop = () => {
     info.className = "flex min-h-24 items-start justify-between gap-3 p-4";
     const title = document.createElement("div");
     const name = document.createElement("h2");
-    name.className = "mb-2 text-xs font-semibold leading-relaxed text-(--foreground)";
+    name.className = "mb-2 text-xs font-semibold leading-relaxed text-text";
     name.textContent = offer.name;
     const price = document.createElement("p");
-    price.className = "font-mono text-[10px] text-(--muted-foreground)";
+    price.className = "font-mono text-[10px] text-text-muted";
     price.textContent = isSoldOut(offer)
       ? "Sold out"
       : formatFourthwallMoney(
@@ -233,7 +233,7 @@ export const initShop = () => {
 
     const detailButton = document.createElement("button");
     detailButton.className =
-      "shop-product-open mt-0.5 shrink-0 cursor-pointer border border-(--border) bg-transparent px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.08em] text-(--foreground) transition-colors hover:border-(--accent)";
+      "shop-product-open mt-0.5 shrink-0 cursor-pointer border border-border bg-transparent px-2.5 py-1.5 font-mono text-[8px] uppercase tracking-[0.08em] text-text transition-colors hover:border-(--accent)";
     detailButton.type = "button";
     detailButton.dataset.productSlug = offer.slug;
     detailButton.textContent = "Details";
@@ -287,7 +287,7 @@ export const initShop = () => {
       galleryButtons.forEach((button, buttonIndex) => {
         button.setAttribute("aria-pressed", String(buttonIndex === index));
         button.classList.toggle("border-(--accent)", buttonIndex === index);
-        button.classList.toggle("border-(--border)", buttonIndex !== index);
+        button.classList.toggle("border-border", buttonIndex !== index);
       });
     };
     offer.images.forEach((image, index) => {
@@ -317,11 +317,11 @@ export const initShop = () => {
     for (const [setIndex, product] of productSets.entries()) {
       const label = document.createElement("label");
       label.className =
-        "flex flex-col gap-2 font-mono text-[9px] uppercase tracking-[0.1em] text-(--muted-foreground)";
+        "flex flex-col gap-2 font-mono text-[9px] uppercase tracking-[0.1em] text-text-muted";
       label.textContent = isBundle(offer) ? product.name : "Select option";
       const select = document.createElement("select");
       select.className =
-        "w-full border border-(--border) bg-(--card) px-3 py-3 text-xs normal-case tracking-normal text-(--foreground) focus-visible:border-(--accent) focus-visible:outline-none";
+        "w-full border border-border bg-(--card) px-3 py-3 text-xs normal-case tracking-normal text-text focus-visible:border-(--accent) focus-visible:outline-none";
       select.dataset.bundleOffer = isBundle(offer) ? product.id : "";
       select.name = isBundle(offer) ? `bundle-${product.id}` : "variant";
 
@@ -359,13 +359,12 @@ export const initShop = () => {
 
     for (const info of offer.additionalInformation ?? []) {
       const section = document.createElement("section");
-      section.className = "border-t border-(--border) pt-4";
+      section.className = "border-t border-border pt-4";
       const heading = document.createElement("h2");
-      heading.className =
-        "mb-2 font-mono text-[9px] uppercase tracking-[0.12em] text-(--foreground)";
+      heading.className = "mb-2 font-mono text-[9px] uppercase tracking-[0.12em] text-text";
       heading.textContent = info.title;
       const body = document.createElement("div");
-      body.className = "shop-rich-text text-[11px] leading-relaxed text-(--muted-foreground)";
+      body.className = "shop-rich-text text-[11px] leading-relaxed text-text-muted";
       renderRichText(body, info.bodyHtml);
       section.append(heading, body);
       productInformation.append(section);
@@ -373,19 +372,17 @@ export const initShop = () => {
 
     if (!isBundle(offer) && offer.sizeGuide) {
       const guide = document.createElement("section");
-      guide.className = "border-t border-(--border) pt-4";
+      guide.className = "border-t border-border pt-4";
       const heading = document.createElement("h2");
-      heading.className =
-        "mb-2 font-mono text-[9px] uppercase tracking-[0.12em] text-(--foreground)";
+      heading.className = "mb-2 font-mono text-[9px] uppercase tracking-[0.12em] text-text";
       heading.textContent = "Size guide";
       const body = document.createElement("p");
-      body.className = "text-[11px] leading-relaxed text-(--muted-foreground)";
+      body.className = "text-[11px] leading-relaxed text-text-muted";
       body.textContent = offer.sizeGuide.description || offer.sizeGuide.fitGuideDescription || "";
       guide.append(heading, body);
       if (offer.sizeGuide.previewUrl || offer.sizeGuide.fileUrl) {
         const link = document.createElement("a");
-        link.className =
-          "mt-2 inline-block text-[11px] text-(--foreground) underline underline-offset-4";
+        link.className = "mt-2 inline-block text-[11px] text-text underline underline-offset-4";
         link.href = offer.sizeGuide.previewUrl || offer.sizeGuide.fileUrl || "";
         link.target = "_blank";
         link.rel = "noreferrer";
@@ -427,7 +424,7 @@ export const initShop = () => {
     for (const item of items) {
       const row = document.createElement("article");
       row.className =
-        "grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-4 border-b border-(--border) py-4";
+        "grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-4 border-b border-border py-4";
       const image = document.createElement("img");
       image.className = "size-16 object-cover";
       image.src = item.variant.images[0]?.transformedUrl || item.variant.images[0]?.url || "";
@@ -437,13 +434,13 @@ export const initShop = () => {
       name.className = "mb-1 text-xs font-semibold";
       name.textContent = item.variant.product.name;
       const variantName = document.createElement("p");
-      variantName.className = "mb-2 text-[10px] text-(--muted-foreground)";
+      variantName.className = "mb-2 text-[10px] text-text-muted";
       variantName.textContent = item.variant.attributes?.description || item.variant.name;
       const controls = document.createElement("div");
       controls.className = "flex items-center gap-2 font-mono text-[10px]";
       const decrease = document.createElement("button");
       decrease.className =
-        "grid size-6 cursor-pointer place-items-center border border-(--border) bg-transparent text-(--foreground) hover:border-(--accent) disabled:opacity-40";
+        "grid size-6 cursor-pointer place-items-center border border-border bg-transparent text-text hover:border-(--accent) disabled:opacity-40";
       decrease.type = "button";
       decrease.dataset.cartAction = "quantity";
       decrease.dataset.variantId = item.variant.id;
@@ -456,7 +453,7 @@ export const initShop = () => {
       quantity.textContent = String(item.quantity);
       const increase = document.createElement("button");
       increase.className =
-        "grid size-6 cursor-pointer place-items-center border border-(--border) bg-transparent text-(--foreground) hover:border-(--accent)";
+        "grid size-6 cursor-pointer place-items-center border border-border bg-transparent text-text hover:border-(--accent)";
       increase.type = "button";
       increase.dataset.cartAction = "quantity";
       increase.dataset.variantId = item.variant.id;
@@ -465,7 +462,7 @@ export const initShop = () => {
       increase.setAttribute("aria-label", `Increase ${item.variant.product.name} quantity`);
       const remove = document.createElement("button");
       remove.className =
-        "cursor-pointer border-0 bg-transparent p-1 text-(--muted-foreground) underline underline-offset-2 hover:text-(--accent)";
+        "cursor-pointer border-0 bg-transparent p-1 text-text-muted underline underline-offset-2 hover:text-(--accent)";
       remove.type = "button";
       remove.dataset.cartAction = "remove";
       remove.dataset.variantId = item.variant.id;
@@ -484,7 +481,7 @@ export const initShop = () => {
 
     if (items.length === 0) {
       const empty = document.createElement("p");
-      empty.className = "py-10 text-center font-mono text-xs text-(--muted-foreground)";
+      empty.className = "py-10 text-center font-mono text-xs text-text-muted";
       empty.textContent = "Your cart is empty.";
       cartItems.append(empty);
     }

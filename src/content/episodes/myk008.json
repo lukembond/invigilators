@@ -1,0 +1,54 @@
+{
+  "id": "myk008",
+  "type": "mykonos",
+  "title": "Mykonos Sessions - Part 8 - Thursday Pre-Party Minimix",
+  "date": "2026-10-01",
+  "location": "Mykonos, GR",
+  "length": "18:22",
+  "format": "digital",
+  "image_cover": "/img/episode-cover/myk008.webp",
+  "cover_colour": "#4982c9",
+  "image_bg": "/img/episode-bg/myk008.webm",
+  "description": "Okay, time to ramp things up a bit with some energetic pre-party vibes for Chris' birthday set. He brings us a couple of tunes and taps out early with a bit of premature celebration, we had places to be.",
+  "cuesheet": "../cuesheets/the_invigilators-mykonos_sessions_008.cue",
+  "hearthis_id": "14826530",
+  "hearthis_url": "https://hearthis.at/theinvigilators/myk008/",
+  "tracks": [
+    {
+      "n": 1,
+      "artist": "The Invigilators",
+      "title": "Mykonos Sessions Intro",
+      "label": "",
+      "index": "00:00:00",
+      "start": "0:00",
+      "startSeconds": 0
+    },
+    {
+      "n": 2,
+      "artist": "Cerf, Mitiska & Jaren",
+      "title": "Light The Skies (Retrobyte Light The Sidechain Mix)",
+      "label": "Armind",
+      "index": "01:07:00",
+      "start": "1:07",
+      "startSeconds": 67
+    },
+    {
+      "n": 3,
+      "artist": "Shogun feat. Emma Lock",
+      "title": "Save Me (Ciaran McAuley Remix)",
+      "label": "Armada Captivating",
+      "index": "07:16:00",
+      "start": "7:16",
+      "startSeconds": 436
+    },
+    {
+      "n": 4,
+      "artist": "Rapid Eye",
+      "title": "Circa Forever (Sean Tyas Remix)",
+      "label": "Armada Captivating",
+      "index": "12:51:00",
+      "start": "12:51",
+      "startSeconds": 771
+    }
+  ]
+}

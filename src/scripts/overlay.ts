@@ -201,21 +201,21 @@ export const initAlbumOverlay = () => {
           : "";
         const seekableClasses = seekable ? " group cursor-pointer" : "";
         const numberCell = seekable
-          ? `<span class="relative inline-flex items-center font-mono text-[10px] font-normal text-(--muted-foreground)">
+          ? `<span class="relative inline-flex items-center font-mono text-[10px] font-normal text-text-muted">
               <span class="track-number tabular-nums transition-opacity duration-120 group-hover:opacity-0 group-focus-visible:opacity-0 group-aria-current:opacity-0">${String(track.n).padStart(2, "0")}</span>
               <svg viewBox="0 0 24 24" aria-hidden="true" class="track-play-icon pointer-events-none absolute left-0 top-1/2 size-3 -translate-y-1/2 fill-(--accent) opacity-0 transition-opacity duration-120 group-hover:opacity-100 group-focus-visible:opacity-100 group-aria-current:opacity-100"><path d="M8 5v14l11-7z"></path></svg>
               <svg viewBox="0 0 24 24" aria-hidden="true" class="track-pause-icon pointer-events-none absolute left-0 top-1/2 size-3 -translate-y-1/2 fill-(--accent) opacity-0 transition-opacity duration-120 group-hover:opacity-100 group-focus-visible:opacity-100"><path d="M7 5h3v14H7zM14 5h3v14h-3z"></path></svg>
             </span>`
-          : `<span class="font-mono text-[10px] font-normal text-(--muted-foreground)">${String(track.n).padStart(2, "0")}</span>`;
+          : `<span class="font-mono text-[10px] font-normal text-text-muted">${String(track.n).padStart(2, "0")}</span>`;
 
         return `
-          <${element}${startAttributes} class="track-row grid h-10.5 w-full grid-cols-[32px_minmax(0,1fr)_minmax(0,1fr)_120px_58px] items-center gap-3 border-0 border-b border-(--border) bg-transparent px-8 text-left transition-colors duration-120 aria-current:bg-(--primary)/20 aria-current:shadow-[inset_3px_0_0_var(--accent)] hover:bg-(--primary)/7 focus-visible:bg-(--primary)/12 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--foreground)/70 max-[900px]:grid-cols-[32px_minmax(0,1fr)_minmax(0,1fr)_80px_50px] max-[700px]:h-auto max-[700px]:min-h-13 max-[700px]:grid-cols-[32px_minmax(0,1fr)_50px] max-[700px]:py-2.25${seekableClasses}">
+          <${element}${startAttributes} class="track-row grid h-10.5 w-full grid-cols-[32px_minmax(0,1fr)_minmax(0,1fr)_120px_58px] items-center gap-3 border-0 border-b border-border bg-transparent px-8 text-left transition-colors duration-120 aria-current:bg-(--primary)/20 aria-current:shadow-[inset_3px_0_0_var(--accent)] hover:bg-(--primary)/7 focus-visible:bg-(--primary)/12 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(--foreground)/70 max-[900px]:grid-cols-[32px_minmax(0,1fr)_minmax(0,1fr)_80px_50px] max-[700px]:h-auto max-[700px]:min-h-13 max-[700px]:grid-cols-[32px_minmax(0,1fr)_50px] max-[700px]:py-2.25${seekableClasses}">
             ${numberCell}
             <span class="contents max-[700px]:flex max-[700px]:min-w-0 max-[700px]:flex-col max-[700px]:gap-0.5">
-              <strong class="overflow-hidden text-ellipsis whitespace-nowrap text-xs font-medium tracking-[0.03em] text-(--foreground)">${escapeHtml(track.title)}</strong>
-              <em class="overflow-hidden text-ellipsis whitespace-nowrap text-xs font-light not-italic text-(--muted-foreground)">${escapeHtml(track.artist)}</em>
+              <strong class="overflow-hidden text-ellipsis whitespace-nowrap text-xs font-medium tracking-[0.03em] text-text">${escapeHtml(track.title)}</strong>
+              <em class="overflow-hidden text-ellipsis whitespace-nowrap text-xs font-light not-italic text-text-muted">${escapeHtml(track.artist)}</em>
             </span>
-            <small class="overflow-hidden text-ellipsis whitespace-nowrap font-mono text-[9px] text-(--muted-foreground)/70 max-[700px]:hidden">${escapeHtml(track.label || "-")}</small>
+            <small class="overflow-hidden text-ellipsis whitespace-nowrap font-mono text-[9px] text-text-muted/70 max-[700px]:hidden">${escapeHtml(track.label || "-")}</small>
             <b class="text-right font-mono text-[10px] font-normal text-(--accent)">${formatTrackTime(durationSeconds)}</b>
           </${element}>
         `;

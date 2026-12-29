@@ -15,10 +15,10 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
 
 <main
   id="booklet"
-  class="booklet-view hidden h-screen w-screen flex-col overflow-hidden bg-(--background)"
+  class="booklet-view hidden h-screen w-screen flex-col overflow-hidden bg-bg"
   aria-label="Album collage booklet"
 >
-  <div class="booklet-topbar grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-(--border) bg-(--background) px-8 max-[700px]:grid-cols-[auto_1fr] max-[700px]:px-4">
+  <div class="booklet-topbar grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-border bg-bg px-8 max-[700px]:grid-cols-[auto_1fr] max-[700px]:px-4">
     <SectionNav mixCount={allEpisodes.length} active="mixes" />
     <BookletWordmark />
   </div>
@@ -37,16 +37,16 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
 
 <section
   id="mix-overlay"
-  class="mix-detail site-scrollbar pointer-events-none fixed inset-0 z-100 overflow-hidden bg-(--background) text-(--foreground) opacity-0 transition-[opacity,transform] duration-280 ease-[cubic-bezier(0.16,1,0.3,1)] transform-[translateY(14px)_scale(0.985)] max-[700px]:overflow-y-auto"
+  class="mix-detail site-scrollbar pointer-events-none fixed inset-0 z-100 overflow-hidden bg-bg text-text opacity-0 transition-[opacity,transform] duration-280 ease-[cubic-bezier(0.16,1,0.3,1)] transform-[translateY(14px)_scale(0.985)] max-[700px]:overflow-y-auto"
   aria-hidden="true"
   role="dialog"
   aria-modal="true"
 >
-  <div class="mix-detail-topbar flex h-14 shrink-0 items-center justify-between border-b border-(--border) bg-(--background) px-6 max-[900px]:px-4 max-[700px]:sticky max-[700px]:top-0 max-[700px]:z-20">
+  <div class="mix-detail-topbar flex h-14 shrink-0 items-center justify-between border-b border-border bg-bg px-6 max-[900px]:px-4 max-[700px]:sticky max-[700px]:top-0 max-[700px]:z-20">
     <div class="detail-nav-group flex items-center gap-1.5">
       <button
         id="overlay-prev"
-        class="detail-nav-button flex cursor-pointer items-center justify-center border border-(--border) bg-transparent px-2 py-1.25 text-(--foreground) transition-[color,border-color,background,opacity] duration-120 enabled:hover:border-(--primary) enabled:hover:bg-(--primary)/15 enabled:hover:outline-none enabled:focus-visible:border-(--primary) enabled:focus-visible:bg-(--primary)/15 enabled:focus-visible:outline-none disabled:cursor-default disabled:opacity-30"
+        class="detail-nav-button flex cursor-pointer items-center justify-center border border-border bg-transparent px-2 py-1.25 text-text transition-[color,border-color,background,opacity] duration-120 enabled:hover:border-(--primary) enabled:hover:bg-(--primary)/15 enabled:hover:outline-none enabled:focus-visible:border-(--primary) enabled:focus-visible:bg-(--primary)/15 enabled:focus-visible:outline-none disabled:cursor-default disabled:opacity-30"
         type="button"
         aria-label="Previous album"
       >
@@ -60,7 +60,7 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
       </button>
       <button
         id="overlay-next"
-        class="detail-nav-button flex cursor-pointer items-center justify-center border border-(--border) bg-transparent px-2 py-1.25 text-(--foreground) transition-[color,border-color,background,opacity] duration-120 enabled:hover:border-(--primary) enabled:hover:bg-(--primary)/15 enabled:hover:outline-none enabled:focus-visible:border-(--primary) enabled:focus-visible:bg-(--primary)/15 enabled:focus-visible:outline-none disabled:cursor-default disabled:opacity-30"
+        class="detail-nav-button flex cursor-pointer items-center justify-center border border-border bg-transparent px-2 py-1.25 text-text transition-[color,border-color,background,opacity] duration-120 enabled:hover:border-(--primary) enabled:hover:bg-(--primary)/15 enabled:hover:outline-none enabled:focus-visible:border-(--primary) enabled:focus-visible:bg-(--primary)/15 enabled:focus-visible:outline-none disabled:cursor-default disabled:opacity-30"
         type="button"
         aria-label="Next album"
       >
@@ -74,16 +74,16 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
       </button>
       <span
         id="overlay-counter"
-        class="detail-counter ml-2 font-(--font-mono) text-[10px] tracking-[0.08em] text-(--muted-foreground)"
+        class="detail-counter ml-2 font-(--font-mono) text-[10px] tracking-[0.08em] text-text-muted"
       ></span>
     </div>
     <div
       id="overlay-nav-title"
-      class="detail-nav-title max-w-[40%] overflow-hidden text-ellipsis whitespace-nowrap text-center text-xs font-semibold uppercase tracking-[0.22em] text-(--foreground) max-[700px]:hidden"
+      class="detail-nav-title max-w-[40%] overflow-hidden text-ellipsis whitespace-nowrap text-center text-xs font-semibold uppercase tracking-[0.22em] text-text max-[700px]:hidden"
     ></div>
     <button
       id="overlay-close"
-      class="detail-close flex cursor-pointer items-center justify-center bg-transparent p-1.5 text-(--muted-foreground) transition-colors duration-150 hover:text-(--accent) hover:outline-none focus-visible:text-(--accent) focus-visible:outline-none"
+      class="detail-close flex cursor-pointer items-center justify-center bg-transparent p-1.5 text-text-muted transition-colors duration-150 hover:text-(--accent) hover:outline-none focus-visible:text-(--accent) focus-visible:outline-none"
       type="button"
       aria-label="Close album detail"
     >
@@ -98,7 +98,7 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
   </div>
 
   <div class="mix-detail-body grid min-h-0 flex-1 grid-cols-[380px_minmax(0,1fr)] overflow-hidden max-[900px]:grid-cols-[minmax(260px,36vw)_minmax(0,1fr)] max-[700px]:block max-[700px]:flex-none max-[700px]:overflow-visible">
-    <aside class="mix-detail-left flex min-h-0 flex-col overflow-hidden border-r border-(--border) bg-(--surface) max-[700px]:overflow-visible max-[700px]:border-r-0">
+    <aside class="mix-detail-left flex min-h-0 flex-col overflow-hidden border-r border-border bg-(--surface) max-[700px]:overflow-visible max-[700px]:border-r-0">
       <div class="detail-art-panel relative shrink-0 min-[701px]:flex min-[701px]:items-center min-[701px]:justify-center min-[701px]:bg-(--surface)">
         <img
           id="overlay-image"
@@ -108,31 +108,31 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
         />
       </div>
 
-      <div class="detail-art-caption shrink-0 border-b border-l-[3px] border-b-(--border) border-l-(--accent) bg-(--primary)/12 px-5 py-4 [@media(min-width:701px)_and_(max-height:700px)]:py-3">
+      <div class="detail-art-caption shrink-0 border-b border-l-[3px] border-b-border border-l-(--accent) bg-(--primary)/12 px-5 py-4 [@media(min-width:701px)_and_(max-height:700px)]:py-3">
         <h2
           id="overlay-title"
-          class="text-xl font-bold leading-[1.1] tracking-[0.04em] text-(--foreground)"
+          class="text-xl font-bold leading-[1.1] tracking-[0.04em] text-text"
         ></h2>
       </div>
 
-      <div class="detail-meta-panel flex shrink-0 items-stretch border-b border-(--border)">
+      <div class="detail-meta-panel flex shrink-0 items-stretch border-b border-border">
         <div class="flex min-w-0 flex-1 flex-col gap-2.5 px-5 py-4 [@media(min-width:701px)_and_(max-height:700px)]:gap-2 [@media(min-width:701px)_and_(max-height:700px)]:py-3">
-          <p class="flex items-center gap-2 font-mono text-[11px] tracking-[0.04em] text-(--foreground)">
+          <p class="flex items-center gap-2 font-mono text-[11px] tracking-[0.04em] text-text">
             <MetaIcon name="location" />
             <span id="overlay-location" class="uppercase"></span>
           </p>
-          <p class="flex items-center gap-2 font-mono text-[11px] tracking-[0.04em] text-(--foreground)">
+          <p class="flex items-center gap-2 font-mono text-[11px] tracking-[0.04em] text-text">
             <MetaIcon name="date" />
             <span id="overlay-date"></span>
           </p>
-          <p class="flex items-center gap-2 font-mono text-[11px] tracking-[0.04em] text-(--foreground)">
+          <p class="flex items-center gap-2 font-mono text-[11px] tracking-[0.04em] text-text">
             <MetaIcon name="length" />
             <span id="overlay-length"></span>
           </p>
         </div>
         <div
           id="overlay-format"
-          class="flex w-32 shrink-0 flex-col items-center justify-center gap-1.5 border-l border-(--border) text-(--primary)"
+          class="flex w-32 shrink-0 flex-col items-center justify-center gap-1.5 border-l border-border text-(--primary)"
           role="img"
           hidden
         >
@@ -147,15 +147,15 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
           ))}
           <span
             id="overlay-format-label"
-            class="font-mono text-[9px] uppercase tracking-[0.16em] text-(--foreground)"
+            class="font-mono text-[9px] uppercase tracking-[0.16em] text-text"
           ></span>
         </div>
       </div>
 
-      <div class="detail-description-panel site-scrollbar min-h-0 flex-1 overflow-y-auto border-b border-(--border) px-5 py-4 max-[700px]:overflow-visible [@media(min-width:701px)_and_(max-height:700px)]:py-3.5">
+      <div class="detail-description-panel site-scrollbar min-h-0 flex-1 overflow-y-auto border-b border-border px-5 py-4 max-[700px]:overflow-visible [@media(min-width:701px)_and_(max-height:700px)]:py-3.5">
         <p
           id="overlay-description"
-          class="text-[11px] font-light leading-[1.75] text-(--muted-foreground)"
+          class="text-[11px] font-light leading-[1.75] text-text-muted"
         ></p>
       </div>
     </aside>
@@ -173,13 +173,13 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
         loop
         playsinline
       ></video>
-      <div class="detail-player-panel shrink-0 border-b border-(--border) px-8 py-4 max-[700px]:sticky max-[700px]:top-14 max-[700px]:z-10 max-[700px]:bg-(--background) [@media(min-width:701px)_and_(max-height:700px)]:py-3.5">
-        <p class="mb-2.5 font-mono text-[9px] uppercase tracking-[0.16em] text-(--muted-foreground) [@media(min-width:701px)_and_(max-height:700px)]:mb-2">
+      <div class="detail-player-panel shrink-0 border-b border-border px-8 py-4 max-[700px]:sticky max-[700px]:top-14 max-[700px]:z-10 max-[700px]:bg-bg [@media(min-width:701px)_and_(max-height:700px)]:py-3.5">
+        <p class="mb-2.5 font-mono text-[9px] uppercase tracking-[0.16em] text-text-muted [@media(min-width:701px)_and_(max-height:700px)]:mb-2">
           Listen
         </p>
         <div id="overlay-player" class="overlay-player overflow-hidden" data-scrobble-player></div>
       </div>
-      <div class="tracklist-heading flex shrink-0 items-center gap-2.5 border-b border-(--border) px-8 pb-3.5 pt-4.5 font-mono text-[9px] uppercase tracking-[0.16em] text-(--muted-foreground)">
+      <div class="tracklist-heading flex shrink-0 items-center gap-2.5 border-b border-border px-8 pb-3.5 pt-4.5 font-mono text-[9px] uppercase tracking-[0.16em] text-text-muted">
         <svg
           class="size-4 shrink-0 fill-none stroke-(--primary) stroke-2 [stroke-linecap:round] [stroke-linejoin:round]"
           viewBox="0 0 24 24"
@@ -192,7 +192,7 @@ const allEpisodes = Astro.props.allEpisodes ?? [];
         <span id="overlay-track-count"></span>
       </div>
       <div
-        class="tracklist-columns grid shrink-0 grid-cols-[32px_minmax(0,1fr)_minmax(0,1fr)_120px_58px] gap-3 border-b border-(--border) px-8 py-2.5 font-mono text-[8px] uppercase tracking-[0.14em] text-(--muted-foreground) max-[900px]:grid-cols-[32px_minmax(0,1fr)_minmax(0,1fr)_80px_50px] max-[700px]:hidden"
+        class="tracklist-columns grid shrink-0 grid-cols-[32px_minmax(0,1fr)_minmax(0,1fr)_120px_58px] gap-3 border-b border-border px-8 py-2.5 font-mono text-[8px] uppercase tracking-[0.14em] text-text-muted max-[900px]:grid-cols-[32px_minmax(0,1fr)_minmax(0,1fr)_80px_50px] max-[700px]:hidden"
         aria-hidden="true"
       >
         <span>#</span>

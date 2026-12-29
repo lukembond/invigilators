@@ -170,13 +170,13 @@ const renderResults = (
     .slice(0, RESULT_LIMIT)
     .map(({ mix, mixIndex, track, trackIndex }) => {
       const play = track.cue
-        ? `<button class="stats-play shrink-0 cursor-pointer rounded-full border border-(--accent) bg-transparent px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-(--foreground) transition-colors hover:bg-(--accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--foreground)" type="button" data-play-mix="${mixIndex}" data-play-track="${trackIndex}" aria-label="Play ${escapeHtml(track.title)} from ${escapeHtml(mix.title)}">▶ Play track <span class="text-(--muted-foreground)">${formatTrackTime(track.cue.end - track.cue.start)}</span></button>`
-        : `<span class="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-(--muted-foreground)">No set timings available</span>`;
-      return `<li class="flex items-center gap-4 border-b border-(--border) py-3 max-[560px]:flex-wrap">
-        <span class="w-14 shrink-0 font-mono text-[10px] text-(--muted-foreground)">${escapeHtml(mix.code)}<br />#${trackIndex + 1}</span>
+        ? `<button class="stats-play shrink-0 cursor-pointer rounded-full border border-(--accent) bg-transparent px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-text transition-colors hover:bg-(--accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text" type="button" data-play-mix="${mixIndex}" data-play-track="${trackIndex}" aria-label="Play ${escapeHtml(track.title)} from ${escapeHtml(mix.title)}">▶ Play track <span class="text-text-muted">${formatTrackTime(track.cue.end - track.cue.start)}</span></button>`
+        : `<span class="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-text-muted">No set timings available</span>`;
+      return `<li class="flex items-center gap-4 border-b border-border py-3 max-[560px]:flex-wrap">
+        <span class="w-14 shrink-0 font-mono text-[10px] text-text-muted">${escapeHtml(mix.code)}<br />#${trackIndex + 1}</span>
         <span class="min-w-0 flex-1">
           <strong class="block truncate text-sm">${escapeHtml(track.artist)} – ${escapeHtml(track.title)}</strong>
-          <span class="block truncate font-mono text-[10px] text-(--muted-foreground)">${escapeHtml(track.label || "Unknown label")} · <a class="text-(--foreground) underline decoration-(--accent) underline-offset-2 hover:text-(--accent)" href="${escapeHtml(mix.path)}" data-mix-id="${escapeHtml(mix.id)}" data-mix-track="${trackIndex}">${escapeHtml(mix.title)}</a></span>
+          <span class="block truncate font-mono text-[10px] text-text-muted">${escapeHtml(track.label || "Unknown label")} · <a class="text-text underline decoration-(--accent) underline-offset-2 hover:text-(--accent)" href="${escapeHtml(mix.path)}" data-mix-id="${escapeHtml(mix.id)}" data-mix-track="${trackIndex}">${escapeHtml(mix.title)}</a></span>
         </span>
         ${play}
       </li>`;
@@ -326,15 +326,15 @@ const initMixView = (dialog: HTMLDialogElement, mixes: MixIndex, dock: HTMLEleme
       tracks.innerHTML = mix.tracks
         .map((track, index) => {
           const play = track.cue
-            ? `<button class="stats-play min-w-17 shrink-0 cursor-pointer rounded-full border border-(--accent) bg-transparent px-2.5 py-1 text-center font-mono tabular-nums text-[10px] uppercase tracking-[0.12em] text-(--foreground) transition-colors hover:bg-(--accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--foreground)" type="button" data-play-mix="${mixIndex}" data-play-track="${index}" aria-label="Play ${escapeHtml(track.title)}">▶ ${formatTrackTime(track.cue.end - track.cue.start)}</button>`
+            ? `<button class="stats-play min-w-17 shrink-0 cursor-pointer rounded-full border border-(--accent) bg-transparent px-2.5 py-1 text-center font-mono tabular-nums text-[10px] uppercase tracking-[0.12em] text-text transition-colors hover:bg-(--accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text" type="button" data-play-mix="${mixIndex}" data-play-track="${index}" aria-label="Play ${escapeHtml(track.title)}">▶ ${formatTrackTime(track.cue.end - track.cue.start)}</button>`
             : "";
           return `<li class="flex items-center gap-3 rounded-sm px-2 py-2" data-mix-row="${index}"${
             index === trackIndex ? ' data-highlight="true" aria-current="true"' : ""
           }>
-            <span class="w-6 shrink-0 font-mono text-[10px] text-(--muted-foreground)">${String(index + 1).padStart(2, "0")}</span>
+            <span class="w-6 shrink-0 font-mono text-[10px] text-text-muted">${String(index + 1).padStart(2, "0")}</span>
             <span class="min-w-0 flex-1">
               <strong class="block truncate text-xs font-medium">${escapeHtml(track.title)}</strong>
-              <span class="block truncate text-[11px] text-(--muted-foreground)">${escapeHtml(track.artist)}${
+              <span class="block truncate text-[11px] text-text-muted">${escapeHtml(track.artist)}${
                 track.label
                   ? ` · <span class="font-mono text-[9px]">${escapeHtml(track.label)}</span>`
                   : ""

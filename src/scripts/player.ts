@@ -52,13 +52,13 @@ const renderHearthisAudioPlayer = async (
 
   container.innerHTML = `
     <div class="grid grid-cols-[40px_minmax(0,1fr)] items-center gap-3" data-native-player>
-      <button class="flex h-10 w-10 items-center justify-center rounded-full bg-(--primary) font-mono text-[14px] text-(--foreground) shadow-[0_4px_14px_rgba(0,0,0,0.28)] transition-[background,transform] duration-120 hover:scale-105 hover:bg-[color-mix(in_srgb,var(--accent)_85%,black)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--foreground)/70 disabled:cursor-wait disabled:opacity-45" type="button" data-player-toggle disabled aria-label="Play ${escapeHtml(episode.title)}">▶</button>
+      <button class="flex h-10 w-10 items-center justify-center rounded-full bg-(--primary) font-mono text-[14px] text-text shadow-[0_4px_14px_rgba(0,0,0,0.28)] transition-[background,transform] duration-120 hover:scale-105 hover:bg-[color-mix(in_srgb,var(--accent)_85%,black)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--foreground)/70 disabled:cursor-wait disabled:opacity-45" type="button" data-player-toggle disabled aria-label="Play ${escapeHtml(episode.title)}">▶</button>
       <div class="grid gap-1.5">
         <button class="relative h-16 w-full overflow-hidden rounded-[3px] bg-[rgba(0,0,0,0.22)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--foreground)_5%,transparent)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--foreground)/70" type="button" data-player-waveform aria-label="Seek ${escapeHtml(episode.title)}">
           <canvas class="pointer-events-none text-[color-mix(in_srgb,var(--accent)_80%,white)] absolute inset-0 block h-full w-full" data-player-waveform-canvas aria-hidden="true"></canvas>
           <span class="absolute inset-0 z-10" data-player-markers>${renderTrackMarkers(episode, fallbackDuration)}</span>
         </button>
-        <div class="flex items-center justify-between font-mono text-[9px] text-(--muted-foreground)">
+        <div class="flex items-center justify-between font-mono text-[9px] text-text-muted">
           <span data-player-current>0:00</span>
           <span data-player-duration>${formatTrackTime(fallbackDuration)}</span>
         </div>

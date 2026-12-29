@@ -15,13 +15,13 @@ const { storefrontToken = "", apiUrl, shopDomain = "", mixCount } = Astro.props;
 
 <main
   id="shop-app"
-  class="booklet-view is-visible flex h-screen w-screen flex-col overflow-hidden bg-(--background)"
+  class="booklet-view is-visible flex h-screen w-screen flex-col overflow-hidden bg-bg"
   data-storefront-token={storefrontToken}
   data-api-url={apiUrl}
   data-shop-domain={shopDomain}
   aria-label="Shop"
 >
-  <div class="booklet-topbar grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-(--border) bg-(--background) px-8 max-[700px]:grid-cols-[auto_1fr] max-[700px]:px-4">
+  <div class="booklet-topbar grid h-14 shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-border bg-bg px-8 max-[700px]:grid-cols-[auto_1fr] max-[700px]:px-4">
     <SectionNav
       mixCount={mixCount}
       active="shop"
@@ -31,7 +31,7 @@ const { storefrontToken = "", apiUrl, shopDomain = "", mixCount } = Astro.props;
     />
     <span
       id="shop-product-count"
-      class="justify-self-center font-mono text-[10px] tracking-[0.08em] text-(--muted-foreground) max-[700px]:hidden"
+      class="justify-self-center font-mono text-[10px] tracking-[0.08em] text-text-muted max-[700px]:hidden"
       aria-live="polite"
     >
       Shop
@@ -43,7 +43,7 @@ const { storefrontToken = "", apiUrl, shopDomain = "", mixCount } = Astro.props;
     <div class="w-[min(100%,1360px)]">
       <p
         id="shop-status"
-        class="py-16 text-center font-mono text-xs text-(--muted-foreground)"
+        class="py-16 text-center font-mono text-xs text-text-muted"
         role="status"
         aria-live="polite"
       >
@@ -60,16 +60,16 @@ const { storefrontToken = "", apiUrl, shopDomain = "", mixCount } = Astro.props;
 
 <section
   id="shop-product-overlay"
-  class="mix-detail site-scrollbar pointer-events-none fixed inset-0 z-100 overflow-hidden bg-(--background) text-(--foreground) opacity-0 transition-[opacity,transform] duration-280 ease-[cubic-bezier(0.16,1,0.3,1)] transform-[translateY(14px)_scale(0.985)] max-[700px]:overflow-y-auto"
+  class="mix-detail site-scrollbar pointer-events-none fixed inset-0 z-100 overflow-hidden bg-bg text-text opacity-0 transition-[opacity,transform] duration-280 ease-[cubic-bezier(0.16,1,0.3,1)] transform-[translateY(14px)_scale(0.985)] max-[700px]:overflow-y-auto"
   aria-hidden="true"
   role="dialog"
   aria-modal="true"
   aria-labelledby="shop-product-title"
 >
-  <div class="mix-detail-topbar flex h-14 shrink-0 items-center justify-between border-b border-(--border) bg-(--background) px-6 max-[900px]:px-4">
+  <div class="mix-detail-topbar flex h-14 shrink-0 items-center justify-between border-b border-border bg-bg px-6 max-[900px]:px-4">
     <div
       id="shop-overlay-counter"
-      class="font-mono text-[10px] tracking-[0.08em] text-(--muted-foreground)"
+      class="font-mono text-[10px] tracking-[0.08em] text-text-muted"
     ></div>
     <div
       id="shop-overlay-nav-title"
@@ -77,7 +77,7 @@ const { storefrontToken = "", apiUrl, shopDomain = "", mixCount } = Astro.props;
     ></div>
     <button
       id="shop-product-close"
-      class="detail-close flex cursor-pointer items-center justify-center bg-transparent p-1.5 text-(--muted-foreground) transition-colors hover:text-(--accent) focus-visible:text-(--accent) focus-visible:outline-none"
+      class="detail-close flex cursor-pointer items-center justify-center bg-transparent p-1.5 text-text-muted transition-colors hover:text-(--accent) focus-visible:text-(--accent) focus-visible:outline-none"
       type="button"
       aria-label="Close product details"
     >
@@ -87,7 +87,7 @@ const { storefrontToken = "", apiUrl, shopDomain = "", mixCount } = Astro.props;
     </button>
   </div>
   <div class="site-scrollbar grid min-h-0 flex-1 grid-cols-[minmax(280px,44%)_minmax(0,1fr)] overflow-hidden max-[700px]:block max-[700px]:overflow-y-auto">
-    <div class="flex min-h-0 flex-col gap-4 overflow-hidden border-r border-(--border) bg-(--surface) p-8 max-[700px]:border-r-0 max-[700px]:p-4">
+    <div class="flex min-h-0 flex-col gap-4 overflow-hidden border-r border-border bg-(--surface) p-8 max-[700px]:border-r-0 max-[700px]:p-4">
       <div class="flex min-h-0 flex-1 items-center justify-center max-[700px]:h-[38vh] max-[700px]:flex-none">
         <img id="shop-product-image" class="max-h-full max-w-full object-contain" src="" alt="" />
       </div>
@@ -103,21 +103,21 @@ const { storefrontToken = "", apiUrl, shopDomain = "", mixCount } = Astro.props;
       </p>
       <h1
         id="shop-product-title"
-        class="mb-4 text-2xl font-bold leading-tight text-(--foreground)"
+        class="mb-4 text-2xl font-bold leading-tight text-text"
       ></h1>
-      <p id="shop-product-price" class="mb-7 font-mono text-base text-(--foreground)"></p>
+      <p id="shop-product-price" class="mb-7 font-mono text-base text-text"></p>
       <div
         id="shop-product-description"
-        class="shop-rich-text mb-8 text-sm font-light leading-[1.8] text-(--muted-foreground)"
+        class="shop-rich-text mb-8 text-sm font-light leading-[1.8] text-text-muted"
       ></div>
       <div id="shop-product-variants" class="mb-6 flex flex-col gap-4"></div>
       <p
         id="shop-product-availability"
-        class="mb-5 font-mono text-[10px] text-(--muted-foreground)"
+        class="mb-5 font-mono text-[10px] text-text-muted"
       ></p>
       <button
         id="shop-add-to-cart"
-        class="w-full cursor-pointer border border-(--accent) bg-(--accent) px-6 py-3 font-mono text-[10px] uppercase tracking-[0.12em] text-(--foreground) transition-colors hover:bg-(--primary) disabled:cursor-not-allowed disabled:opacity-45"
+        class="w-full cursor-pointer border border-(--accent) bg-(--accent) px-6 py-3 font-mono text-[10px] uppercase tracking-[0.12em] text-text transition-colors hover:bg-(--primary) disabled:cursor-not-allowed disabled:opacity-45"
         type="button"
       >
         Add to cart
@@ -129,19 +129,19 @@ const { storefrontToken = "", apiUrl, shopDomain = "", mixCount } = Astro.props;
 
 <section
   id="shop-cart-overlay"
-  class="mix-detail pointer-events-none fixed inset-0 z-100 overflow-hidden bg-(--background) text-(--foreground) opacity-0 transition-[opacity,transform] duration-280 ease-[cubic-bezier(0.16,1,0.3,1)] transform-[translateY(14px)_scale(0.985)]"
+  class="mix-detail pointer-events-none fixed inset-0 z-100 overflow-hidden bg-bg text-text opacity-0 transition-[opacity,transform] duration-280 ease-[cubic-bezier(0.16,1,0.3,1)] transform-[translateY(14px)_scale(0.985)]"
   aria-hidden="true"
   role="dialog"
   aria-modal="true"
   aria-labelledby="shop-cart-title"
 >
-  <div class="mix-detail-topbar flex h-14 shrink-0 items-center justify-between border-b border-(--border) bg-(--background) px-6 max-[900px]:px-4">
+  <div class="mix-detail-topbar flex h-14 shrink-0 items-center justify-between border-b border-border bg-bg px-6 max-[900px]:px-4">
     <span id="shop-cart-title" class="font-mono text-xs uppercase tracking-[0.14em]">
       Your cart
     </span>
     <button
       id="shop-cart-close"
-      class="detail-close flex cursor-pointer items-center justify-center bg-transparent p-1.5 text-(--muted-foreground) transition-colors hover:text-(--accent) focus-visible:text-(--accent) focus-visible:outline-none"
+      class="detail-close flex cursor-pointer items-center justify-center bg-transparent p-1.5 text-text-muted transition-colors hover:text-(--accent) focus-visible:text-(--accent) focus-visible:outline-none"
       type="button"
       aria-label="Close cart"
     >
@@ -158,16 +158,16 @@ const { storefrontToken = "", apiUrl, shopDomain = "", mixCount } = Astro.props;
       role="status"
       aria-live="polite"
     ></p>
-    <div class="flex items-center justify-between border-t border-(--border) py-5 font-mono text-xs">
+    <div class="flex items-center justify-between border-t border-border py-5 font-mono text-xs">
       <span>Subtotal</span>
       <strong id="shop-cart-subtotal" class="font-medium"></strong>
     </div>
-    <p class="mb-4 text-[10px] text-(--muted-foreground)">
+    <p class="mb-4 text-[10px] text-text-muted">
       Shipping and taxes are calculated at checkout.
     </p>
     <button
       id="shop-checkout"
-      class="w-full cursor-pointer border border-(--accent) bg-(--accent) px-6 py-3 font-mono text-[10px] uppercase tracking-[0.12em] text-(--foreground) transition-colors hover:bg-(--primary) disabled:cursor-not-allowed disabled:opacity-45"
+      class="w-full cursor-pointer border border-(--accent) bg-(--accent) px-6 py-3 font-mono text-[10px] uppercase tracking-[0.12em] text-text transition-colors hover:bg-(--primary) disabled:cursor-not-allowed disabled:opacity-45"
       type="button"
       disabled
     >

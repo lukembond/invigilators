@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { seriesStats } = Astro.props;
-const labelClass = "text-[9px] uppercase tracking-[0.18em] text-(--muted-foreground)";
+const labelClass = "text-[9px] uppercase tracking-[0.18em] text-text-muted";
 ---
 
 {seriesStats.map(({ key, stats }) => {
@@ -30,7 +30,7 @@ const labelClass = "text-[9px] uppercase tracking-[0.18em] text-(--muted-foregro
             <p class="mt-1 font-(family-name:--font-display) text-5xl font-bold">
               {formatTrackTime(stats.cuts.median)}
             </p>
-            <p class="text-(--muted-foreground)">
+            <p class="text-text-muted">
               median of {plural(stats.cuts.count, "timed cut")}
             </p>
           </div>
@@ -45,7 +45,7 @@ const labelClass = "text-[9px] uppercase tracking-[0.18em] text-(--muted-foregro
               ))}
             </div>
             <div
-              class="mt-1 flex justify-between text-[9px] text-(--muted-foreground)"
+              class="mt-1 flex justify-between text-[9px] text-text-muted"
               aria-hidden="true"
             >
               <span>0</span>
@@ -60,15 +60,15 @@ const labelClass = "text-[9px] uppercase tracking-[0.18em] text-(--muted-foregro
                 <strong class="text-lg">{formatTrackTime(stats.cuts.longest.seconds)}</strong> ·{" "}
                 {stats.cuts.longest.track.artist} – {stats.cuts.longest.track.title}
               </p>
-              <p class="text-(--muted-foreground)">{getMixCode(stats.cuts.longest.episode)}</p>
+              <p class="text-text-muted">{getMixCode(stats.cuts.longest.episode)}</p>
             </div>
           )}
         </>
       ) : (
-        <p class="text-(--muted-foreground)">No cue times in this series yet.</p>
+        <p class="text-text-muted">No cue times in this series yet.</p>
       )}
       {stats.shortestSet && stats.longestSet && (
-        <div class="grid grid-cols-2 gap-3 border-t border-(--border) pt-4">
+        <div class="grid grid-cols-2 gap-3 border-t border-border pt-4">
           {sets.map(
             ({ label, set }) =>
               set && (
@@ -79,7 +79,7 @@ const labelClass = "text-[9px] uppercase tracking-[0.18em] text-(--muted-foregro
                 >
                   <span class:list={[labelClass, "block"]}>{label}</span>
                   <strong class="text-lg">{formatTrackTime(set.seconds)}</strong>
-                  <span class="block text-(--muted-foreground)">{getMixCode(set.episode)}</span>
+                  <span class="block text-text-muted">{getMixCode(set.episode)}</span>
                 </a>
               )
           )}

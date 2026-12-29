@@ -11,7 +11,7 @@ export const renderTrackMarkers = (episode: Episode, duration: number | null) =>
       if (startSeconds === null) return "";
       const position = Math.min(100, Math.max(0, (startSeconds / duration) * 100));
       return `<span class="pointer-events-none absolute inset-y-0 z-20" style="left: ${position}%" data-track-marker data-start-seconds="${startSeconds}">
-        <span class="absolute inset-y-1.5 left-0 w-px -translate-x-1/2 bg-(--foreground)/18"></span>
+        <span class="absolute inset-y-1.5 left-0 w-px -translate-x-1/2 bg-text/18"></span>
         <span class="absolute -top-px left-0 size-0 -translate-x-1/2 border-x-[3px] border-t-4 border-x-transparent border-t-(--foreground)/55"></span>
       </span>`;
     })
